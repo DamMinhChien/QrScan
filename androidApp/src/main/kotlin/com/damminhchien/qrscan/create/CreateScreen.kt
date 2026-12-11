@@ -19,6 +19,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -42,6 +43,7 @@ object CreateScreen : Screen {
     override fun Content() {
         val navigator = LocalNavigator.currentOrThrow
         var section by rememberSaveable { mutableIntStateOf(0) }
+        val stateHolder = rememberSaveableStateHolder()
         val titles = listOf(R.string.create_section_new, R.string.create_section_mine)
 
         Scaffold(topBar = { TopAppBar(title = { Text(stringResource(R.string.tab_create)) }) }) { padding ->
@@ -51,10 +53,13 @@ object CreateScreen : Screen {
                         Tab(selected = section == index, onClick = { section = index }, text = { Text(stringResource(title)) })
                     }
                 }
-                if (section == 0) {
-                    NewCodeSection()
-                } else {
-                    SavedCodesSection(onOpen = { navigator.push(QrViewScreen(it.title, it.raw)) })
+                // Giữ nội dung đang nhập khi người dùng xem thử mục "Của tôi" rồi quay lại.
+                stateHolder.SaveableStateProvider(section) {
+                    if (section == 0) {
+                        NewCodeSection()
+                    } else {
+                        SavedCodesSection(onOpen = { navigator.push(QrViewScreen(it.title, it.raw)) })
+                    }
                 }
             }
         }

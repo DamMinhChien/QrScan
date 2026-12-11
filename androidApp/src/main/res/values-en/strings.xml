@@ -56,7 +56,7 @@
     <string name="history_empty_hint">Codes you scan show up here, stored on this device only, no network needed.</string>
     <string name="history_clear_all">Clear all</string>
     <string name="history_clear_title">Clear all history?</string>
-    <string name="history_clear_message">Every scanned code will be removed from this device and cannot be restored. Codes in "Mine" are not affected.</string>
+    <string name="history_clear_message">Every scanned code will be removed from this device and cannot be restored. Codes in “Mine” are not affected.</string>
     <string name="history_delete">Delete this item</string>
     <string name="dialog_cancel">Cancel</string>
     <string name="create_section_new">New</string>
@@ -73,12 +73,13 @@
     <string name="create_generate">Create code</string>
     <string name="create_qr_description">The generated QR code</string>
     <string name="create_too_long">The content is too long for a single QR code. Please shorten it.</string>
-    <string name="create_save_mine">Save to "Mine"</string>
+    <string name="create_save_mine">Save to “Mine”</string>
     <string name="create_save">Save</string>
     <string name="create_title_label">Name</string>
-    <string name="create_saved_toast">Saved to "Mine"</string>
+    <string name="create_saved_toast">Saved to “Mine”</string>
     <string name="create_save_image">Save image to gallery</string>
     <string name="create_image_saved">Image saved to gallery</string>
     <string name="create_image_failed">Could not save or share the image</string>
-    <string name="create_mine_empty">Nothing here yet. Create a code and tap "Save to Mine" to reuse it offline.</string>
+    <string name="create_mine_empty">Nothing here yet. Create a code and tap “Save to Mine” to reuse it offline.</string>
+    <string name="camera_unavailable">No usable camera on this device. You can still pick a photo that contains a code.</string>
 </resources>

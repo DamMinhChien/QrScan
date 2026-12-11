@@ -56,7 +56,7 @@
     <string name="history_empty_hint">Các mã bạn quét sẽ hiện ở đây, lưu ngay trên máy, không cần mạng.</string>
     <string name="history_clear_all">Xoá tất cả</string>
     <string name="history_clear_title">Xoá toàn bộ lịch sử?</string>
-    <string name="history_clear_message">Mọi mã đã quét sẽ bị xoá khỏi máy và không khôi phục được. Các mã trong "Của tôi" không bị ảnh hưởng.</string>
+    <string name="history_clear_message">Mọi mã đã quét sẽ bị xoá khỏi máy và không khôi phục được. Các mã trong “Của tôi” không bị ảnh hưởng.</string>
     <string name="history_delete">Xoá mục này</string>
     <string name="dialog_cancel">Huỷ</string>
     <string name="create_section_new">Tạo mới</string>
@@ -73,12 +73,13 @@
     <string name="create_generate">Tạo mã</string>
     <string name="create_qr_description">Mã QR vừa tạo</string>
     <string name="create_too_long">Nội dung quá dài để tạo thành một mã QR. Hãy rút gọn lại.</string>
-    <string name="create_save_mine">Lưu vào "Của tôi"</string>
+    <string name="create_save_mine">Lưu vào “Của tôi”</string>
     <string name="create_save">Lưu</string>
     <string name="create_title_label">Tên gợi nhớ</string>
-    <string name="create_saved_toast">Đã lưu vào "Của tôi"</string>
+    <string name="create_saved_toast">Đã lưu vào “Của tôi”</string>
     <string name="create_save_image">Lưu ảnh vào thư viện</string>
     <string name="create_image_saved">Đã lưu ảnh vào thư viện</string>
     <string name="create_image_failed">Không lưu hoặc chia sẻ được ảnh</string>
-    <string name="create_mine_empty">Chưa có mã nào. Tạo một mã rồi bấm "Lưu vào Của tôi" để dùng lại offline.</string>
+    <string name="create_mine_empty">Chưa có mã nào. Tạo một mã rồi bấm “Lưu vào Của tôi” để dùng lại offline.</string>
+    <string name="camera_unavailable">Thiết bị này không có camera dùng được. Bạn vẫn có thể chọn ảnh có mã từ thư viện.</string>
 </resources>

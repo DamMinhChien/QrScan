@@ -31,6 +31,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -44,6 +45,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
@@ -53,6 +55,7 @@ import com.damminhchien.qrscan.R
 import com.google.mlkit.vision.common.InputImage
 import kotlinx.coroutines.launch
 import java.io.IOException
+import java.util.concurrent.ExecutionException
 import java.util.concurrent.atomic.AtomicBoolean
 
 private const val TAG = "ScanCamera"
@@ -62,6 +65,7 @@ private val BottomBarPadding = 32.dp
 private val ViewfinderSize = 240.dp
 private val ViewfinderCorner = 24.dp
 private val ViewfinderStroke = 3.dp
+private val UnavailablePadding = 32.dp
 
 /**
  * Xem trước camera + quét liên tục. [onScanResult] chạy tuần tự: trong lúc nó chưa xong thì các mã đọc thêm
@@ -80,6 +84,7 @@ internal fun ScanCameraContent(
     var camera by remember { mutableStateOf<Camera?>(null) }
     var cameraProvider by remember { mutableStateOf<ProcessCameraProvider?>(null) }
     var isTorchOn by remember { mutableStateOf(value = false) }
+    var cameraUnavailable by remember { mutableStateOf(value = false) }
 
     val handleCode: (ScannedCode) -> Unit = { code ->
         if (busy.compareAndSet(false, true)) {
@@ -107,18 +112,30 @@ internal fun ScanCameraContent(
     Box(modifier = modifier.fillMaxSize()) {
         CameraPreview(
             analyzer = remember { BarcodeAnalyzer(reader, handleCode) },
+            onUnavailable = { cameraUnavailable = true },
             onBind = { provider, bound ->
                 cameraProvider = provider
                 camera = bound
             },
             modifier = Modifier.fillMaxSize(),
         )
-        Box(
-            modifier = Modifier
-                .align(Alignment.Center)
-                .size(ViewfinderSize)
-                .border(ViewfinderStroke, Color.White.copy(alpha = FRAME_ALPHA), RoundedCornerShape(ViewfinderCorner)),
-        )
+        if (cameraUnavailable) {
+            Text(
+                text = stringResource(R.string.camera_unavailable),
+                color = Color.White,
+                textAlign = TextAlign.Center,
+                modifier = Modifier
+                    .align(Alignment.Center)
+                    .padding(horizontal = UnavailablePadding),
+            )
+        } else {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.Center)
+                    .size(ViewfinderSize)
+                    .border(ViewfinderStroke, Color.White.copy(alpha = FRAME_ALPHA), RoundedCornerShape(ViewfinderCorner)),
+            )
+        }
         ScanControls(
             hasFlash = camera?.cameraInfo?.hasFlashUnit() == true,
             isTorchOn = isTorchOn,
@@ -138,6 +155,7 @@ internal fun ScanCameraContent(
 private fun CameraPreview(
     analyzer: ImageAnalysis.Analyzer,
     onBind: (ProcessCameraProvider, Camera) -> Unit,
+    onUnavailable: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -146,7 +164,20 @@ private fun CameraPreview(
             val previewView = PreviewView(ctx)
             val providerFuture = ProcessCameraProvider.getInstance(ctx)
             providerFuture.addListener(
-                { bindCamera(providerFuture.get(), lifecycleOwner, previewView, analyzer, onBind, ctx) },
+                {
+                    // Máy không có camera (máy ảo, một số máy tính bảng) làm get() ném ExecutionException.
+                    val provider = try {
+                        providerFuture.get()
+                    } catch (e: ExecutionException) {
+                        Log.w(TAG, "Không khởi tạo được camera", e)
+                        null
+                    }
+                    if (provider == null) {
+                        onUnavailable()
+                    } else {
+                        bindCamera(provider, lifecycleOwner, previewView, analyzer, onBind, ctx)
+                    }
+                },
                 ContextCompat.getMainExecutor(ctx),
             )
             previewView
