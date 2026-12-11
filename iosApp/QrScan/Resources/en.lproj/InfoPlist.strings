@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "QrScan";
+"NSCameraUsageDescription" = "The app needs camera access to scan QR codes and barcodes.";
+"NSPhotoLibraryAddUsageDescription" = "The app needs permission to add photos so it can save the QR codes you create.";

@@ -1,0 +1,99 @@
+# XcodeGen: trên Mac chạy `xcodegen generate` trong thư mục iosApp/ để sinh QrScan.xcodeproj (đã gitignore).
+# CHƯA từng được chạy thử (viết trên Windows); xem iosApp/README.md.
+#
+# Logic dùng chung là module Kotlin core/ của repo, build thành framework tĩnh QrScanCore bằng Gradle
+# (embedAndSignAppleFrameworkForXcode, chạy trước khi biên dịch). Swift chỉ viết UI và lớp cầu nối.
+name: QrScan
+
+options:
+  bundleIdPrefix: com.damminhchien
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+  developmentLanguage: vi
+
+settingGroups:
+  KotlinFramework:
+    # Framework tĩnh do task embedAndSignAppleFrameworkForXcode ghi ra core/build/xcode-frameworks/<cấu hình>/<sdk>.
+    # Target test cũng cần đường dẫn này để Swift tìm thấy module QrScanCore khi `@testable import QrScan`.
+    FRAMEWORK_SEARCH_PATHS: ["$(inherited)", "$(SRCROOT)/../core/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"]
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    # Điền Team ID của bạn (hoặc chọn Team trong Xcode: Signing & Capabilities).
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    TARGETED_DEVICE_FAMILY: "1"
+
+targets:
+  QrScan:
+    type: application
+    platform: iOS
+    sources:
+      - path: QrScan
+        excludes:
+          - Info.plist
+    # Info.plist do XcodeGen sinh ra từ khối này (file sinh ra đã gitignore).
+    info:
+      path: QrScan/Info.plist
+      properties:
+        CFBundleDisplayName: QrScan
+        CFBundleDevelopmentRegion: vi
+        CFBundleLocalizations: [vi, en]
+        NSCameraUsageDescription: Ứng dụng cần quyền sử dụng máy ảnh để quét mã QR và mã vạch.
+        NSPhotoLibraryAddUsageDescription: Ứng dụng cần quyền thêm ảnh vào thư viện để lưu mã QR bạn tạo.
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        # Không khai NSAppTransportSecurity và không dùng mạng: app hoàn toàn offline.
+    settings:
+      groups: [KotlinFramework]
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.damminhchien.qrscan
+        PRODUCT_NAME: QrScan
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_ENTITLEMENTS: QrScan.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        # Bắt buộc tắt để script Xcode gọi được Gradle.
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        OTHER_LDFLAGS: ["$(inherited)", "-framework", "QrScanCore"]
+    preBuildScripts:
+      - name: Build QrScanCore (Gradle)
+        basedOnDependencyAnalysis: false
+        script: |
+          if [ "YES" = "$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED" ]; then
+            echo "Bỏ qua Gradle vì IDE đã build framework"
+            exit 0
+          fi
+          # Xcode không đọc PATH của terminal: nạp ~/.zprofile để tìm JDK nếu cần.
+          [ -f "$HOME/.zprofile" ] && . "$HOME/.zprofile" || true
+          cd "$SRCROOT/.."
+          ./gradlew :core:embedAndSignAppleFrameworkForXcode
+
+  QrScanTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: QrScanTests
+    dependencies:
+      - target: QrScan
+    settings:
+      groups: [KotlinFramework]
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.damminhchien.qrscan.tests
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  QrScan:
+    build:
+      targets:
+        QrScan: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - QrScanTests

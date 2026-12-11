@@ -34,6 +34,8 @@ DerivedData/
 # Project Xcode do XcodeGen sinh từ iosApp/project.yml (chạy `xcodegen` trên Mac)
 iosApp/*.xcodeproj/
 iosApp/*.xcworkspace/
+# Info.plist cũng do XcodeGen sinh từ khối `info:` trong project.yml
+iosApp/QrScan/Info.plist
 
 # Swift Package Manager & CocoaPods
 .swiftpm/
@@ -52,7 +54,7 @@ node_modules/
 .DS_Store
 
 # ==========================================
-# Agent tooling: .apm/ là nguồn, .claude/.agents/.codex là bản sinh (commit như LandManagement)
+# Công cụ agent cục bộ
 # ==========================================
 apm_modules/
 .claude/settings.local.json

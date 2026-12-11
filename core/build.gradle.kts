@@ -1,4 +1,5 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.konan.target.HostManager
 
 // Lõi logic thuần Kotlin (phân loại nội dung mã, tạo mã, định dạng...), không phụ thuộc UI hay Android framework.
 plugins {
@@ -21,6 +22,17 @@ kotlin {
             jvmTarget.set(JvmTarget.valueOf("JVM_${libs.versions.jvmTarget.get()}"))
         }
         withHostTest {}
+    }
+
+    // iOS: chỉ khai trên macOS (Windows/Linux không biên dịch được Kotlin/Native cho iOS nên bỏ qua hẳn).
+    // Framework tĩnh QrScanCore, Swift gọi qua `import QrScanCore`; Xcode build qua embedAndSignAppleFrameworkForXcode.
+    if (HostManager.hostIsMac) {
+        listOf(iosArm64(), iosSimulatorArm64()).forEach { iosTarget ->
+            iosTarget.binaries.framework {
+                baseName = "QrScanCore"
+                isStatic = true
+            }
+        }
     }
 
     sourceSets {

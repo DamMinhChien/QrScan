@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "QrScan";
+"NSCameraUsageDescription" = "Ứng dụng cần quyền sử dụng máy ảnh để quét mã QR và mã vạch.";
+"NSPhotoLibraryAddUsageDescription" = "Ứng dụng cần quyền thêm ảnh vào thư viện để lưu mã QR bạn tạo.";
