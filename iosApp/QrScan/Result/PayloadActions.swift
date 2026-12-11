@@ -98,10 +98,40 @@ enum PayloadLinks {
         let digits = String(number.filter { phoneCharacters.contains($0) })
         guard !digits.isEmpty else { return nil }
         var text = "sms:" + digits
-        if let message, let encoded = message.addingPercentEncoding(withAllowedCharacters: .alphanumerics) {
-            text += "&body=" + encoded
+        if let message {
+            text += "&body=" + percentEncode(message, keeping: unreservedAscii)
         }
         return URL(string: text)
+    }
+
+    /// Chỉ ASCII A-Za-z0-9-._~ (RFC 3986 unreserved). Không dùng CharacterSet.alphanumerics vì nó gồm cả chữ Unicode.
+    private static let unreservedAscii = Set("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~".unicodeScalars)
+
+    private static func percentEncode(_ text: String, keeping allowed: Set<Unicode.Scalar>) -> String {
+        var result = ""
+        for scalar in text.unicodeScalars {
+            if allowed.contains(scalar) {
+                result.unicodeScalars.append(scalar)
+            } else {
+                for byte in String(scalar).utf8 { result += String(format: "%%%02X", byte) }
+            }
+        }
+        return result
+    }
+
+    /// URL từ chuỗi bất kỳ (kể cả có chữ Unicode): mã hóa phần trăm ký tự không phải ASCII in được, khoảng trắng và vài
+    /// ký tự cấm; giữ nguyên ký tự đã hợp lệ và `%`. iOS 16 trả nil nếu đưa ký tự non-ASCII thẳng vào `URL(string:)`.
+    static func url(from text: String) -> URL? {
+        let forbidden = Set("\"<>\\^`{|}".unicodeScalars)
+        var encoded = ""
+        for scalar in text.unicodeScalars {
+            if (0x21...0x7E).contains(scalar.value), !forbidden.contains(scalar) {
+                encoded.unicodeScalars.append(scalar)
+            } else {
+                for byte in String(scalar).utf8 { encoded += String(format: "%%%02X", byte) }
+            }
+        }
+        return URL(string: encoded)
     }
 
     static func map(lat: Double, lon: Double) -> URL? {

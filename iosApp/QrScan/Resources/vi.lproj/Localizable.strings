@@ -77,10 +77,8 @@
 "field_phone" = "Số điện thoại";
 "field_email" = "Email";
 "field_hidden" = "Mạng ẩn";
-"field_bank_bin" = "Mã BIN ngân hàng (6 số)";
 "field_amount_optional" = "Số tiền (không bắt buộc)";
 "field_memo_optional" = "Nội dung chuyển khoản (không bắt buộc)";
-"bank_unknown" = "Không rõ ngân hàng";
 "action_generate" = "Tạo mã";
 "action_save_mine" = "Lưu vào Của tôi";
 "action_save_photo" = "Lưu vào Ảnh";
@@ -91,4 +89,7 @@
 "validation_required" = "Vui lòng nhập đầy đủ thông tin";
 "validation_bank_bin" = "Mã BIN phải gồm 6 chữ số";
 "validation_amount" = "Số tiền không hợp lệ";
-"validation_memo_length" = "Nội dung chuyển khoản quá dài (tối đa 90 ký tự)";
+"validation_memo_length" = "Nội dung chuyển khoản tối đa 25 ký tự";
+"create_pick_bank" = "Chọn ngân hàng";
+"validation_memo_ascii" = "Nội dung chuyển khoản chỉ gồm chữ, số và ký tự thường (không emoji)";
+"validation_account" = "Số tài khoản gồm 4 đến 19 chữ số";

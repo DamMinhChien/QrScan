@@ -53,17 +53,12 @@ struct CreateFormFields: View {
 
     private var vietQrFields: some View {
         Section {
-            TextField(L("field_bank_bin"), text: $draft.bankBin)
-                .keyboardType(.numberPad)
-            if draft.bankBin.count == CreateDraft.bankBinLength {
-                Text(ContentBuilder.bankName(forBin: draft.bankBin) ?? L("bank_unknown"))
-                    .font(.footnote)
-                    .foregroundColor(.secondary)
+            Picker(L("bank_name"), selection: $draft.bankBin) {
+                Text(L("create_pick_bank")).tag("")
+                ForEach(ContentBuilder.banks) { Text($0.name).tag($0.bin) }
             }
             TextField(L("bank_account"), text: $draft.account)
-                .keyboardType(.asciiCapable)
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
+                .keyboardType(.numberPad)
             TextField(L("field_amount_optional"), text: $draft.amount)
                 .keyboardType(.numberPad)
             TextField(L("field_memo_optional"), text: $draft.memo)

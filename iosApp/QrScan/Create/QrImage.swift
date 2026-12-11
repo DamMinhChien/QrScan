@@ -52,7 +52,7 @@ final class PhotoSaver: NSObject, ObservableObject {
 
     func save(_ image: UIImage, completion: @escaping (Bool) -> Void) {
         self.completion = completion
-        UIImageWriteToSavedPhotosAlbum(image, self, #selector(image(_:didFinishSavingWithError:contextInfo:)), nil)
+        UIImageWriteToSavedPhotosAlbum(image, self, #selector(PhotoSaver.image(_:didFinishSavingWithError:contextInfo:)), nil)
     }
 
     @objc private func image(_ image: UIImage, didFinishSavingWithError error: Error?, contextInfo: UnsafeRawPointer) {

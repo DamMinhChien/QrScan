@@ -75,6 +75,19 @@ final class PayloadLinksTests: XCTestCase {
         XCTAssertEqual(PayloadLinks.sms(number: "0901234567", message: nil)?.absoluteString, "sms:0901234567")
     }
 
+    func testSmsEncodesNonAsciiBody() {
+        XCTAssertEqual(
+            PayloadLinks.sms(number: "0901234567", message: "Chào")?.absoluteString,
+            "sms:0901234567&body=Ch%C3%A0o"
+        )
+    }
+
+    func testUrlFromTextEncodesNonAsciiAndKeepsPercent() {
+        XCTAssertEqual(PayloadLinks.url(from: "https://example.com/chào%20x")?.absoluteString, "https://example.com/ch%C3%A0o%20x")
+        XCTAssertEqual(PayloadLinks.url(from: "https://example.com/a b")?.absoluteString, "https://example.com/a%20b")
+        XCTAssertEqual(PayloadLinks.url(from: "https://example.com/?q=1&r=2")?.absoluteString, "https://example.com/?q=1&r=2")
+    }
+
     func testMapUsesFixedDecimalPoint() {
         XCTAssertEqual(PayloadLinks.map(lat: 21.03, lon: 105.85)?.absoluteString, "https://maps.apple.com/?ll=21.030000,105.850000")
     }

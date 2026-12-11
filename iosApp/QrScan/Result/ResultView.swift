@@ -24,6 +24,7 @@ struct ResultView: View {
         }
         .navigationTitle(L("result_title"))
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.visible, for: .navigationBar)
         .toast($runner.toast)
         .sheet(item: $runner.contactDraft) { draft in
             ContactSheet(contact: draft.contact) { runner.contactDraft = nil }

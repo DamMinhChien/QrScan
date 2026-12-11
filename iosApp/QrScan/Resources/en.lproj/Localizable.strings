@@ -77,10 +77,8 @@
 "field_phone" = "Phone number";
 "field_email" = "Email";
 "field_hidden" = "Hidden network";
-"field_bank_bin" = "Bank BIN (6 digits)";
 "field_amount_optional" = "Amount (optional)";
 "field_memo_optional" = "Transfer memo (optional)";
-"bank_unknown" = "Unknown bank";
 "action_generate" = "Generate";
 "action_save_mine" = "Save to Mine";
 "action_save_photo" = "Save to Photos";
@@ -91,4 +89,7 @@
 "validation_required" = "Please fill in all required fields";
 "validation_bank_bin" = "The BIN must be 6 digits";
 "validation_amount" = "Invalid amount";
-"validation_memo_length" = "Transfer memo is too long (90 characters max)";
+"validation_memo_length" = "The memo can be at most 25 characters";
+"create_pick_bank" = "Choose a bank";
+"validation_memo_ascii" = "The memo may only contain letters, digits and basic symbols (no emoji)";
+"validation_account" = "The account number must be 4 to 19 digits";

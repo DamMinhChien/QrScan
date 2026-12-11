@@ -68,7 +68,18 @@ jobs:
 
       - name: Chọn simulator iPhone
         run: |
-          id=$(xcrun simctl list devices available iPhone | grep -m1 -oE '[0-9A-F]{8}(-[0-9A-F]{4}){3}-[0-9A-F]{12}')
+          id=$(xcrun simctl list -j devices available | python3 -c '
+          import json, sys
+          runtimes = json.load(sys.stdin)["devices"]
+          for runtime in sorted(runtimes, reverse=True):
+              if "iOS" not in runtime:
+                  continue
+              for device in runtimes[runtime]:
+                  if device["name"].startswith("iPhone"):
+                      print(device["udid"])
+                      sys.exit(0)
+          sys.exit("Không tìm thấy simulator iPhone")
+          ')
           echo "Simulator: $id"
           echo "SIM_ID=$id" >> "$GITHUB_ENV"
 

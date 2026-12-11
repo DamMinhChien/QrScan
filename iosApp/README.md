@@ -45,6 +45,6 @@ Tương đương Android: quét camera (đèn pin, chọn ảnh từ thư viện
 ## Khác Android (xem chi tiết trong báo cáo)
 
 - Khóa dọc màn hình (chỉ `UIInterfaceOrientationPortrait`).
-- VietQR cá nhân nhập mã BIN thủ công (bảng tên ngân hàng của core là `internal`, Swift không chọn từ danh sách được).
+- VietQR cá nhân chọn ngân hàng bằng Picker từ `VietQrBankKt.vietQrBankList()` của core; kiểm đầu vào như Android (tài khoản 4-19 chữ số, số tiền chỉ chữ số tối đa 13, nội dung tối đa 25 ký tự ASCII sau khi bỏ dấu).
 - Lịch sử và "Của tôi" lưu JSON, id là UUID (Android dùng Room, id số).
 - Kết nối Wi-Fi bằng `NEHotspotConfiguration` (kết nối thật) thay vì "gợi ý mạng" như Android.

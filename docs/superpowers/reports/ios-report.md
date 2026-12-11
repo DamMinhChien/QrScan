@@ -29,7 +29,9 @@ Không file Swift nào quá 165 dòng. Không đụng `androidApp/`, `scripts/`,
 3. **Enum Kotlin `WifiSecurity`**: lấy giá trị bằng `WifiSecurity.values()` + `KotlinArray.get(index:)` + so khớp `name` (cách của dự án Keyboard). Nếu `values()` không xuất thì đổi sang `entries`. Hướng ngược lại (đọc) dùng `item.security.name` so với `"Open"/"Wpa"/"Wep"`.
 4. **Kiểu số/danh sách**: `Long?` -> `KotlinLong?` (đọc `.int64Value`, tạo `KotlinLong(value:)`), `Boolean` -> `Bool`, `List<String>` -> `[String]` (hàm `strings(_:)` nhận `Any` để chịu được cả `NSArray`), `String?` -> `String?`.
 5. **Thuộc tính Kotlin trùng tên gợi ý của ObjC**: `ScanPayloadSms.message`, `ScanPayloadContact.name`, `VietQrInfo.memo`. Chưa thấy trường hợp trùng với tên cấm (`description`, `hash`), nhưng chưa kiểm header.
-6. **Bảng BIN ngân hàng là `internal`** nên Swift không đọc được. `ContentBuilder.bankName(forBin:)` đi vòng: dựng một VietQR mẫu rồi `parseVietQr` để lấy `bankName`.
+6. **Danh sách ngân hàng** lấy từ hàm public `VietQrBankKt.vietQrBankList()` (VietQrBank.kt, trả `[VietQrBank]` có `.bin`, `.name`); tên facade `VietQrBankKt` là giả định theo quy tắc đặt tên file.
+   Core ném `IllegalArgumentException` khi TLV dài quá 99 ký tự (Kotlin exception không bắt được từ Swift, app sẽ chết), nên `CreateDraft` chặn trước giống Android: tài khoản `^\d{4,19}$`, số tiền chỉ chữ số (>0, tối đa 13), nội dung tối đa 25 đơn vị UTF-16 và chỉ ASCII 0x20-0x7E sau khi bỏ dấu (đ/Đ đổi thành d/D, dùng `folding(.diacriticInsensitive)`). Emoji bị báo lỗi, không tự bỏ.
+   Ca cần kiểm tay: `folding` trên chuỗi tiếng Việt dựng sẵn/tổ hợp có cho đúng ASCII không.
 7. **Code `commonMain` của core chưa từng biên dịch cho Native**. Không có `expect/actual` nào, và grep không thấy API riêng JVM (`java.*`, `String.format`), nhưng chưa biên dịch thật. Lưu ý `String.regionMatches(..., ignoreCase)` trong `VietQr.kt` và `Int.toString(radix)` trong `Crc16.kt` (đều có trong stdlib chung, chưa kiểm).
 8. **Không thêm `iosMain`**: core chỉ có `commonMain` thuần Kotlin nên không cần. Test của core ở `androidHostTest` nên không chạy trên iOS.
 
@@ -38,7 +40,7 @@ Không file Swift nào quá 165 dòng. Không đụng `androidApp/`, `scripts/`,
 10. Task `embedAndSignAppleFrameworkForXcode` chỉ đăng ký khi `binaries.framework` được khai; trên macOS đã khai. Chưa kiểm khi dùng cùng plugin `com.android.kotlin.multiplatform.library` của AGP 9.5.3 (tài liệu nói hai thứ khai chung được).
 11. `info:` trong `project.yml` sinh `QrScan/Info.plist`; `excludes: [Info.plist]` để khỏi đưa vào Resources. Khóa `UILaunchScreen: {}` viết theo cú pháp YAML flow.
 12. Target test dùng `@testable import QrScan` (host app) và cũng nhận `FRAMEWORK_SEARCH_PATHS`, vì module Swift của app tham chiếu module Clang `QrScanCore`. Một số test (`testWifiRoundTrip`, `testVietQrRoundTrip`, `testContactRoundTrip`, `testClassify*`) gọi Kotlin thật: đây cũng là phép kiểm cầu nối đầu tiên.
-13. Job CI chọn simulator bằng `xcrun simctl list` + regex UUID thay vì cố định tên máy; runner `macos-15` là Apple Silicon (khớp `iosSimulatorArm64`). Mac Intel cần thêm target `iosX64` (chưa khai, ngoài phạm vi).
+13. Job CI chọn simulator bằng `xcrun simctl list -j devices available` + `python3` (lấy UDID iPhone đầu tiên của runtime iOS mới nhất) thay vì cố định tên máy; script build phase chỉ đặt `JAVA_HOME` qua `/usr/libexec/java_home -v 21` (chạy dưới `/bin/sh`, không nạp `.zprofile`); runner `macos-15` là Apple Silicon (khớp `iosSimulatorArm64`). Mac Intel cần thêm target `iosX64` (chưa khai, ngoài phạm vi).
 
 ### API Apple
 14. **Tên case**: `VNBarcodeSymbology` (`.qr`, `.ean13`, `.code39FullASCII`, `.i2of5`, `.itf14`...), `AVMetadataObject.ObjectType` (`.itf14`, `.interleaved2of5`, `.codabar` từ iOS 15.4). Sai tên thì Xcode báo ngay.
@@ -54,7 +56,9 @@ Không file Swift nào quá 165 dòng. Không đụng `androidApp/`, `scripts/`,
 ## 3. Lệch so với Android
 
 - **Khóa dọc** (`UISupportedInterfaceOrientations` chỉ Portrait); Android xoay được.
-- **VietQR cá nhân**: nhập BIN 6 số thủ công (có hiện tên ngân hàng nếu BIN có trong bảng) vì bảng BIN `internal`. Muốn chọn từ danh sách thì cần core mở một hàm public (ví dụ `vietQrBanks()`).
+- **VietQR cá nhân**: chọn ngân hàng từ `vietQrBankList()` như Android; cùng luật kiểm đầu vào. Khác: iOS bỏ dấu nội dung chuyển khoản (đ thành d) rồi mới kiểm ASCII và báo lỗi riêng khi còn emoji; Android chỉ kiểm độ dài.
+- **Wi-Fi**: SSID được trim; bảo mật khác Open mà mật khẩu rỗng thì không tạo mã (như Android).
+- **Mở link/SMS**: chuỗi Unicode được mã hóa phần trăm thủ công (iOS 16 `URL(string:)` từ chối ký tự non-ASCII); không dựng được URL hoặc không có app mở thì toast `toast_no_app`.
 - **Lưu trữ**: JSON `Codable` trong Application Support, id là `UUID` (Android: Room, id Long). Chống trùng giống `CodeRepository.addScan`: chỉ so với lần quét **gần nhất**, hai bản cùng khoảng 3000 ms (`<`).
 - **Wi-Fi**: `NEHotspotConfiguration` kết nối thật; Android dùng gợi ý mạng. Vì vậy chuỗi `wifi_suggestion_added` không dùng, thay bằng `wifi_connected_toast` / `wifi_connect_failed_toast` (chuỗi mới, chỉ iOS).
 - **Danh bạ**: dựng `CNMutableContact` từ tên, các số, các email của `ScanPayload.Contact` (tên đưa vào `givenName`), mở `CNContactViewController(forNewContact:)`. Không đọc lại vCard gốc, giống Android chỉ dùng các trường đã tách.

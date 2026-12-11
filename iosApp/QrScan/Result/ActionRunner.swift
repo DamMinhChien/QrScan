@@ -19,7 +19,7 @@ final class ActionRunner: ObservableObject {
         switch (action, payload) {
         case (.open, .url(_, let url, let isSafeToOpen)):
             // Chặn lần nữa ở đây: link không an toàn không bao giờ được mở, dù UI có lỡ hiện nút.
-            if isSafeToOpen, let target = URL(string: url) { open(target) }
+            if isSafeToOpen { open(PayloadLinks.url(from: url)) }
         case (.copy, _):
             copy(payload.raw, toastKey: "toast_copied")
         case (.copyPassword, .wifi(_, _, let password?, _, _)):
@@ -27,15 +27,15 @@ final class ActionRunner: ObservableObject {
         case (.connectWifi, .wifi(_, let ssid, let password, let security, let hidden)):
             Task { await connectWifi(ssid: ssid, password: password, security: security, hidden: hidden) }
         case (.call, .phone(_, let number)):
-            if let url = PayloadLinks.tel(number) { open(url) }
+            open(PayloadLinks.tel(number))
         case (.email, .email(_, let address, let subject, let body)):
-            if let url = PayloadLinks.mail(address: address, subject: subject, body: body) { open(url) }
+            open(PayloadLinks.mail(address: address, subject: subject, body: body))
         case (.sms, .sms(_, let number, let message)):
-            if let url = PayloadLinks.sms(number: number, message: message) { open(url) }
+            open(PayloadLinks.sms(number: number, message: message))
         case (.addContact, .contact(_, let name, let phones, let emails)):
             contactDraft = ContactDraft(contact: Self.makeContact(name: name, phones: phones, emails: emails))
         case (.openMap, .geo(_, let lat, let lon)):
-            if let url = PayloadLinks.map(lat: lat, lon: lon) { open(url) }
+            open(PayloadLinks.map(lat: lat, lon: lon))
         case (.copyAccount, .vietQr(_, let info)):
             copy(info.account, toastKey: "toast_account_copied")
         default:
@@ -44,7 +44,12 @@ final class ActionRunner: ObservableObject {
         }
     }
 
-    private func open(_ url: URL) {
+    /// `nil` (không dựng được URL) hoặc không có app mở được thì báo toast, không im lặng.
+    private func open(_ url: URL?) {
+        guard let url else {
+            toast = L("toast_no_app")
+            return
+        }
         UIApplication.shared.open(url) { [weak self] opened in
             if !opened { Task { @MainActor in self?.toast = L("toast_no_app") } }
         }

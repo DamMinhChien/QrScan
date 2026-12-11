@@ -24,19 +24,25 @@ enum ContentBuilder {
         )
     }
 
-    /// Tên ngân hàng theo BIN: bảng BIN của core là `internal` nên không gọi trực tiếp được;
-    /// dựng thử một VietQR rồi đọc lại bằng `parseVietQr`. `nil` nếu BIN không có trong bảng.
-    static func bankName(forBin bin: String) -> String? {
-        let sample = vietQr(bankBin: bin, account: "0", amount: nil, memo: nil)
-        return VietQrKt.parseVietQr(raw: sample)?.bankName
-    }
+    /// Danh sách ngân hàng để chọn (VietQrBank.kt, public), đã sắp theo tên.
+    static let banks: [BankOption] = {
+        let list: Any = VietQrBankKt.vietQrBankList()
+        let items = (list as? [VietQrBank]) ?? (list as? NSArray)?.compactMap { $0 as? VietQrBank } ?? []
+        return items.map { BankOption(bin: $0.bin, name: $0.name) }
+    }()
 
-    /// Enum Kotlin lấy theo `name` (không phụ thuộc cách Kotlin/Native đặt tên case); không thấy thì lấy phần tử đầu.
+    /// Chọn thẳng phần tử enum Kotlin theo tên case để trình biên dịch báo nếu tên sai.
     private static func kotlinSecurity(_ auth: WifiAuth) -> WifiSecurity {
-        let values = WifiSecurity.values()
-        for index in 0..<Int(values.size) {
-            if let value = values.get(index: Int32(index)), value.name == auth.rawValue { return value }
+        switch auth {
+        case .open: return WifiSecurity.open
+        case .wpa: return WifiSecurity.wpa
+        case .wep: return WifiSecurity.wep
         }
-        return values.get(index: 0)!
     }
+}
+
+struct BankOption: Identifiable, Equatable {
+    let bin: String
+    let name: String
+    var id: String { bin }
 }

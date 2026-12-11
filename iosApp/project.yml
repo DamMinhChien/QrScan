@@ -68,8 +68,8 @@ targets:
             echo "Bỏ qua Gradle vì IDE đã build framework"
             exit 0
           fi
-          # Xcode không đọc PATH của terminal: nạp ~/.zprofile để tìm JDK nếu cần.
-          [ -f "$HOME/.zprofile" ] && . "$HOME/.zprofile" || true
+          # Script chạy dưới /bin/sh và không đọc PATH của terminal: chỉ cho Gradle biết JDK 21 (nếu có).
+          export JAVA_HOME=$(/usr/libexec/java_home -v 21 2>/dev/null || echo "$JAVA_HOME")
           cd "$SRCROOT/.."
           ./gradlew :core:embedAndSignAppleFrameworkForXcode
 

@@ -6,10 +6,66 @@ import XCTest
 final class CreateAndBridgeTests: XCTestCase {
     func testParseAmount() {
         XCTAssertEqual(CreateDraft.parseAmount(""), .empty)
-        XCTAssertEqual(CreateDraft.parseAmount(" 100.000 "), .amount(100_000))
-        XCTAssertEqual(CreateDraft.parseAmount("1,500"), .amount(1_500))
+        XCTAssertEqual(CreateDraft.parseAmount(" 100000 "), .amount(100_000))
+        XCTAssertEqual(CreateDraft.parseAmount("100.000"), .invalid)
+        XCTAssertEqual(CreateDraft.parseAmount("1,500"), .invalid)
         XCTAssertEqual(CreateDraft.parseAmount("0"), .invalid)
         XCTAssertEqual(CreateDraft.parseAmount("12a"), .invalid)
+        XCTAssertEqual(CreateDraft.parseAmount("1234567890123"), .amount(1_234_567_890_123))
+        XCTAssertEqual(CreateDraft.parseAmount("12345678901234"), .invalid)
+    }
+
+    private func vietQrDraft(account: String = "12345678", amount: String = "", memo: String = "") -> CreateDraft {
+        var draft = CreateDraft()
+        draft.kind = .vietQr
+        draft.bankBin = "970415"
+        draft.account = account
+        draft.amount = amount
+        draft.memo = memo
+        return draft
+    }
+
+    func testVietQrAccountValidation() {
+        XCTAssertEqual(vietQrDraft(account: "123").build(), .failure(.account))
+        XCTAssertEqual(vietQrDraft(account: String(repeating: "1", count: 20)).build(), .failure(.account))
+        XCTAssertEqual(vietQrDraft(account: "12ab5678").build(), .failure(.account))
+        XCTAssertNotNil(try? vietQrDraft(account: String(repeating: "1", count: 19)).build().get())
+    }
+
+    func testVietQrAmountWithDotIsRejected() {
+        XCTAssertEqual(vietQrDraft(amount: "100.000").build(), .failure(.amount))
+    }
+
+    func testVietQrMemoRules() {
+        XCTAssertEqual(vietQrDraft(memo: String(repeating: "a", count: 26)).build(), .failure(.memoTooLong))
+        XCTAssertEqual(vietQrDraft(memo: "chuyển 🎉").build(), .failure(.memoNotAscii))
+        XCTAssertEqual(vietQrDraft(memo: "👨‍👩‍👧‍👦").build(), .failure(.memoNotAscii))
+        // 25 ký tự có dấu: sau khi bỏ dấu vẫn đúng 25 nên hợp lệ.
+        XCTAssertNotNil(try? vietQrDraft(memo: String(repeating: "ế", count: 25)).build().get())
+        XCTAssertEqual(vietQrDraft(memo: String(repeating: "ế", count: 26)).build(), .failure(.memoTooLong))
+    }
+
+    func testAsciiMemoFoldsVietnameseDiacritics() {
+        XCTAssertEqual(try? CreateDraft.asciiMemo("Đặng Văn Hiếu trả tiền").get(), "Dang Van Hieu tra tien")
+        XCTAssertEqual(try? CreateDraft.asciiMemo("đi chơi").get(), "di choi")
+    }
+
+    func testWifiValidation() {
+        var draft = CreateDraft()
+        draft.kind = .wifi
+        draft.ssid = "  Home  "
+        draft.wifiSecurity = .wpa
+        draft.wifiPassword = ""
+        XCTAssertEqual(draft.build(), .failure(.required))
+        draft.ssid = "   "
+        draft.wifiPassword = "secret123"
+        XCTAssertEqual(draft.build(), .failure(.required))
+        draft.ssid = "  Home  "
+        let built = try? draft.build().get()
+        XCTAssertEqual(built?.title, "Home")
+        draft.wifiSecurity = .open
+        draft.wifiPassword = ""
+        XCTAssertNotNil(try? draft.build().get())
     }
 
     func testEmptyDraftFailsValidation() {
@@ -66,7 +122,7 @@ final class CreateAndBridgeTests: XCTestCase {
             amount: 100_000, memo: "Tra tien", crcValid: true
         )
         XCTAssertEqual(Payload.classify(raw: raw), .vietQr(raw: raw, info: expected))
-        XCTAssertEqual(ContentBuilder.bankName(forBin: "970415"), "VietinBank")
+        XCTAssertTrue(ContentBuilder.banks.contains(BankOption(bin: "970415", name: "VietinBank")))
     }
 
     func testContactRoundTrip() {

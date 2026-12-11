@@ -26,6 +26,8 @@ enum DraftError: Error, Equatable {
     case bankBin
     case amount
     case memoTooLong
+    case memoNotAscii
+    case account
 
     var messageKey: String {
         switch self {
@@ -33,6 +35,8 @@ enum DraftError: Error, Equatable {
         case .bankBin: return "validation_bank_bin"
         case .amount: return "validation_amount"
         case .memoTooLong: return "validation_memo_length"
+        case .memoNotAscii: return "validation_memo_ascii"
+        case .account: return "validation_account"
         }
     }
 }
@@ -41,8 +45,11 @@ enum DraftError: Error, Equatable {
 struct CreateDraft: Equatable {
     static let titleLimit = 40
     static let bankBinLength = 6
-    /// TLV lồng nhau của VietQR có độ dài 2 chữ số: tag 62 chứa tag 08 (4 ký tự đầu) nên nội dung tối đa 95; chừa dư.
-    static let memoLimit = 90
+    /// Giống androidApp/.../create/CreateInput.kt: tài khoản 4-19 chữ số, số tiền tối đa 13 chữ số, nội dung tối đa 25 ký tự.
+    /// core ném IllegalArgumentException khi TLV dài quá 99 ký tự nên phải chặn trước khi gọi Kotlin.
+    static let accountLengths = 4...19
+    static let maxAmountDigits = 13
+    static let memoLimit = 25
 
     var kind: CreateKind = .text
     var text = ""
@@ -74,10 +81,17 @@ struct CreateDraft: Equatable {
     }
 
     private func buildWifi() -> Result<BuiltCode, DraftError> {
-        guard !ssid.trimmingCharacters(in: .whitespaces).isEmpty else { return .failure(.required) }
-        let password = wifiPassword.isEmpty ? nil : wifiPassword
-        let raw = ContentBuilder.wifi(ssid: ssid, password: password, security: wifiSecurity, hidden: wifiHidden)
-        return .success(BuiltCode(title: Self.shortTitle(ssid), raw: raw))
+        let name = ssid.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !name.isEmpty else { return .failure(.required) }
+        let needsPassword = wifiSecurity != .open
+        if needsPassword, wifiPassword.isEmpty { return .failure(.required) }
+        let raw = ContentBuilder.wifi(
+            ssid: name,
+            password: needsPassword ? wifiPassword : nil,
+            security: wifiSecurity,
+            hidden: wifiHidden
+        )
+        return .success(BuiltCode(title: Self.shortTitle(name), raw: raw))
     }
 
     private func buildContact() -> Result<BuiltCode, DraftError> {
@@ -89,22 +103,46 @@ struct CreateDraft: Equatable {
 
     private func buildVietQr() -> Result<BuiltCode, DraftError> {
         let bin = bankBin.trimmingCharacters(in: .whitespaces)
-        guard bin.count == Self.bankBinLength, bin.allSatisfy({ $0.isASCII && $0.isNumber }) else {
+        guard bin.unicodeScalars.count == Self.bankBinLength, Self.isAsciiDigits(bin) else {
             return .failure(.bankBin)
         }
         let accountNumber = account.trimmingCharacters(in: .whitespaces)
-        guard !accountNumber.isEmpty else { return .failure(.required) }
+        guard Self.isAsciiDigits(accountNumber), Self.accountLengths.contains(accountNumber.unicodeScalars.count) else {
+            return .failure(.account)
+        }
         let parsedAmount = Self.parseAmount(amount)
         if parsedAmount == .invalid { return .failure(.amount) }
-        let note = memo.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard note.count <= Self.memoLimit else { return .failure(.memoTooLong) }
-        let raw = ContentBuilder.vietQr(
-            bankBin: bin,
-            account: accountNumber,
-            amount: parsedAmount.value,
-            memo: note.isEmpty ? nil : note
-        )
-        return .success(BuiltCode(title: accountNumber, raw: raw))
+        switch Self.asciiMemo(memo) {
+        case .failure(let error):
+            return .failure(error)
+        case .success(let text):
+            let raw = ContentBuilder.vietQr(
+                bankBin: bin,
+                account: accountNumber,
+                amount: parsedAmount.value,
+                memo: text.isEmpty ? nil : text
+            )
+            return .success(BuiltCode(title: accountNumber, raw: raw))
+        }
+    }
+
+    /// Bỏ dấu (đ/Đ thành d/D) rồi yêu cầu chỉ còn ASCII in được (0x20-0x7E) và tối đa 25 đơn vị UTF-16 (không dùng
+    /// Character.count: emoji ghép là 1 Character nhưng dài nhiều đơn vị). Emoji hay ký tự lạ còn lại thì báo lỗi.
+    static func asciiMemo(_ input: String) -> Result<String, DraftError> {
+        let folded = input
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+            .replacingOccurrences(of: "đ", with: "d")
+            .replacingOccurrences(of: "Đ", with: "D")
+            .folding(options: .diacriticInsensitive, locale: nil)
+        guard folded.unicodeScalars.allSatisfy({ (0x20...0x7E).contains($0.value) }) else {
+            return .failure(.memoNotAscii)
+        }
+        guard folded.utf16.count <= memoLimit else { return .failure(.memoTooLong) }
+        return .success(folded)
+    }
+
+    private static func isAsciiDigits(_ value: String) -> Bool {
+        !value.isEmpty && value.unicodeScalars.allSatisfy { (0x30...0x39).contains($0.value) }
     }
 
     /// Kết quả đọc ô số tiền.
@@ -119,13 +157,12 @@ struct CreateDraft: Equatable {
         }
     }
 
-    /// Ô trống nghĩa là không có số tiền; có nội dung thì phải là số nguyên dương (bỏ dấu `.`, `,` và khoảng trắng).
+    /// Ô trống nghĩa là không có số tiền; có nội dung thì chỉ gồm chữ số (không chấp nhận dấu chấm, phẩy), > 0, tối đa 13 chữ số.
     static func parseAmount(_ input: String) -> AmountInput {
         let trimmed = input.trimmingCharacters(in: .whitespaces)
         if trimmed.isEmpty { return .empty }
-        let digits = trimmed.filter { !" .,".contains($0) }
-        guard !digits.isEmpty, digits.allSatisfy({ $0.isASCII && $0.isNumber }),
-              let number = Int64(digits), number > 0 else { return .invalid }
+        guard isAsciiDigits(trimmed), trimmed.unicodeScalars.count <= maxAmountDigits,
+              let number = Int64(trimmed), number > 0 else { return .invalid }
         return .amount(number)
     }
 
