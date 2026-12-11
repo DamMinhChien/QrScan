@@ -93,7 +93,7 @@ internal fun VietQrForm(onGenerate: (String) -> Unit, modifier: Modifier = Modif
         BankPicker(selectedBin = bank, onSelect = { bank = it })
         Field(account, { account = it.filter(Char::isDigit) }, R.string.bank_account, KeyboardType.Number)
         Field(amount, { amount = it.filter(Char::isDigit) }, R.string.create_field_amount, KeyboardType.Number)
-        Field(memo, { memo = it.take(MAX_MEMO_LENGTH) }, R.string.memo)
+        Field(memo, { memo = toBankMemo(it).take(MAX_MEMO_LENGTH) }, R.string.memo)
         GenerateButton(buildContent(CreateInput.VietQr(bank, account, amount, memo)), onGenerate)
     }
 }

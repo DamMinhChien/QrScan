@@ -69,4 +69,15 @@ class CreateInputTest {
         assertNull(buildContent(CreateInput.VietQr(BANK, ACCOUNT, "12abc", "")))
         assertNull(buildContent(CreateInput.VietQr(BANK, ACCOUNT, "", "x".repeat(MAX_MEMO_LENGTH + 1))))
     }
+
+    @Test
+    fun `noi dung chuyen khoan bo dau tieng Viet`() {
+        assertEquals("Ung ho dong bao", toBankMemo("Ủng hộ đồng bào"))
+        assertEquals("Dao 5 ", toBankMemo("Đào 5 \uD83D\uDE00"))
+    }
+
+    @Test
+    fun `vietqr tu choi noi dung co dau`() {
+        assertNull(buildContent(CreateInput.VietQr(BANK, ACCOUNT, "", "ủng hộ")))
+    }
 }
