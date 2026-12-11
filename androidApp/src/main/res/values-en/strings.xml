@@ -77,9 +77,17 @@
     <string name="create_save">Save</string>
     <string name="create_title_label">Name</string>
     <string name="create_saved_toast">Saved to “Mine”</string>
-    <string name="create_save_image">Save image to gallery</string>
+    <string name="create_save_image">Save image</string>
     <string name="create_image_saved">Image saved to gallery</string>
     <string name="create_image_failed">Could not save or share the image</string>
     <string name="create_mine_empty">Nothing here yet. Create a code and tap “Save to Mine” to reuse it offline.</string>
     <string name="camera_unavailable">No usable camera on this device. You can still pick a photo that contains a code.</string>
+    <string name="scan_offline_badge">Offline · no ads</string>
+    <string name="scan_hint_title">Point at a code</string>
+    <string name="scan_hint_body">Reads QR codes and barcodes, no internet needed</string>
+    <string name="scan_flash">Flash</string>
+    <string name="scan_photo">From photo</string>
+    <string name="result_valid">Valid code</string>
+    <string name="history_today">Today</string>
+    <string name="history_yesterday">Yesterday</string>
 </resources>

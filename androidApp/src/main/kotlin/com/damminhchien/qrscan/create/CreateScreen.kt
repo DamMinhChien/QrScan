@@ -5,14 +5,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.PrimaryTabRow
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Tab
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -24,42 +19,44 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import com.damminhchien.qrscan.R
 import com.damminhchien.qrscan.data.CodeRepository
+import com.damminhchien.qrscan.ui.Dimens
+import com.damminhchien.qrscan.ui.ScreenTitle
+import com.damminhchien.qrscan.ui.SegmentedControl
 import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
-
-private val ScreenPadding = 16.dp
 
 /** Hai mục: tạo mã mới và danh sách "Của tôi" (mã đã lưu, mở lại bất cứ lúc nào, offline). */
 object CreateScreen : Screen {
 
-    @OptIn(ExperimentalMaterial3Api::class)
     @Composable
     override fun Content() {
         val navigator = LocalNavigator.currentOrThrow
         var section by rememberSaveable { mutableIntStateOf(0) }
         val stateHolder = rememberSaveableStateHolder()
-        val titles = listOf(R.string.create_section_new, R.string.create_section_mine)
+        val titles = listOf(stringResource(R.string.create_section_new), stringResource(R.string.create_section_mine))
 
-        Scaffold(topBar = { TopAppBar(title = { Text(stringResource(R.string.tab_create)) }) }) { padding ->
-            Column(Modifier.fillMaxSize().padding(padding)) {
-                PrimaryTabRow(selectedTabIndex = section) {
-                    titles.forEachIndexed { index, title ->
-                        Tab(selected = section == index, onClick = { section = index }, text = { Text(stringResource(title)) })
-                    }
-                }
-                // Giữ nội dung đang nhập khi người dùng xem thử mục "Của tôi" rồi quay lại.
-                stateHolder.SaveableStateProvider(section) {
-                    if (section == 0) {
-                        NewCodeSection()
-                    } else {
-                        SavedCodesSection(onOpen = { navigator.push(QrViewScreen(it.title, it.raw)) })
-                    }
+        Column(Modifier.fillMaxSize().statusBarsPadding()) {
+            ScreenTitle(
+                text = stringResource(R.string.tab_create),
+                modifier = Modifier.padding(start = Dimens.ScreenPadding, end = Dimens.ScreenPadding, top = Dimens.ScreenPadding),
+            )
+            SegmentedControl(
+                options = titles,
+                selectedIndex = section,
+                onSelect = { section = it },
+                modifier = Modifier.padding(horizontal = Dimens.ScreenPadding, vertical = Dimens.GapLarge),
+            )
+            // Giữ nội dung đang nhập khi người dùng xem thử mục "Của tôi" rồi quay lại.
+            stateHolder.SaveableStateProvider(section) {
+                if (section == 0) {
+                    NewCodeSection()
+                } else {
+                    SavedCodesSection(onOpen = { navigator.push(QrViewScreen(it.title, it.raw)) })
                 }
             }
         }
@@ -78,8 +75,8 @@ private fun NewCodeSection(modifier: Modifier = Modifier) {
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(ScreenPadding),
-        verticalArrangement = Arrangement.spacedBy(ScreenPadding),
+            .padding(start = Dimens.ScreenPadding, end = Dimens.ScreenPadding, bottom = Dimens.ScreenPadding),
+        verticalArrangement = Arrangement.spacedBy(Dimens.GapLarge),
     ) {
         TypeChips(selected = type, onSelect = {
             type = it

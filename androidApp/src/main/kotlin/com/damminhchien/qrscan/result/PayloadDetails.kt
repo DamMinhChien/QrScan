@@ -10,7 +10,6 @@ import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -28,6 +27,9 @@ import com.damminhchien.qrscan.payload.ScanPayload
 private val DetailSpacing = 8.dp
 private const val TEXT_PREVIEW_LIMIT = 200
 private const val PASSWORD_MASK = "••••••••"
+
+/** Có gì để hiện dưới phần đầu thẻ không (Wi-Fi mở không có mật khẩu thì không còn gì). */
+internal fun hasDetails(payload: ScanPayload): Boolean = payload !is ScanPayload.Wifi || payload.password != null
 
 /** Nội dung chi tiết của một mã đã nhận diện, mỗi loại một khối. */
 @Composable
@@ -75,7 +77,6 @@ private fun SmsDetails(sms: ScanPayload.Sms) {
 @Composable
 private fun ContactDetails(contact: ScanPayload.Contact) {
     Column(verticalArrangement = Arrangement.spacedBy(DetailSpacing)) {
-        contact.name?.let { Text(it, style = MaterialTheme.typography.titleSmall) }
         if (contact.phones.isNotEmpty()) Value(contact.phones.joinToString("\n"))
         if (contact.emails.isNotEmpty()) Secondary(contact.emails.joinToString("\n"))
     }
@@ -85,8 +86,6 @@ private fun ContactDetails(contact: ScanPayload.Contact) {
 private fun WifiDetails(wifi: ScanPayload.Wifi) {
     Column(verticalArrangement = Arrangement.spacedBy(DetailSpacing)) {
         var showPassword by rememberSaveable { mutableStateOf(false) }
-        DetailRow(stringResource(R.string.wifi_ssid), wifi.ssid)
-        DetailRow(stringResource(R.string.wifi_security), stringResource(wifiSecurityRes(wifi.security)))
         wifi.password?.let { password ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -115,7 +114,6 @@ private fun VietQrDetails(qr: ScanPayload.VietQr) {
         val info = qr.info
         DetailRow(stringResource(R.string.bank_name), info.bankName ?: info.bankBin)
         DetailRow(stringResource(R.string.bank_account), info.account)
-        info.amount?.let { DetailRow(stringResource(R.string.amount), formatVnd(it)) }
         info.memo?.let { DetailRow(stringResource(R.string.memo), it) }
         if (!info.crcValid) Warning(stringResource(R.string.vietqr_crc_warning))
     }

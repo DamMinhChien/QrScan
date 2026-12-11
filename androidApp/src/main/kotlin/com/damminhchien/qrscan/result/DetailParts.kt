@@ -14,13 +14,17 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 private val WarningPadding = 16.dp
 private val WarningSpacing = 8.dp
 
 @Composable
-internal fun Value(text: String) = Text(text, style = MaterialTheme.typography.bodyLarge)
+internal fun Value(text: String) = Text(text, style = ValueStyle())
+
+@Composable
+private fun ValueStyle() = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold)
 
 @Composable
 internal fun Secondary(text: String) = Text(
@@ -37,7 +41,7 @@ internal fun DetailRow(label: String, value: String, modifier: Modifier = Modifi
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        Text(text = value, style = MaterialTheme.typography.bodyLarge)
+        Text(text = value, style = ValueStyle())
     }
 }
 

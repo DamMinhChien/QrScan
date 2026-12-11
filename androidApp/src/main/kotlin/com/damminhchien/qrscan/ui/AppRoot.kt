@@ -1,17 +1,14 @@
 package com.damminhchien.qrscan.ui
 
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import cafe.adriel.voyager.navigator.tab.CurrentTab
@@ -28,11 +25,12 @@ import com.damminhchien.qrscan.scan.ScanTab
  */
 @Composable
 fun AppRoot(modifier: Modifier = Modifier) {
-    val colors = if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()
-    MaterialTheme(colorScheme = colors) {
+    QrScanTheme {
         TabNavigator(ScanTab) {
             Scaffold(
                 modifier = modifier,
+                // Mỗi màn tự chừa chỗ cho thanh trạng thái (camera cần tràn lên sát mép trên).
+                contentWindowInsets = WindowInsets(0),
                 bottomBar = {
                     NavigationBar {
                         TabItem(ScanTab)

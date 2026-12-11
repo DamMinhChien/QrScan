@@ -77,9 +77,17 @@
     <string name="create_save">Lưu</string>
     <string name="create_title_label">Tên gợi nhớ</string>
     <string name="create_saved_toast">Đã lưu vào “Của tôi”</string>
-    <string name="create_save_image">Lưu ảnh vào thư viện</string>
+    <string name="create_save_image">Lưu ảnh</string>
     <string name="create_image_saved">Đã lưu ảnh vào thư viện</string>
     <string name="create_image_failed">Không lưu hoặc chia sẻ được ảnh</string>
     <string name="create_mine_empty">Chưa có mã nào. Tạo một mã rồi bấm “Lưu vào Của tôi” để dùng lại offline.</string>
     <string name="camera_unavailable">Thiết bị này không có camera dùng được. Bạn vẫn có thể chọn ảnh có mã từ thư viện.</string>
+    <string name="scan_offline_badge">Ngoại tuyến · không quảng cáo</string>
+    <string name="scan_hint_title">Đưa mã vào khung</string>
+    <string name="scan_hint_body">Tự nhận mã QR và mã vạch, không cần mạng</string>
+    <string name="scan_flash">Đèn flash</string>
+    <string name="scan_photo">Từ ảnh</string>
+    <string name="result_valid">Mã hợp lệ</string>
+    <string name="history_today">Hôm nay</string>
+    <string name="history_yesterday">Hôm qua</string>
 </resources>

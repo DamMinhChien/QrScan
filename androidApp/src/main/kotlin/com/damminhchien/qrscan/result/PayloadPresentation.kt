@@ -15,10 +15,13 @@ import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Phone
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Wifi
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.damminhchien.qrscan.R
 import com.damminhchien.qrscan.payload.ScanPayload
 import com.damminhchien.qrscan.payload.WifiSecurity
+import com.damminhchien.qrscan.ui.Palette
 import java.text.NumberFormat
 import java.util.Locale
 
@@ -84,3 +87,22 @@ internal fun wifiSecurityRes(security: WifiSecurity): Int = when (security) {
 
 /** Số tiền VNĐ theo kiểu Việt Nam (dấu chấm ngăn nghìn, ký hiệu ₫), không phụ thuộc ngôn ngữ máy. */
 internal fun formatVnd(amount: Long): String = NumberFormat.getCurrencyInstance(VIETNAM_LOCALE).format(amount)
+
+/** Màu nhấn của từng loại mã (ô biểu tượng, nhãn loại); tự đổi sắc độ theo sáng/tối. */
+@Composable
+internal fun payloadTint(payload: ScanPayload): Color = when (payload) {
+    is ScanPayload.Wifi -> Palette.Blue
+    is ScanPayload.VietQr -> Palette.Green
+    is ScanPayload.Url, is ScanPayload.Geo -> Palette.Teal
+    is ScanPayload.Text -> Palette.Slate
+    is ScanPayload.Contact, is ScanPayload.Email -> Palette.Violet
+    is ScanPayload.Phone, is ScanPayload.Sms -> Palette.Orange
+}.current()
+
+/** Dòng chữ lớn ở đầu thẻ kết quả (tên mạng, số tiền, tên liên hệ); null nếu loại mã không có ý chính nào nổi bật. */
+internal fun payloadHeadline(payload: ScanPayload): String? = when (payload) {
+    is ScanPayload.Wifi -> payload.ssid
+    is ScanPayload.VietQr -> payload.info.amount?.let(::formatVnd)
+    is ScanPayload.Contact -> payload.name
+    else -> null
+}

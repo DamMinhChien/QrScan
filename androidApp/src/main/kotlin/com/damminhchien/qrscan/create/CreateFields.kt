@@ -1,19 +1,23 @@
 package com.damminhchien.qrscan.create
 
-import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -22,17 +26,29 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.damminhchien.qrscan.R
 import com.damminhchien.qrscan.payload.WifiSecurity
 import com.damminhchien.qrscan.result.wifiSecurityRes
+import com.damminhchien.qrscan.ui.Dimens
+import com.damminhchien.qrscan.ui.PrimaryButton
+import com.damminhchien.qrscan.ui.SecondaryButton
+import com.damminhchien.qrscan.ui.SegmentedControl
 import com.damminhchien.qrscan.vietqr.VietQrBank
 import com.damminhchien.qrscan.vietqr.vietQrBankList
 
 private val FieldSpacing = 12.dp
 private val ChipSpacing = 8.dp
+private val TypeTileHeight = 76.dp
+private val TypeTileBorder = 2.dp
+private val TypeTilePadding = 4.dp
+private val TypeTileGap = 6.dp
 
 /** Các biểu mẫu nhập liệu; mỗi biểu mẫu gọi [onGenerate] với nội dung đã dựng khi người dùng bấm Tạo mã. */
 @Composable
@@ -52,15 +68,11 @@ internal fun WifiForm(onGenerate: (String) -> Unit, modifier: Modifier = Modifie
     var hidden by rememberSaveable { mutableStateOf(false) }
     FormColumn(modifier) {
         Field(ssid, { ssid = it }, R.string.wifi_ssid)
-        Row(horizontalArrangement = Arrangement.spacedBy(ChipSpacing)) {
-            WifiSecurity.entries.forEach { option ->
-                FilterChip(
-                    selected = security == option,
-                    onClick = { security = option },
-                    label = { Text(stringResource(wifiSecurityRes(option))) },
-                )
-            }
-        }
+        SegmentedControl(
+            options = WifiSecurity.entries.map { stringResource(wifiSecurityRes(it)) },
+            selectedIndex = WifiSecurity.entries.indexOf(security),
+            onSelect = { security = WifiSecurity.entries[it] },
+        )
         if (security != WifiSecurity.Open) Field(password, { password = it }, R.string.wifi_password)
         Row(verticalAlignment = Alignment.CenterVertically) {
             Checkbox(checked = hidden, onCheckedChange = { hidden = it })
@@ -104,9 +116,11 @@ private fun BankPicker(selectedBin: String, onSelect: (String) -> Unit, modifier
     val banks = vietQrBankList()
     val selected: VietQrBank? = banks.firstOrNull { it.bin == selectedBin }
     Column(modifier) {
-        OutlinedButton(onClick = { open = true }, modifier = Modifier.fillMaxWidth()) {
-            Text(selected?.name ?: stringResource(R.string.create_pick_bank))
-        }
+        SecondaryButton(
+            text = selected?.name ?: stringResource(R.string.create_pick_bank),
+            onClick = { open = true },
+            modifier = Modifier.fillMaxWidth(),
+        )
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             banks.forEach { bank ->
                 DropdownMenuItem(
@@ -121,20 +135,40 @@ private fun BankPicker(selectedBin: String, onSelect: (String) -> Unit, modifier
     }
 }
 
-/** Hàng chọn loại mã: Văn bản/Link, Wi-Fi, Danh bạ, VietQR. */
+/** Hàng bốn ô chọn loại mã: Văn bản/Link, Wi-Fi, Danh bạ, VietQR. */
 @Composable
 internal fun TypeChips(selected: ContentType, onSelect: (ContentType) -> Unit, modifier: Modifier = Modifier) {
-    Row(
-        modifier = modifier.horizontalScroll(rememberScrollState()),
-        horizontalArrangement = Arrangement.spacedBy(ChipSpacing),
-    ) {
+    Row(modifier = modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(ChipSpacing)) {
         ContentType.entries.forEach { type ->
-            FilterChip(
-                selected = selected == type,
-                onClick = { onSelect(type) },
-                label = { Text(stringResource(type.labelRes)) },
-            )
+            TypeTileButton(type, selected = selected == type, onClick = { onSelect(type) }, modifier = Modifier.weight(1f))
         }
+    }
+}
+
+@Composable
+private fun TypeTileButton(type: ContentType, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val shape = RoundedCornerShape(Dimens.TileRadius)
+    val color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
+    Column(
+        modifier = modifier
+            .heightIn(min = TypeTileHeight)
+            .clip(shape)
+            .background(if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerLowest)
+            .border(TypeTileBorder, if (selected) MaterialTheme.colorScheme.primary else Color.Transparent, shape)
+            .selectable(selected = selected, onClick = onClick, role = Role.RadioButton)
+            .padding(horizontal = TypeTilePadding),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(TypeTileGap, Alignment.CenterVertically),
+    ) {
+        Icon(type.icon, contentDescription = null, tint = color)
+        Text(
+            text = stringResource(type.labelRes),
+            style = MaterialTheme.typography.labelMedium,
+            color = color,
+            textAlign = TextAlign.Center,
+            maxLines = 1,
+            modifier = Modifier.fillMaxWidth(),
+        )
     }
 }
 
@@ -159,13 +193,21 @@ private fun Field(
         label = { Text(stringResource(labelRes)) },
         singleLine = singleLine,
         keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
+        shape = RoundedCornerShape(Dimens.FieldRadius),
+        colors = OutlinedTextFieldDefaults.colors(
+            focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+            unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+        ),
         modifier = Modifier.fillMaxWidth(),
     )
 }
 
 @Composable
 private fun GenerateButton(content: String?, onGenerate: (String) -> Unit) {
-    Button(onClick = { content?.let(onGenerate) }, enabled = content != null, modifier = Modifier.fillMaxWidth()) {
-        Text(stringResource(R.string.create_generate))
-    }
+    PrimaryButton(
+        text = stringResource(R.string.create_generate),
+        onClick = { content?.let(onGenerate) },
+        enabled = content != null,
+    )
 }

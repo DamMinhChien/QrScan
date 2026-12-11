@@ -5,12 +5,15 @@ import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -22,6 +25,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
@@ -30,11 +34,16 @@ import androidx.compose.ui.unit.dp
 import com.damminhchien.qrscan.R
 import com.damminhchien.qrscan.payload.classify
 import com.damminhchien.qrscan.result.payloadSummary
+import com.damminhchien.qrscan.ui.AppCard
+import com.damminhchien.qrscan.ui.PrimaryButton
+import com.damminhchien.qrscan.ui.SecondaryButton
 import com.google.zxing.WriterException
 
 private const val QR_SIZE_PX = 1024
 private const val TAG = "QrPreview"
-private val QrDisplaySize = 280.dp
+private val QrDisplaySize = 248.dp
+private val QrCardPadding = 24.dp
+private val QrCorner = 16.dp
 private val BlockSpacing = 12.dp
 
 /**
@@ -67,35 +76,47 @@ internal fun QrPreview(
             Text(stringResource(R.string.create_too_long), color = MaterialTheme.colorScheme.error)
             return@Column
         }
-        Image(
-            bitmap = bitmap.asImageBitmap(),
-            contentDescription = stringResource(R.string.create_qr_description),
-            filterQuality = FilterQuality.None,
-            modifier = Modifier.size(QrDisplaySize),
-        )
+        AppCard(modifier = Modifier.fillMaxWidth()) {
+            Image(
+                bitmap = bitmap.asImageBitmap(),
+                contentDescription = stringResource(R.string.create_qr_description),
+                filterQuality = FilterQuality.None,
+                modifier = Modifier
+                    .align(Alignment.CenterHorizontally)
+                    .padding(QrCardPadding)
+                    .size(QrDisplaySize)
+                    .clip(RoundedCornerShape(QrCorner)),
+            )
+        }
         if (onSaveMine != null) {
-            Button(onClick = { askTitle = true }, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.create_save_mine))
+            PrimaryButton(
+                text = stringResource(R.string.create_save_mine),
+                icon = Icons.Default.Bookmark,
+                onClick = { askTitle = true },
+            )
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(BlockSpacing)) {
+            if (canSaveToGallery()) {
+                SecondaryButton(
+                    text = stringResource(R.string.create_save_image),
+                    onClick = {
+                        val saved = saveQrToGallery(context, bitmap)
+                        val message = if (saved) R.string.create_image_saved else R.string.create_image_failed
+                        Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+                    },
+                    modifier = Modifier.weight(1f),
+                )
             }
-        }
-        if (canSaveToGallery()) {
-            OutlinedButton(
+            SecondaryButton(
+                text = stringResource(R.string.action_share),
                 onClick = {
-                    val saved = saveQrToGallery(context, bitmap)
-                    val message = if (saved) R.string.create_image_saved else R.string.create_image_failed
-                    Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+                    if (!shareQrImage(context, bitmap)) {
+                        Toast.makeText(context, R.string.create_image_failed, Toast.LENGTH_SHORT).show()
+                    }
                 },
-                modifier = Modifier.fillMaxWidth(),
-            ) { Text(stringResource(R.string.create_save_image)) }
+                modifier = Modifier.weight(1f),
+            )
         }
-        OutlinedButton(
-            onClick = {
-                if (!shareQrImage(context, bitmap)) {
-                    Toast.makeText(context, R.string.create_image_failed, Toast.LENGTH_SHORT).show()
-                }
-            },
-            modifier = Modifier.fillMaxWidth(),
-        ) { Text(stringResource(R.string.action_share)) }
     }
 
     if (askTitle && onSaveMine != null) {
