@@ -10,7 +10,7 @@ import cafe.adriel.voyager.navigator.tab.Tab
 import cafe.adriel.voyager.navigator.tab.TabOptions
 import com.damminhchien.qrscan.R
 
-/** Khung tab; Task 7 thay thân [Content] bằng màn hình thật (giữ nguyên object, index và options). */
+/** Tab Quét: chứa Navigator riêng để mở màn Kết quả mà vẫn giữ thanh tab bên dưới. */
 object ScanTab : Tab {
     override val options: TabOptions
         @Composable
