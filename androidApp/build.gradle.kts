@@ -3,6 +3,11 @@ import com.android.build.api.dsl.ApplicationExtension
 plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.composeCompiler)
+    alias(libs.plugins.ksp)
+}
+
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
 }
 
 // Khóa ký bản release đọc từ .env ở gốc repo (không commit) hoặc biến môi trường; thiếu thì release không ký.
@@ -86,6 +91,22 @@ dependencies {
     implementation(libs.compose.foundation)
     implementation(libs.compose.material3)
     implementation(libs.compose.ui)
+    implementation(libs.compose.material.icons.extended)
+    implementation(libs.koin.core)
+    implementation(libs.koin.android)
+    implementation(libs.koin.compose)
+    implementation(libs.voyager.navigator)
+    implementation(libs.voyager.tab.navigator)
+
+    implementation(libs.camerax.core)
+    implementation(libs.camerax.camera2)
+    implementation(libs.camerax.lifecycle)
+    implementation(libs.camerax.view)
+    implementation(libs.mlkit.barcode.scanning)
+    implementation(libs.zxing.core)
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    ksp(libs.androidx.room.compiler)
 
     implementation(libs.compose.uiToolingPreview)
     debugImplementation(libs.compose.uiTooling)
@@ -93,4 +114,5 @@ dependencies {
     testImplementation(libs.kotlin.test)
     // Kotlin tích hợp sẵn của AGP không tự chọn biến thể JUnit cho kotlin-test như plugin kotlin-android trước đây.
     testImplementation(libs.kotlin.test.junit)
+    testImplementation(libs.androidx.room.testing)
 }
