@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Biểu tượng tạm (khung quét); sẽ làm lại ở Task 11. -->
+<!-- Biểu tượng mã QR đơn giản: ba ô định vị và vài module, nằm trong vùng an toàn 66dp ở giữa. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
@@ -7,5 +7,6 @@
     android:viewportHeight="108">
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M30,30h16v5h-11v11h-5zM62,30h16v16h-5v-11h-11zM30,62h5v11h11v5h-16zM73,62h5v16h-16v-5h11zM38,52h32v4h-32z" />
+        android:fillType="evenOdd"
+        android:pathData="M30,30h20v20h-20zM34,34h12v12h-12zM37,37h6v6h-6zM58,30h20v20h-20zM62,34h12v12h-12zM65,37h6v6h-6zM30,58h20v20h-20zM34,62h12v12h-12zM37,65h6v6h-6zM58,58h6v6h-6zM70,58h8v6h-8zM58,70h8v8h-8zM72,72h6v6h-6z" />
 </vector>

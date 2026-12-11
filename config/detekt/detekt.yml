@@ -1,6 +1,5 @@
 # Luật bổ sung trên bộ mặc định của detekt (buildUponDefaultConfig = true).
-# Quy ước như vbdt: luật code hiện tại chưa vi phạm thì để error (build đỏ khi có vi phạm mới);
-# vi phạm cũ nằm trong baseline.xml, dọn dần rồi tạo lại baseline.
+# Mọi luật bật đều ở mức error (build đỏ khi vi phạm); dự án không dùng baseline.
 
 style:
   # Code thừa: import, biến, tham số, hàm/thuộc tính private không dùng
@@ -20,7 +19,7 @@ style:
     ignoreNamedArgument: true
     ignoreEnums: true
     ignoreRanges: true
-    # Bắt cả `16.dp`, `14.sp`: kích thước phải lấy từ ui/Dimens.kt (Spacing, Corner, IconSize, FontSize...)
+    # Bắt cả `16.dp`, `14.sp`: kích thước phải đặt tên thành hằng (private val Padding = 16.dp)
     ignoreExtensionFunctions: false
     # Màu và độ trong suốt cũng vậy: lấy từ ui/Palette.kt (Palette, Alpha), không viết `Color(0xFF...)`, `alpha = 0.6f` trần
     # Hằng số có tên (private val NavHeight = 92.dp) là cách đúng để đặt kích thước riêng của một màn

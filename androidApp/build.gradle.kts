@@ -53,7 +53,8 @@ configure<ApplicationExtension> {
     }
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             if (keystorePath != null) signingConfig = signingConfigs.getByName("release")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -71,12 +72,12 @@ configure<ApplicationExtension> {
 }
 
 tasks.register("unitTestClasses") {
-    description = ""
+    description = "Biên dịch mã test đơn vị (cổng tối thiểu cho CI)."
     dependsOn("compileDebugUnitTestSources")
 }
 
 tasks.register("androidTestClasses") {
-    description = ""
+    description = "Biên dịch mã test instrumented (cổng tối thiểu cho CI)."
     dependsOn("compileDebugAndroidTestSources")
 }
 
