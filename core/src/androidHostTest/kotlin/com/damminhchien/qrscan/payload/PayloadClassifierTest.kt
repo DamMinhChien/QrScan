@@ -21,15 +21,27 @@ class PayloadClassifierTest {
     }
 
     @Test
-    fun `javascript va intent la url khong an toan`() {
-        assertEquals(false, assertIs<ScanPayload.Url>(classify("javascript:alert(1)")).isSafeToOpen)
-        assertEquals(false, assertIs<ScanPayload.Url>(classify("JavaScript:alert(1)")).isSafeToOpen)
+    fun `scheme khong an toan chi la url khi co hai dau gach cheo`() {
         assertEquals(false, assertIs<ScanPayload.Url>(classify("intent://x")).isSafeToOpen)
+        assertEquals(false, assertIs<ScanPayload.Url>(classify("file:///x")).isSafeToOpen)
+        assertIs<ScanPayload.Text>(classify("Total:100"))
+        assertIs<ScanPayload.Text>(classify("a:b"))
+        assertIs<ScanPayload.Text>(classify("javascript:alert(1)"))
+        assertIs<ScanPayload.Text>(classify("file:///x y"))
     }
 
     @Test
-    fun `tel la so dien thoai`() {
+    fun `tel giai ma phan tram va ho tro chu thuong`() {
         assertEquals(ScanPayload.Phone("tel:+84901234567", "+84901234567"), classify("tel:+84901234567"))
+        assertEquals(ScanPayload.Phone("tel:%2B84901234567", "+84901234567"), classify("tel:%2B84901234567"))
+    }
+
+    @Test
+    fun `mailto khong query`() {
+        assertEquals(
+            ScanPayload.Email("mailto:a@b.vn", "a@b.vn", subject = null, body = null),
+            classify("mailto:a@b.vn"),
+        )
     }
 
     @Test
@@ -51,10 +63,14 @@ class PayloadClassifierTest {
     }
 
     @Test
-    fun `smsto co noi dung tin nhan`() {
+    fun `smsto co noi dung tin nhan va ho tro SMS viet hoa`() {
         assertEquals(
             ScanPayload.Sms("SMSTO:0901234567:xin chao", "0901234567", "xin chao"),
             classify("SMSTO:0901234567:xin chao"),
+        )
+        assertEquals(
+            ScanPayload.Sms("SMS:0901234567:xin chao", "0901234567", "xin chao"),
+            classify("SMS:0901234567:xin chao"),
         )
     }
 
@@ -71,8 +87,10 @@ class PayloadClassifierTest {
     }
 
     @Test
-    fun `geo co vi do kinh do`() {
+    fun `geo co vi do kinh do va tham so phu`() {
         assertEquals(ScanPayload.Geo("geo:21.03,105.85", 21.03, 105.85), classify("geo:21.03,105.85"))
+        assertEquals(ScanPayload.Geo("geo:21.03,105.85;u=35", 21.03, 105.85), classify("geo:21.03,105.85;u=35"))
+        assertEquals(ScanPayload.Geo("geo:0,0?q=21.03,105.85(x)", 0.0, 0.0), classify("geo:0,0?q=21.03,105.85(x)"))
     }
 
     @Test
@@ -113,6 +131,15 @@ class PayloadClassifierTest {
         assertEquals("Van A Nguyen", payload.name)
         assertEquals(listOf("van.a@example.com"), payload.emails)
         assertEquals(emptyList(), payload.phones)
+    }
+
+    @Test
+    fun `vcard bo escape ky tu dac biet va round trip voi buildVCard`() {
+        val built = buildVCard("A;B, C", "0901234567", "a@b.vn")
+        val payload = assertIs<ScanPayload.Contact>(classify(built))
+        assertEquals("A;B, C", payload.name)
+        assertEquals(listOf("0901234567"), payload.phones)
+        assertEquals(listOf("a@b.vn"), payload.emails)
     }
 
     @Test

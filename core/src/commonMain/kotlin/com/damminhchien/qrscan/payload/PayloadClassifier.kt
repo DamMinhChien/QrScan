@@ -32,7 +32,15 @@ private fun classifyUri(raw: String, text: String): ScanPayload? {
         "mailto" -> parseMailto(raw, rest)
         "sms", "smsto" -> parseSms(raw, rest)
         "geo" -> parseGeo(raw, rest)
-        else -> if (text.none { it.isWhitespace() }) ScanPayload.Url(raw, text, lowerScheme in SAFE_SCHEMES) else null
+        else -> {
+            val isSafeScheme = lowerScheme in SAFE_SCHEMES
+            val hasSlashSlash = rest.startsWith("//")
+            if (text.none { it.isWhitespace() } && (isSafeScheme || hasSlashSlash)) {
+                ScanPayload.Url(raw, text, isSafeScheme)
+            } else {
+                null
+            }
+        }
     }
 }
 
