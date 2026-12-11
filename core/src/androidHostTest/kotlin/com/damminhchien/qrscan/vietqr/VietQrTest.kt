@@ -86,4 +86,13 @@ class VietQrTest {
         val raw = "000201" + "38" + napas.length.toString().padStart(2, '0') + napas
         assertNull(parseVietQr(raw))
     }
+
+    @Test
+    fun `danh sach ngan hang sap theo ten va moi bin la 6 chu so`() {
+        val banks = vietQrBankList()
+        assertTrue(banks.isNotEmpty())
+        assertEquals(banks.map { it.name }.sorted(), banks.map { it.name })
+        assertTrue(banks.all { it.bin.length == 6 && it.bin.all(Char::isDigit) })
+        assertEquals(banks.size, banks.map { it.bin }.toSet().size)
+    }
 }

@@ -1,0 +1,171 @@
+package com.damminhchien.qrscan.create
+
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.Button
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
+import com.damminhchien.qrscan.R
+import com.damminhchien.qrscan.payload.WifiSecurity
+import com.damminhchien.qrscan.result.wifiSecurityRes
+import com.damminhchien.qrscan.vietqr.VietQrBank
+import com.damminhchien.qrscan.vietqr.vietQrBankList
+
+private val FieldSpacing = 12.dp
+private val ChipSpacing = 8.dp
+
+/** Các biểu mẫu nhập liệu; mỗi biểu mẫu gọi [onGenerate] với nội dung đã dựng khi người dùng bấm Tạo mã. */
+@Composable
+internal fun TextForm(onGenerate: (String) -> Unit, modifier: Modifier = Modifier) {
+    var text by rememberSaveable { mutableStateOf("") }
+    FormColumn(modifier) {
+        Field(text, { text = it }, R.string.create_field_text, singleLine = false)
+        GenerateButton(buildContent(CreateInput.Text(text)), onGenerate)
+    }
+}
+
+@Composable
+internal fun WifiForm(onGenerate: (String) -> Unit, modifier: Modifier = Modifier) {
+    var ssid by rememberSaveable { mutableStateOf("") }
+    var password by rememberSaveable { mutableStateOf("") }
+    var security by rememberSaveable { mutableStateOf(WifiSecurity.Wpa) }
+    var hidden by rememberSaveable { mutableStateOf(false) }
+    FormColumn(modifier) {
+        Field(ssid, { ssid = it }, R.string.wifi_ssid)
+        Row(horizontalArrangement = Arrangement.spacedBy(ChipSpacing)) {
+            WifiSecurity.entries.forEach { option ->
+                FilterChip(
+                    selected = security == option,
+                    onClick = { security = option },
+                    label = { Text(stringResource(wifiSecurityRes(option))) },
+                )
+            }
+        }
+        if (security != WifiSecurity.Open) Field(password, { password = it }, R.string.wifi_password)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Checkbox(checked = hidden, onCheckedChange = { hidden = it })
+            Text(stringResource(R.string.create_wifi_hidden))
+        }
+        GenerateButton(buildContent(CreateInput.Wifi(ssid, password, security, hidden)), onGenerate)
+    }
+}
+
+@Composable
+internal fun ContactForm(onGenerate: (String) -> Unit, modifier: Modifier = Modifier) {
+    var name by rememberSaveable { mutableStateOf("") }
+    var phone by rememberSaveable { mutableStateOf("") }
+    var email by rememberSaveable { mutableStateOf("") }
+    FormColumn(modifier) {
+        Field(name, { name = it }, R.string.create_field_name)
+        Field(phone, { phone = it }, R.string.create_field_phone, KeyboardType.Phone)
+        Field(email, { email = it }, R.string.create_field_email, KeyboardType.Email)
+        GenerateButton(buildContent(CreateInput.Contact(name, phone, email)), onGenerate)
+    }
+}
+
+@Composable
+internal fun VietQrForm(onGenerate: (String) -> Unit, modifier: Modifier = Modifier) {
+    var bank by rememberSaveable { mutableStateOf("") }
+    var account by rememberSaveable { mutableStateOf("") }
+    var amount by rememberSaveable { mutableStateOf("") }
+    var memo by rememberSaveable { mutableStateOf("") }
+    FormColumn(modifier) {
+        BankPicker(selectedBin = bank, onSelect = { bank = it })
+        Field(account, { account = it.filter(Char::isDigit) }, R.string.bank_account, KeyboardType.Number)
+        Field(amount, { amount = it.filter(Char::isDigit) }, R.string.create_field_amount, KeyboardType.Number)
+        Field(memo, { memo = it.take(MAX_MEMO_LENGTH) }, R.string.memo)
+        GenerateButton(buildContent(CreateInput.VietQr(bank, account, amount, memo)), onGenerate)
+    }
+}
+
+@Composable
+private fun BankPicker(selectedBin: String, onSelect: (String) -> Unit, modifier: Modifier = Modifier) {
+    var open by rememberSaveable { mutableStateOf(false) }
+    val banks = vietQrBankList()
+    val selected: VietQrBank? = banks.firstOrNull { it.bin == selectedBin }
+    Column(modifier) {
+        OutlinedButton(onClick = { open = true }, modifier = Modifier.fillMaxWidth()) {
+            Text(selected?.name ?: stringResource(R.string.create_pick_bank))
+        }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            banks.forEach { bank ->
+                DropdownMenuItem(
+                    text = { Text(bank.name) },
+                    onClick = {
+                        onSelect(bank.bin)
+                        open = false
+                    },
+                )
+            }
+        }
+    }
+}
+
+/** Hàng chọn loại mã: Văn bản/Link, Wi-Fi, Danh bạ, VietQR. */
+@Composable
+internal fun TypeChips(selected: ContentType, onSelect: (ContentType) -> Unit, modifier: Modifier = Modifier) {
+    Row(
+        modifier = modifier.horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(ChipSpacing),
+    ) {
+        ContentType.entries.forEach { type ->
+            FilterChip(
+                selected = selected == type,
+                onClick = { onSelect(type) },
+                label = { Text(stringResource(type.labelRes)) },
+            )
+        }
+    }
+}
+
+@Composable
+private fun FormColumn(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(FieldSpacing)) {
+        content()
+    }
+}
+
+@Composable
+private fun Field(
+    value: String,
+    onValueChange: (String) -> Unit,
+    labelRes: Int,
+    keyboardType: KeyboardType = KeyboardType.Text,
+    singleLine: Boolean = true,
+) {
+    OutlinedTextField(
+        value = value,
+        onValueChange = onValueChange,
+        label = { Text(stringResource(labelRes)) },
+        singleLine = singleLine,
+        keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
+        modifier = Modifier.fillMaxWidth(),
+    )
+}
+
+@Composable
+private fun GenerateButton(content: String?, onGenerate: (String) -> Unit) {
+    Button(onClick = { content?.let(onGenerate) }, enabled = content != null, modifier = Modifier.fillMaxWidth()) {
+        Text(stringResource(R.string.create_generate))
+    }
+}
