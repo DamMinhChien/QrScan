@@ -32,3 +32,6 @@ Màu/giao diện chi tiết, bảng tên ngân hàng theo BIN (nhúng sẵn danh
 
 ## Nguyên tắc thư viện (Chiến yêu cầu: dùng mọi thư viện hỗ trợ)
 Việc nào đã có thư viện được bảo trì tốt thì dùng thư viện, không tự viết: quét (ML Kit), sinh mã (ZXing), camera (CameraX), lưu trữ (Room), DI (Koin), điều hướng (Voyager), phân tích vCard/URI/Wi-Fi nếu có thư viện phù hợp, kiểm EMV-QR/VietQR nếu có thư viện đủ nhỏ và chạy offline. Mỗi thư viện kiểm doc đúng phiên bản bằng context7 trước khi dùng, khai ở `gradle/libs.versions.toml`. Ràng buộc: không kéo thư viện cần INTERNET, và không thêm thư viện chỉ để thay vài dòng code.
+
+## Cập nhật phạm vi (2026-12-11, Chiến yêu cầu)
+Thêm giao diện iOS (SwiftUI) dùng lại logic `core` qua framework Kotlin; viết trên Windows nên chưa biên dịch được, build và test trên Mac/CI macOS. Chi tiết ở `docs/HANDOFF-PROMPT.md` (Task 12).
