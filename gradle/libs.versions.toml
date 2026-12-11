@@ -25,6 +25,7 @@ jvmTarget = "21"
 koin = "4.2.2"
 kotlin = "2.5.0"
 kotlinx-coroutines = "1.11.0"
+robolectric = "4.14.1"
 voyager = "2.2.21-1.10.3"
 
 [libraries]
@@ -72,6 +73,8 @@ androidx-room-runtime = { module = "androidx.room:room-runtime", version.ref = "
 androidx-room-ktx = { module = "androidx.room:room-ktx", version.ref = "room" }
 androidx-room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
 androidx-room-testing = { module = "androidx.room:room-testing", version.ref = "room" }
+androidx-test-core = { module = "androidx.test:core", version = "1.6.1" }
+robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
 
 [plugins]
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }

@@ -115,4 +115,6 @@ dependencies {
     // Kotlin tích hợp sẵn của AGP không tự chọn biến thể JUnit cho kotlin-test như plugin kotlin-android trước đây.
     testImplementation(libs.kotlin.test.junit)
     testImplementation(libs.androidx.room.testing)
+    testImplementation(libs.androidx.test.core)
+    testImplementation(libs.robolectric)
 }

@@ -1,9 +1,19 @@
 package com.damminhchien.qrscan.di
 
+import androidx.room.Room
+import com.damminhchien.qrscan.data.AppDatabase
+import com.damminhchien.qrscan.data.CodeRepository
 import org.koin.dsl.module
 
-/**
- * Nơi khai báo mọi dependency của app. Task 6 thêm Room và CodeRepository vào đây;
- * các task sau chỉ thêm dòng, không đổi cấu trúc.
- */
-val appModule = module { }
+val appModule = module {
+    single {
+        Room.databaseBuilder(
+            get(),
+            AppDatabase::class.java,
+            "qrscan.db",
+        ).build()
+    }
+    single { get<AppDatabase>().scanDao() }
+    single { get<AppDatabase>().savedCodeDao() }
+    single { CodeRepository(get(), get()) }
+}
