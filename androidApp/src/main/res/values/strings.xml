@@ -3,4 +3,11 @@
     <string name="tab_scan">Quét</string>
     <string name="tab_history">Lịch sử</string>
     <string name="tab_create">Tạo mã</string>
+    <string name="camera_permission_title">Quyền truy cập máy ảnh</string>
+    <string name="camera_permission_desc">Ứng dụng cần quyền sử dụng máy ảnh để quét mã QR và mã vạch.</string>
+    <string name="grant_permission">Cấp quyền</string>
+    <string name="open_settings">Mở Cài đặt</string>
+    <string name="select_photo">Chọn ảnh</string>
+    <string name="flash_toggle">Bật/tắt đèn flash</string>
+    <string name="result_title">Kết quả quét</string>
 </resources>
