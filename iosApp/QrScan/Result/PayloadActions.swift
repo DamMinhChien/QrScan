@@ -69,7 +69,7 @@ func actionsFor(_ payload: Payload) -> [PayloadAction] {
             : [.connectWifi, .copy, .share]
     case .vietQr:
         return [.copyAccount, .copy, .share]
-    case .text:
+    case .barcode, .text:
         return [.copy, .share]
     }
 }

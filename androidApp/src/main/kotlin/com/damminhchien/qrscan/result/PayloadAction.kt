@@ -35,5 +35,6 @@ fun actionsFor(payload: ScanPayload): List<PayloadAction> = when (payload) {
     }
 
     is ScanPayload.VietQr -> listOf(PayloadAction.CopyAccount, PayloadAction.Copy, PayloadAction.Share)
+    is ScanPayload.Barcode -> listOf(PayloadAction.Copy, PayloadAction.Share)
     is ScanPayload.Text -> listOf(PayloadAction.Copy, PayloadAction.Share)
 }

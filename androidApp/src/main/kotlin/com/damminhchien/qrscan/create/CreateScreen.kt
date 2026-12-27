@@ -70,6 +70,7 @@ private fun NewCodeSection(modifier: Modifier = Modifier) {
     val scope = rememberCoroutineScope()
     var type by rememberSaveable { mutableStateOf(ContentType.Text) }
     var content by rememberSaveable { mutableStateOf<String?>(null) }
+    var format by rememberSaveable { mutableStateOf(DEFAULT_FORMAT) }
 
     Column(
         modifier = modifier
@@ -81,16 +82,19 @@ private fun NewCodeSection(modifier: Modifier = Modifier) {
         TypeChips(selected = type, onSelect = {
             type = it
             content = null
+            format = DEFAULT_FORMAT
         })
         when (type) {
-            ContentType.Text -> TextForm(onGenerate = { content = it })
-            ContentType.Wifi -> WifiForm(onGenerate = { content = it })
-            ContentType.Contact -> ContactForm(onGenerate = { content = it })
-            ContentType.VietQr -> VietQrForm(onGenerate = { content = it })
+            ContentType.Text -> TextForm(onGenerate = { content = it; format = DEFAULT_FORMAT })
+            ContentType.Wifi -> WifiForm(onGenerate = { content = it; format = DEFAULT_FORMAT })
+            ContentType.Contact -> ContactForm(onGenerate = { content = it; format = DEFAULT_FORMAT })
+            ContentType.VietQr -> VietQrForm(onGenerate = { content = it; format = DEFAULT_FORMAT })
+            ContentType.Barcode -> BarcodeForm(onGenerate = { raw, fmt -> content = raw; format = fmt })
         }
         content?.let { raw ->
             QrPreview(
                 content = raw,
+                format = format,
                 onSaveMine = { title ->
                     scope.launch {
                         repository.save(title, raw)

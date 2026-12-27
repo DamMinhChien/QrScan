@@ -15,6 +15,9 @@ struct CreateFormFields: View {
 
     private var textFields: some View {
         Section {
+            Picker(L("create_format"), selection: $draft.format) {
+                ForEach(CodeFormat.allCases) { Text($0.displayName).tag($0) }
+            }
             TextField(L("field_text"), text: $draft.text, axis: .vertical)
                 .lineLimit(3...8)
                 .textInputAutocapitalization(.never)

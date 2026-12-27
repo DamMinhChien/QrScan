@@ -6,6 +6,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -28,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -47,21 +49,26 @@ private val QrCorner = 16.dp
 private val BlockSpacing = 12.dp
 
 /**
- * Mã QR của [content] kèm nút Lưu ảnh, Chia sẻ và (nếu [onSaveMine] khác null) Lưu vào "Của tôi".
- * Hiển thị bằng `FilterQuality.None` để các ô vuông luôn nét khi phóng to.
+ * Mã QR hoặc mã vạch của [content] kèm nút Lưu ảnh, Chia sẻ và (nếu [onSaveMine] khác null) Lưu vào "Của tôi".
+ * Hiển thị bằng `FilterQuality.None` để các vạch/ô vuông luôn nét khi phóng to.
  */
 @Composable
 internal fun QrPreview(
     content: String,
     modifier: Modifier = Modifier,
+    format: String = DEFAULT_FORMAT,
     onSaveMine: ((title: String) -> Unit)? = null,
 ) {
     val context = LocalContext.current
-    val bitmap = remember(content) {
+    val isLinear = isLinearBarcodeFormat(format)
+    val bitmap = remember(content, format) {
         try {
-            renderQr(content, QR_SIZE_PX)
+            renderBarcode(content, format, QR_SIZE_PX)
         } catch (e: WriterException) {
-            Log.w(TAG, "Nội dung quá dài để tạo mã QR", e)
+            Log.w(TAG, "Không tạo được mã", e)
+            null
+        } catch (e: IllegalArgumentException) {
+            Log.w(TAG, "Nội dung không hợp lệ cho định dạng $format", e)
             null
         }
     }
@@ -73,19 +80,28 @@ internal fun QrPreview(
         verticalArrangement = Arrangement.spacedBy(BlockSpacing),
     ) {
         if (bitmap == null) {
-            Text(stringResource(R.string.create_too_long), color = MaterialTheme.colorScheme.error)
+            val errorRes = if (isLinear) R.string.create_invalid_barcode else R.string.create_too_long
+            Text(stringResource(errorRes), color = MaterialTheme.colorScheme.error)
             return@Column
         }
         AppCard(modifier = Modifier.fillMaxWidth()) {
+            val imageModifier = Modifier
+                .align(Alignment.CenterHorizontally)
+                .padding(QrCardPadding)
+                .then(
+                    if (isLinear) {
+                        Modifier.fillMaxWidth().aspectRatio(bitmap.width.toFloat() / bitmap.height.toFloat())
+                    } else {
+                        Modifier.size(QrDisplaySize)
+                    },
+                )
+                .clip(RoundedCornerShape(QrCorner))
             Image(
                 bitmap = bitmap.asImageBitmap(),
-                contentDescription = stringResource(R.string.create_qr_description),
+                contentDescription = stringResource(if (isLinear) R.string.create_barcode_description else R.string.create_qr_description),
                 filterQuality = FilterQuality.None,
-                modifier = Modifier
-                    .align(Alignment.CenterHorizontally)
-                    .padding(QrCardPadding)
-                    .size(QrDisplaySize)
-                    .clip(RoundedCornerShape(QrCorner)),
+                contentScale = if (isLinear) ContentScale.FillWidth else ContentScale.Fit,
+                modifier = imageModifier,
             )
         }
         if (onSaveMine != null) {
@@ -121,7 +137,7 @@ internal fun QrPreview(
 
     if (askTitle && onSaveMine != null) {
         SaveTitleDialog(
-            initialTitle = remember(content) { payloadSummary(classify(content)) },
+            initialTitle = remember(content, format) { payloadSummary(classify(content, format)) },
             onConfirm = { title ->
                 askTitle = false
                 onSaveMine(title)

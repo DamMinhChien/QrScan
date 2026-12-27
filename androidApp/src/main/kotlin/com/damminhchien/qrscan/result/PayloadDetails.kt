@@ -44,6 +44,7 @@ internal fun PayloadDetails(payload: ScanPayload, modifier: Modifier = Modifier)
             is ScanPayload.Contact -> ContactDetails(payload)
             is ScanPayload.Wifi -> WifiDetails(payload)
             is ScanPayload.VietQr -> VietQrDetails(payload)
+            is ScanPayload.Barcode -> BarcodeDetails(payload)
             is ScanPayload.Text -> TextDetails(payload.raw)
         }
     }
@@ -130,5 +131,13 @@ private fun TextDetails(text: String) {
                 Text(stringResource(if (expanded) R.string.show_less else R.string.show_more))
             }
         }
+    }
+}
+
+@Composable
+private fun BarcodeDetails(barcode: ScanPayload.Barcode) {
+    Column(verticalArrangement = Arrangement.spacedBy(DetailSpacing)) {
+        DetailRow(stringResource(R.string.barcode_format_label), stringResource(formatLabelRes(barcode.format)))
+        DetailRow(stringResource(R.string.barcode_value_label), barcode.raw)
     }
 }

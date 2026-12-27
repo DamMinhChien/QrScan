@@ -164,4 +164,26 @@ class PayloadClassifierTest {
         assertIs<ScanPayload.Url>(classify("http://" + "a".repeat(100_000)))
         assertIs<ScanPayload.Text>(classify("a ".repeat(50_000)))
     }
+
+    @Test
+    fun `ma vach 1D tra ve Barcode voi dinh dang tuong ung`() {
+        val formats = listOf("EAN_13", "EAN_8", "UPC_A", "UPC_E", "CODE_128", "CODE_39", "CODE_93", "CODABAR", "ITF")
+        for (format in formats) {
+            assertEquals(ScanPayload.Barcode("1234567890128", format), classify("  1234567890128 \n", format))
+        }
+    }
+
+    @Test
+    fun `ma vach 1D chuoi rong van tra ve Text`() {
+        assertEquals(ScanPayload.Text("   "), classify("   ", "CODE_128"))
+        assertEquals(ScanPayload.Text(""), classify("", "EAN_13"))
+    }
+
+    @Test
+    fun `format null hoac QR_CODE hoac ma 2D khac giu nguyen phan loai`() {
+        assertIs<ScanPayload.Url>(classify("https://example.com", null))
+        assertIs<ScanPayload.Url>(classify("https://example.com", "QR_CODE"))
+        assertIs<ScanPayload.Url>(classify("https://example.com", "AZTEC"))
+        assertIs<ScanPayload.Text>(classify("1234567890128", "QR_CODE"))
+    }
 }

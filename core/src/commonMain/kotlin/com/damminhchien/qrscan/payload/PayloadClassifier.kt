@@ -10,12 +10,27 @@ private val SAFE_SCHEMES = setOf("http", "https")
 private const val MAX_LATITUDE = 90.0
 private const val MAX_LONGITUDE = 180.0
 
+private val BARCODE_1D_FORMATS = setOf(
+    "EAN_13",
+    "EAN_8",
+    "UPC_A",
+    "UPC_E",
+    "CODE_128",
+    "CODE_39",
+    "CODE_93",
+    "CODABAR",
+    "ITF",
+)
+
 /**
  * Phân loại chuỗi đọc được từ mã QR/mã vạch. Không bao giờ ném lỗi: chuỗi không nhận ra được trả về [ScanPayload.Text].
  * [ScanPayload.raw] giữ nguyên chuỗi gốc; việc nhận dạng thì bỏ khoảng trắng hai đầu và không phân biệt hoa thường ở scheme.
  */
-fun classify(raw: String): ScanPayload {
+fun classify(raw: String, format: String? = null): ScanPayload {
     val text = raw.trim()
+    if (format != null && format in BARCODE_1D_FORMATS && text.isNotEmpty()) {
+        return ScanPayload.Barcode(text, format)
+    }
     return when {
         text.startsWith(WIFI_PREFIX, ignoreCase = true) -> parseWifi(text)?.copy(raw = raw)
         text.startsWith(VIETQR_PREFIX) -> parseVietQr(text)?.let { ScanPayload.VietQr(raw, it) }

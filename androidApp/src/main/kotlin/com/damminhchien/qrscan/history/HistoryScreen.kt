@@ -71,7 +71,7 @@ object HistoryScreen : Screen {
                 )
                 else -> HistoryList(
                     records = list,
-                    onOpen = { navigator.push(ResultScreen(it.raw)) },
+                    onOpen = { navigator.push(ResultScreen(it.raw, it.format)) },
                     onDelete = { scope.launch { repository.deleteScan(it.id) } },
                 )
             }

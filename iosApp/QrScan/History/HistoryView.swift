@@ -23,7 +23,7 @@ struct HistoryView: View {
                     }
                 }
             }
-            .navigationDestination(for: ScanTarget.self) { ResultView(raw: $0.raw) }
+            .navigationDestination(for: ScanTarget.self) { ResultView(raw: $0.raw, format: $0.format) }
             .confirmationDialog(L("history_clear_confirm_title"), isPresented: $confirmClear, titleVisibility: .visible) {
                 Button(L("action_delete"), role: .destructive) { store.clearHistory() }
                 Button(L("action_cancel"), role: .cancel) {}
@@ -44,7 +44,7 @@ struct HistoryView: View {
     private var list: some View {
         List {
             ForEach(store.scans) { record in
-                NavigationLink(value: ScanTarget(raw: record.raw)) {
+                NavigationLink(value: ScanTarget(raw: record.raw, format: record.format)) {
                     HistoryRow(record: record)
                 }
             }
@@ -60,16 +60,25 @@ private struct HistoryRow: View {
     let record: ScanRecord
 
     var body: some View {
-        let payload = Payload.classify(raw: record.raw)
+        let payload = Payload.classify(raw: record.raw, format: record.format)
         HStack(spacing: 12) {
             Image(systemName: payload.symbolName)
                 .foregroundColor(.accentColor)
                 .frame(width: 28)
             VStack(alignment: .leading, spacing: 2) {
                 Text(record.raw).lineLimit(2)
-                Text(verbatim: L(payload.titleKey) + " · " + Self.dateText(record.scannedAtMs))
-                    .font(.caption)
-                    .foregroundColor(.secondary)
+                HStack(spacing: 6) {
+                    if !record.format.isEmpty, record.format != "UNKNOWN" {
+                        Text(Payload.formatDisplayName(record.format))
+                            .font(.caption2.weight(.medium))
+                            .padding(.horizontal, 6)
+                            .padding(.vertical, 1)
+                            .background(Color(.tertiarySystemFill), in: Capsule())
+                    }
+                    Text(verbatim: L(payload.titleKey) + " · " + Self.dateText(record.scannedAtMs))
+                        .font(.caption)
+                }
+                .foregroundColor(.secondary)
             }
         }
     }

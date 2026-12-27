@@ -12,14 +12,16 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.damminhchien.qrscan.R
 import com.damminhchien.qrscan.data.ScanRecord
+import com.damminhchien.qrscan.payload.ScanPayload
 import com.damminhchien.qrscan.payload.classify
+import com.damminhchien.qrscan.result.formatLabelRes
 import com.damminhchien.qrscan.result.payloadIcon
 import com.damminhchien.qrscan.result.payloadSummary
 import com.damminhchien.qrscan.result.payloadTint
 import com.damminhchien.qrscan.result.payloadTitleRes
 import com.damminhchien.qrscan.ui.CodeRow
 
-/** Một dòng lịch sử: biểu tượng theo loại, tóm tắt nội dung, "loại · giờ quét" và nút xoá. */
+/** Một dòng lịch sử: biểu tượng theo loại, tóm tắt nội dung, "loại · định dạng · giờ quét" và nút xoá. */
 @Composable
 internal fun HistoryRow(
     record: ScanRecord,
@@ -30,13 +32,19 @@ internal fun HistoryRow(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    val payload = remember(record.raw) { classify(record.raw) }
+    val payload = remember(record.raw, record.format) { classify(record.raw, record.format) }
     val time = DateUtils.formatDateTime(context, record.scannedAtMs, DateUtils.FORMAT_SHOW_TIME)
+    val formatLabel = stringResource(formatLabelRes(record.format))
+    val typeLabel = if (payload is ScanPayload.Barcode) {
+        formatLabel
+    } else {
+        "${stringResource(payloadTitleRes(payload))} · $formatLabel"
+    }
     CodeRow(
         icon = payloadIcon(payload),
         tint = payloadTint(payload),
         title = payloadSummary(payload),
-        subtitle = "${stringResource(payloadTitleRes(payload))} · $time",
+        subtitle = "$typeLabel · $time",
         deleteDescription = stringResource(R.string.history_delete),
         onClick = onOpen,
         onDelete = onDelete,

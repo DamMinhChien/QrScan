@@ -12,6 +12,7 @@ struct SettingsView: View {
                 Section {
                     Text(String(format: L("settings_version"), AppInfo.version))
                         .font(.headline)
+                    Toggle(L("settings_auto_check"), isOn: $updates.autoCheckEnabled)
                     status
                     Button {
                         Task { await updates.checkNow() }

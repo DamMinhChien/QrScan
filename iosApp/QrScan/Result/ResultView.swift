@@ -3,16 +3,24 @@ import SwiftUI
 /// Đích điều hướng tới màn Kết quả từ tab Quét và Lịch sử.
 struct ScanTarget: Hashable {
     let raw: String
+    let format: String?
+
+    init(raw: String, format: String? = nil) {
+        self.raw = raw
+        self.format = format
+    }
 }
 
 @MainActor
 struct ResultView: View {
     private let payload: Payload
+    private let format: String?
 
     @StateObject private var runner = ActionRunner()
 
-    init(raw: String) {
-        payload = Payload.classify(raw: raw)
+    init(raw: String, format: String? = nil) {
+        self.format = format
+        payload = Payload.classify(raw: raw, format: format)
     }
 
     var body: some View {
@@ -32,12 +40,31 @@ struct ResultView: View {
         }
     }
 
+    private var formatBadgeText: String? {
+        if case .barcode(_, let barcodeFormat) = payload {
+            return Payload.formatDisplayName(barcodeFormat)
+        }
+        guard let format, !format.isEmpty, format != "UNKNOWN" else { return nil }
+        return Payload.formatDisplayName(format)
+    }
+
     private var header: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Label {
-                Text(L(payload.titleKey)).font(.headline)
-            } icon: {
-                Image(systemName: payload.symbolName).foregroundColor(.accentColor)
+            HStack(spacing: 8) {
+                Label {
+                    Text(L(payload.titleKey)).font(.headline)
+                } icon: {
+                    Image(systemName: payload.symbolName).foregroundColor(.accentColor)
+                }
+                Spacer()
+                if let badge = formatBadgeText {
+                    Text(badge)
+                        .font(.caption.weight(.medium))
+                        .foregroundColor(.secondary)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 3)
+                        .background(Color(.tertiarySystemGroupedBackground), in: Capsule())
+                }
             }
             Divider()
             PayloadDetailView(payload: payload)

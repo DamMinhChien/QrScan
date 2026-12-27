@@ -1,0 +1,31 @@
+<resources>
+    <string name="payload_type_barcode">Barcode</string>
+    <string name="barcode_format_label">Format</string>
+    <string name="barcode_value_label">Value</string>
+
+    <string name="format_qr_code">QR Code</string>
+    <string name="format_ean_13">EAN-13</string>
+    <string name="format_ean_8">EAN-8</string>
+    <string name="format_upc_a">UPC-A</string>
+    <string name="format_upc_e">UPC-E</string>
+    <string name="format_code_128">Code 128</string>
+    <string name="format_code_39">Code 39</string>
+    <string name="format_code_93">Code 93</string>
+    <string name="format_codabar">Codabar</string>
+    <string name="format_itf">ITF</string>
+    <string name="format_data_matrix">Data Matrix</string>
+    <string name="format_aztec">Aztec</string>
+    <string name="format_pdf417">PDF417</string>
+    <string name="format_unknown">Barcode</string>
+
+    <string name="create_type_barcode">Barcode</string>
+    <string name="create_field_barcode_value">Barcode value</string>
+    <string name="create_barcode_description">The generated barcode</string>
+    <string name="create_invalid_barcode">The value is invalid for the selected barcode format.</string>
+
+    <string name="barcode_hint_code_128">ASCII characters (up to 80 characters)</string>
+    <string name="barcode_hint_ean_13">12 or 13 digits (13th is check digit)</string>
+    <string name="barcode_hint_ean_8">7 or 8 digits (8th is check digit)</string>
+    <string name="barcode_hint_upc_a">11 or 12 digits (12th is check digit)</string>
+    <string name="barcode_hint_code_39">Uppercase A–Z, digits 0–9, and -. $/+%</string>
+</resources>

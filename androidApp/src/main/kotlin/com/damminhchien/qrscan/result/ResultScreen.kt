@@ -36,15 +36,16 @@ import com.damminhchien.qrscan.ui.TypeTile
 
 private val ScrollBottom = 24.dp
 private const val SECONDARY_PER_ROW = 2
+private const val DEFAULT_FORMAT = "QR_CODE"
 
 /** Kết quả của một mã: loại, nội dung chi tiết và các hành động phù hợp (xem [actionsFor]). */
-data class ResultScreen(val raw: String) : Screen {
+data class ResultScreen(val raw: String, val format: String = DEFAULT_FORMAT) : Screen {
 
     @Composable
     override fun Content() {
         val navigator = LocalNavigator.currentOrThrow
         val context = LocalContext.current
-        val payload = remember(raw) { classify(raw) }
+        val payload = remember(raw, format) { classify(raw, format) }
         val actions = remember(payload) { actionsFor(payload) }
 
         Column(Modifier.fillMaxSize()) {
@@ -56,7 +57,7 @@ data class ResultScreen(val raw: String) : Screen {
                     .padding(start = Dimens.ScreenPadding, end = Dimens.ScreenPadding, bottom = ScrollBottom),
                 verticalArrangement = Arrangement.spacedBy(Dimens.GapMedium),
             ) {
-                PayloadCard(payload)
+                PayloadCard(payload, format)
                 ActionButtons(actions = actions, onAction = { performAction(context, it, payload) })
             }
         }
@@ -64,7 +65,7 @@ data class ResultScreen(val raw: String) : Screen {
 }
 
 @Composable
-private fun PayloadCard(payload: ScanPayload, modifier: Modifier = Modifier) {
+private fun PayloadCard(payload: ScanPayload, format: String, modifier: Modifier = Modifier) {
     val tint = payloadTint(payload)
     AppCard(modifier = modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(Dimens.CardPadding), verticalArrangement = Arrangement.spacedBy(Dimens.GapLarge)) {
@@ -81,7 +82,7 @@ private fun PayloadCard(payload: ScanPayload, modifier: Modifier = Modifier) {
                     payloadHeadline(payload)?.let { Text(it, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold) }
                 }
             }
-            PayloadChips(payload)
+            PayloadChips(payload, format)
             if (hasDetails(payload)) {
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                 PayloadDetails(payload)
@@ -91,12 +92,15 @@ private fun PayloadCard(payload: ScanPayload, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun PayloadChips(payload: ScanPayload) {
-    when {
-        payload is ScanPayload.Wifi ->
-            InfoChip(stringResource(wifiSecurityRes(payload.security)), MaterialTheme.colorScheme.onSurfaceVariant)
-        payload is ScanPayload.VietQr && payload.info.crcValid ->
-            InfoChip(stringResource(R.string.result_valid), Palette.Green.current())
+private fun PayloadChips(payload: ScanPayload, format: String) {
+    Row(horizontalArrangement = Arrangement.spacedBy(Dimens.GapSmall)) {
+        InfoChip(stringResource(formatLabelRes(format)), MaterialTheme.colorScheme.onSurfaceVariant)
+        when {
+            payload is ScanPayload.Wifi ->
+                InfoChip(stringResource(wifiSecurityRes(payload.security)), MaterialTheme.colorScheme.onSurfaceVariant)
+            payload is ScanPayload.VietQr && payload.info.crcValid ->
+                InfoChip(stringResource(R.string.result_valid), Palette.Green.current())
+        }
     }
 }
 

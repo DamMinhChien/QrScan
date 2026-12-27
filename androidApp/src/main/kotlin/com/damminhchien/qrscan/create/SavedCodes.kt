@@ -64,8 +64,8 @@ internal fun SavedCodesSection(onOpen: (SavedCode) -> Unit, modifier: Modifier =
     }
 }
 
-/** Xem lại một mã đã lưu: mã QR lớn cùng nút Lưu ảnh và Chia sẻ. */
-data class QrViewScreen(val title: String, val raw: String) : Screen {
+/** Xem lại một mã đã lưu: mã lớn cùng nút Lưu ảnh và Chia sẻ. */
+data class QrViewScreen(val title: String, val raw: String, val format: String = DEFAULT_FORMAT) : Screen {
 
     @Composable
     override fun Content() {
@@ -76,7 +76,7 @@ data class QrViewScreen(val title: String, val raw: String) : Screen {
                 modifier = Modifier.padding(horizontal = Dimens.ScreenPadding),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                QrPreview(content = raw)
+                QrPreview(content = raw, format = format)
             }
         }
     }

@@ -14,6 +14,7 @@ import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Phone
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.ViewWeek
 import androidx.compose.material.icons.filled.Wifi
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
@@ -27,6 +28,24 @@ import java.util.Locale
 
 private val VIETNAM_LOCALE: Locale = Locale.forLanguageTag("vi-VN")
 
+private val FORMAT_LABEL_RES = mapOf(
+    "QR_CODE" to R.string.format_qr_code,
+    "EAN_13" to R.string.format_ean_13,
+    "EAN_8" to R.string.format_ean_8,
+    "UPC_A" to R.string.format_upc_a,
+    "UPC_E" to R.string.format_upc_e,
+    "CODE_128" to R.string.format_code_128,
+    "CODE_39" to R.string.format_code_39,
+    "CODE_93" to R.string.format_code_93,
+    "CODABAR" to R.string.format_codabar,
+    "ITF" to R.string.format_itf,
+    "DATA_MATRIX" to R.string.format_data_matrix,
+    "AZTEC" to R.string.format_aztec,
+    "PDF417" to R.string.format_pdf417,
+)
+
+internal fun formatLabelRes(format: String): Int = FORMAT_LABEL_RES[format] ?: R.string.format_unknown
+
 internal fun payloadIcon(payload: ScanPayload): ImageVector = when (payload) {
     is ScanPayload.Url -> Icons.Default.Link
     is ScanPayload.Phone -> Icons.Default.Phone
@@ -36,6 +55,7 @@ internal fun payloadIcon(payload: ScanPayload): ImageVector = when (payload) {
     is ScanPayload.Contact -> Icons.Default.Person
     is ScanPayload.Wifi -> Icons.Default.Wifi
     is ScanPayload.VietQr -> Icons.Default.AccountBalance
+    is ScanPayload.Barcode -> Icons.Default.ViewWeek
     is ScanPayload.Text -> Icons.Default.Description
 }
 
@@ -48,6 +68,7 @@ internal fun payloadTitleRes(payload: ScanPayload): Int = when (payload) {
     is ScanPayload.Contact -> R.string.payload_type_contact
     is ScanPayload.Wifi -> R.string.payload_type_wifi
     is ScanPayload.VietQr -> R.string.payload_type_vietqr
+    is ScanPayload.Barcode -> R.string.payload_type_barcode
     is ScanPayload.Text -> R.string.payload_type_text
 }
 
@@ -94,7 +115,7 @@ internal fun payloadTint(payload: ScanPayload): Color = when (payload) {
     is ScanPayload.Wifi -> Palette.Blue
     is ScanPayload.VietQr -> Palette.Green
     is ScanPayload.Url, is ScanPayload.Geo -> Palette.Teal
-    is ScanPayload.Text -> Palette.Slate
+    is ScanPayload.Barcode, is ScanPayload.Text -> Palette.Slate
     is ScanPayload.Contact, is ScanPayload.Email -> Palette.Violet
     is ScanPayload.Phone, is ScanPayload.Sms -> Palette.Orange
 }.current()

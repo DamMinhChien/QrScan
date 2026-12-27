@@ -42,6 +42,7 @@
 "payload_type_contact" = "Thông tin liên hệ";
 "payload_type_wifi" = "Mạng Wi-Fi";
 "payload_type_vietqr" = "Thanh toán VietQR";
+"payload_type_barcode" = "Mã vạch";
 "payload_type_text" = "Văn bản";
 
 "toast_copied" = "Đã sao chép";
@@ -72,6 +73,7 @@
 "create_kind_wifi" = "Wi-Fi";
 "create_kind_contact" = "Danh bạ";
 "create_kind_vietqr" = "VietQR";
+"create_format" = "Định dạng mã";
 "field_text" = "Nội dung";
 "field_name" = "Họ tên";
 "field_phone" = "Số điện thoại";
@@ -93,11 +95,13 @@
 "create_pick_bank" = "Chọn ngân hàng";
 "validation_memo_ascii" = "Nội dung chuyển khoản chỉ gồm chữ, số và ký tự thường (không emoji)";
 "validation_account" = "Số tài khoản gồm 4 đến 19 chữ số";
+"validation_barcode_ascii" = "Mã vạch Code 128 chỉ hỗ trợ ký tự ASCII không dấu";
 
 /* --- Cài đặt và cập nhật --- */
 "tab_settings" = "Cài đặt";
 "settings_version" = "QrScan phiên bản %@";
-"settings_update_hint" = "App tự kiểm tra bản mới khi mở, tối đa một lần mỗi ngày.";
+"settings_auto_check" = "Tự kiểm tra bản mới";
+"settings_update_hint" = "App tự kiểm tra bản mới mỗi lần mở.";
 "settings_check_update" = "Kiểm tra cập nhật";
 "settings_checking" = "Đang kiểm tra…";
 "settings_up_to_date" = "Bạn đang dùng bản mới nhất.";

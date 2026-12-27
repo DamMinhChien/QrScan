@@ -38,5 +38,7 @@ sealed interface ScanPayload {
 
     data class VietQr(override val raw: String, val info: VietQrInfo) : ScanPayload
 
+    data class Barcode(override val raw: String, val format: String) : ScanPayload
+
     data class Text(override val raw: String) : ScanPayload
 }

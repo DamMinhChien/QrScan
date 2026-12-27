@@ -15,12 +15,16 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.NewReleases
+import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.PrivacyTip
+import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material.icons.filled.SystemUpdate
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -44,6 +48,7 @@ import com.damminhchien.qrscan.ui.ScreenTitle
 import com.damminhchien.qrscan.ui.TypeTile
 import com.damminhchien.qrscan.update.UpdateMonitor
 import com.damminhchien.qrscan.update.UpdateResult
+import com.damminhchien.qrscan.update.UpdateStore
 import com.damminhchien.qrscan.whatsnew.WhatsNewDialog
 import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
@@ -99,10 +104,13 @@ object SettingsScreen : Screen {
     }
 }
 
-/** Có bản mới thì [UpdateMonitor] báo cho hộp thoại ở gốc giao diện; ở đây chỉ hiện dòng trạng thái. */
+/** Có bản mới thì [UpdateMonitor] báo cho hộp thoại ở gốc giao diện; ở đây chỉ hiện dòng trạng thái và công tắc. */
 @Composable
 private fun UpdateCard(version: String, modifier: Modifier = Modifier) {
     val monitor: UpdateMonitor = koinInject()
+    val store: UpdateStore = koinInject()
+    val autoCheck by store.autoCheckEnabledFlow.collectAsState()
+    val notifyOnUpdate by store.notifyOnUpdateFlow.collectAsState()
     val scope = rememberCoroutineScope()
     var state by remember { mutableStateOf(CheckState.Idle) }
 
@@ -130,6 +138,20 @@ private fun UpdateCard(version: String, modifier: Modifier = Modifier) {
                 enabled = state != CheckState.Checking,
             )
         }
+        RowDivider()
+        SwitchRow(
+            icon = Icons.Filled.Sync,
+            text = stringResource(R.string.settings_auto_check),
+            checked = autoCheck,
+            onCheckedChange = { store.autoCheckEnabled = it },
+        )
+        RowDivider()
+        SwitchRow(
+            icon = Icons.Filled.NotificationsActive,
+            text = stringResource(R.string.settings_notify_update),
+            checked = notifyOnUpdate,
+            onCheckedChange = { store.notifyOnUpdate = it },
+        )
     }
 }
 
@@ -140,6 +162,35 @@ private fun checkStatus(state: CheckState): String = when (state) {
     CheckState.UpToDate -> stringResource(R.string.settings_up_to_date)
     CheckState.Failed -> stringResource(R.string.settings_check_failed)
     CheckState.Available -> stringResource(R.string.settings_update_available)
+}
+
+@Composable
+private fun SwitchRow(
+    icon: ImageVector,
+    text: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .clickable { onCheckedChange(!checked) }
+            .heightIn(min = LinkRowMinHeight)
+            .padding(horizontal = Dimens.GapLarge, vertical = Dimens.GapSmall),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Dimens.GapMedium),
+    ) {
+        TypeTile(
+            icon = icon,
+            tint = Palette.Blue.current(),
+            size = Dimens.RowTileSize,
+            radius = Dimens.RowTileRadius,
+            iconSize = Dimens.RowTileIcon,
+        )
+        Text(text, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+        Switch(checked = checked, onCheckedChange = onCheckedChange)
+    }
 }
 
 @Composable

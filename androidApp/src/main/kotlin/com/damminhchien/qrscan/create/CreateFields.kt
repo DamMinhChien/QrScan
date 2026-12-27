@@ -2,18 +2,22 @@ package com.damminhchien.qrscan.create
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -46,8 +50,9 @@ import com.damminhchien.qrscan.vietqr.vietQrBankList
 private val FieldSpacing = 12.dp
 private val ChipSpacing = 8.dp
 private val TypeTileHeight = 76.dp
+private val TypeTileMinWidth = 76.dp
 private val TypeTileBorder = 2.dp
-private val TypeTilePadding = 4.dp
+private val TypeTilePadding = 8.dp
 private val TypeTileGap = 6.dp
 
 /** Các biểu mẫu nhập liệu; mỗi biểu mẫu gọi [onGenerate] với nội dung đã dựng khi người dùng bấm Tạo mã. */
@@ -111,6 +116,44 @@ internal fun VietQrForm(onGenerate: (String) -> Unit, modifier: Modifier = Modif
 }
 
 @Composable
+internal fun BarcodeForm(onGenerate: (content: String, format: String) -> Unit, modifier: Modifier = Modifier) {
+    var format by rememberSaveable { mutableStateOf(BarcodeFormatOption.Code128) }
+    var value by rememberSaveable { mutableStateOf("") }
+    FormColumn(modifier) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(ChipSpacing),
+        ) {
+            BarcodeFormatOption.entries.forEach { option ->
+                FilterChip(
+                    selected = format == option,
+                    onClick = { format = option },
+                    label = { Text(stringResource(option.labelRes)) },
+                )
+            }
+        }
+        OutlinedTextField(
+            value = value,
+            onValueChange = { next -> value = if (format.isNumericOnly) next.filter(Char::isDigit) else next },
+            label = { Text(stringResource(R.string.create_field_barcode_value)) },
+            supportingText = { Text(stringResource(format.hintRes)) },
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(keyboardType = if (format.isNumericOnly) KeyboardType.Number else KeyboardType.Ascii),
+            shape = RoundedCornerShape(Dimens.FieldRadius),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+                unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+                unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+            ),
+            modifier = Modifier.fillMaxWidth(),
+        )
+        GenerateButton(buildContent(CreateInput.Barcode(value, format)), { onGenerate(it, format.formatName) })
+    }
+}
+
+@Composable
 private fun BankPicker(selectedBin: String, onSelect: (String) -> Unit, modifier: Modifier = Modifier) {
     var open by rememberSaveable { mutableStateOf(false) }
     val banks = vietQrBankList()
@@ -135,12 +178,17 @@ private fun BankPicker(selectedBin: String, onSelect: (String) -> Unit, modifier
     }
 }
 
-/** Hàng bốn ô chọn loại mã: Văn bản/Link, Wi-Fi, Danh bạ, VietQR. */
+/** Hàng chọn loại mã: Văn bản/Link, Wi-Fi, Danh bạ, VietQR, Mã vạch. */
 @Composable
 internal fun TypeChips(selected: ContentType, onSelect: (ContentType) -> Unit, modifier: Modifier = Modifier) {
-    Row(modifier = modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(ChipSpacing)) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(ChipSpacing),
+    ) {
         ContentType.entries.forEach { type ->
-            TypeTileButton(type, selected = selected == type, onClick = { onSelect(type) }, modifier = Modifier.weight(1f))
+            TypeTileButton(type, selected = selected == type, onClick = { onSelect(type) })
         }
     }
 }
@@ -151,6 +199,7 @@ private fun TypeTileButton(type: ContentType, selected: Boolean, onClick: () -> 
     val color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
     Column(
         modifier = modifier
+            .widthIn(min = TypeTileMinWidth)
             .heightIn(min = TypeTileHeight)
             .clip(shape)
             .background(if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerLowest)
@@ -167,7 +216,6 @@ private fun TypeTileButton(type: ContentType, selected: Boolean, onClick: () -> 
             color = color,
             textAlign = TextAlign.Center,
             maxLines = 1,
-            modifier = Modifier.fillMaxWidth(),
         )
     }
 }

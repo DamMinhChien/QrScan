@@ -104,8 +104,8 @@ shasum -a 256 -c qrscan-1.0.0.apk.sha256    # macOS
 
 ### Updates
 
-On Android, QrScan asks GitHub about new versions when it opens, at most once a day. You can also tap the check button in the **Settings** tab.
-The iOS app does not have this yet. To hear about releases through GitHub, choose **Watch > Custom > Releases**.
+On Android, QrScan asks GitHub about new versions when it opens (when enabled in **Settings**), with optional background update notifications, and a check button in the **Settings** tab.
+The iOS app also notifies when a new version is available, though it cannot self-install from GitHub. To hear about releases through GitHub, choose **Watch > Custom > Releases**.
 
 ## Privacy
 

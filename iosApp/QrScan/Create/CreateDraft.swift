@@ -15,10 +15,30 @@ enum CreateKind: CaseIterable, Identifiable {
     }
 }
 
-/// Nội dung mã đã dựng, kèm tiêu đề gợi ý khi lưu vào "Của tôi".
+enum CodeFormat: String, CaseIterable, Identifiable, Equatable {
+    case qrCode = "QR_CODE"
+    case code128 = "CODE_128"
+    case aztec = "AZTEC"
+    case pdf417 = "PDF417"
+
+    var id: Self { self }
+
+    var displayName: String {
+        Payload.formatDisplayName(rawValue)
+    }
+}
+
+/// Nội dung mã đã dựng, kèm tiêu đề gợi ý khi lưu vào "Của tôi" và định dạng mã.
 struct BuiltCode: Equatable {
     let title: String
     let raw: String
+    let format: CodeFormat
+
+    init(title: String, raw: String, format: CodeFormat = .qrCode) {
+        self.title = title
+        self.raw = raw
+        self.format = format
+    }
 }
 
 enum DraftError: Error, Equatable {
@@ -28,6 +48,7 @@ enum DraftError: Error, Equatable {
     case memoTooLong
     case memoNotAscii
     case account
+    case barcodeNotAscii
 
     var messageKey: String {
         switch self {
@@ -37,6 +58,7 @@ enum DraftError: Error, Equatable {
         case .memoTooLong: return "validation_memo_length"
         case .memoNotAscii: return "validation_memo_ascii"
         case .account: return "validation_account"
+        case .barcodeNotAscii: return "validation_barcode_ascii"
         }
     }
 }
@@ -52,6 +74,7 @@ struct CreateDraft: Equatable {
     static let memoLimit = 25
 
     var kind: CreateKind = .text
+    var format: CodeFormat = .qrCode
     var text = ""
     var ssid = ""
     var wifiPassword = ""
@@ -77,7 +100,10 @@ struct CreateDraft: Equatable {
     private func buildText() -> Result<BuiltCode, DraftError> {
         let value = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !value.isEmpty else { return .failure(.required) }
-        return .success(BuiltCode(title: Self.shortTitle(value), raw: ContentBuilder.text(value)))
+        if format == .code128, !value.unicodeScalars.allSatisfy({ (0x20...0x7E).contains($0.value) }) {
+            return .failure(.barcodeNotAscii)
+        }
+        return .success(BuiltCode(title: Self.shortTitle(value), raw: ContentBuilder.text(value), format: format))
     }
 
     private func buildWifi() -> Result<BuiltCode, DraftError> {

@@ -103,7 +103,7 @@ shasum -a 256 -c qrscan-1.0.0.apk.sha256    # macOS
 
 ### Cập nhật
 
-Trên Android, QrScan hỏi GitHub về bản mới khi mở ứng dụng, nhiều nhất mỗi ngày một lần. Bạn cũng có thể bấm **Kiểm tra cập nhật** trong tab **Cài đặt**.
+Trên Android, QrScan hỏi GitHub về bản mới khi mở ứng dụng (khi bật trong **Cài đặt**), hỗ trợ tùy chọn thông báo cập nhật chạy nền, và có nút **Kiểm tra cập nhật** trong tab **Cài đặt**.
 Bản iOS cũng báo khi có bản mới nhưng không tự cài được từ GitHub. Nếu muốn nhận tin qua GitHub, bấm **Watch > Custom > Releases**.
 
 ## Quyền riêng tư

@@ -96,7 +96,7 @@ struct CreateEditor: View {
         case .success(let code):
             errorKey = nil
             built = code
-            image = QrImageRenderer.makeImage(content: code.raw)
+            image = QrImageRenderer.makeImage(content: code.raw, format: code.format)
         case .failure(let error):
             built = nil
             image = nil

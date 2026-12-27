@@ -16,6 +16,7 @@ fun payloadSummary(payload: ScanPayload): String {
         is ScanPayload.Contact -> payload.name ?: payload.phones.firstOrNull() ?: payload.emails.firstOrNull() ?: payload.raw
         is ScanPayload.Wifi -> payload.ssid
         is ScanPayload.VietQr -> listOfNotNull(payload.info.bankName, payload.info.account).joinToString(" · ")
+        is ScanPayload.Barcode -> payload.raw
         is ScanPayload.Text -> payload.raw
     }
     return text.replace(WHITESPACE, " ").trim().take(SUMMARY_LIMIT)

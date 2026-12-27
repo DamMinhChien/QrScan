@@ -36,13 +36,14 @@ enum Payload: Equatable {
     case contact(raw: String, name: String?, phones: [String], emails: [String])
     case wifi(raw: String, ssid: String, password: String?, security: WifiAuth, hidden: Bool)
     case vietQr(raw: String, info: VietQrDetails)
+    case barcode(raw: String, format: String)
     case text(raw: String)
 
     var raw: String {
         switch self {
         case .url(let raw, _, _), .phone(let raw, _), .email(let raw, _, _, _), .sms(let raw, _, _),
              .geo(let raw, _, _), .contact(let raw, _, _, _), .wifi(let raw, _, _, _, _),
-             .vietQr(let raw, _), .text(let raw):
+             .vietQr(let raw, _), .barcode(let raw, _), .text(let raw):
             return raw
         }
     }
@@ -58,6 +59,7 @@ enum Payload: Equatable {
         case .contact: return "payload_type_contact"
         case .wifi: return "payload_type_wifi"
         case .vietQr: return "payload_type_vietqr"
+        case .barcode: return "payload_type_barcode"
         case .text: return "payload_type_text"
         }
     }
@@ -73,7 +75,28 @@ enum Payload: Equatable {
         case .contact: return "person.crop.circle"
         case .wifi: return "wifi"
         case .vietQr: return "building.columns"
+        case .barcode: return "barcode"
         case .text: return "doc.text"
+        }
+    }
+
+    /// Tên hiển thị cho định dạng mã (`QR_CODE` -> `QR Code`, `EAN_13` -> `EAN-13`, `CODE_128` -> `Code 128`...).
+    static func formatDisplayName(_ format: String) -> String {
+        switch format {
+        case "QR_CODE": return "QR Code"
+        case "EAN_13": return "EAN-13"
+        case "EAN_8": return "EAN-8"
+        case "UPC_A": return "UPC-A"
+        case "UPC_E": return "UPC-E"
+        case "CODE_128": return "Code 128"
+        case "CODE_39": return "Code 39"
+        case "CODE_93": return "Code 93"
+        case "CODABAR": return "Codabar"
+        case "ITF": return "ITF"
+        case "AZTEC": return "Aztec"
+        case "DATA_MATRIX": return "Data Matrix"
+        case "PDF417": return "PDF417"
+        default: return format
         }
     }
 

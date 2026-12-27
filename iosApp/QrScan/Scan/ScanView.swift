@@ -23,7 +23,7 @@ struct ScanView: View {
             }
             .overlay(alignment: .bottom) { controls }
             .toolbar(.hidden, for: .navigationBar)
-            .navigationDestination(for: ScanTarget.self) { ResultView(raw: $0.raw) }
+            .navigationDestination(for: ScanTarget.self) { ResultView(raw: $0.raw, format: $0.format) }
             .onAppear {
                 visible = true
                 camera.refreshAccess()
@@ -149,7 +149,7 @@ struct ScanView: View {
         guard path.isEmpty else { return }
         if store.addScan(raw: code.raw, format: code.format, nowMs: ScanStore.nowMs()) {
             UIImpactFeedbackGenerator(style: .light).impactOccurred()
-            path.append(ScanTarget(raw: code.raw))
+            path.append(ScanTarget(raw: code.raw, format: code.format))
         }
     }
 

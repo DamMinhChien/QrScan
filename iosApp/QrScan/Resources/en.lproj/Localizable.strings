@@ -42,6 +42,7 @@
 "payload_type_contact" = "Contact Info";
 "payload_type_wifi" = "Wi-Fi Network";
 "payload_type_vietqr" = "VietQR Payment";
+"payload_type_barcode" = "Barcode";
 "payload_type_text" = "Text";
 
 "toast_copied" = "Copied";
@@ -72,6 +73,7 @@
 "create_kind_wifi" = "Wi-Fi";
 "create_kind_contact" = "Contact";
 "create_kind_vietqr" = "VietQR";
+"create_format" = "Code format";
 "field_text" = "Content";
 "field_name" = "Full name";
 "field_phone" = "Phone number";
@@ -93,11 +95,13 @@
 "create_pick_bank" = "Choose a bank";
 "validation_memo_ascii" = "The memo may only contain letters, digits and basic symbols (no emoji)";
 "validation_account" = "The account number must be 4 to 19 digits";
+"validation_barcode_ascii" = "Code 128 only supports ASCII characters";
 
 /* --- Settings and updates --- */
 "tab_settings" = "Settings";
 "settings_version" = "QrScan version %@";
-"settings_update_hint" = "The app checks for updates when it opens, at most once a day.";
+"settings_auto_check" = "Auto-check for updates";
+"settings_update_hint" = "The app checks for updates each time it opens.";
 "settings_check_update" = "Check for updates";
 "settings_checking" = "Checking…";
 "settings_up_to_date" = "You have the latest version.";

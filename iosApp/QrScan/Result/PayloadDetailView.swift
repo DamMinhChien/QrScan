@@ -34,6 +34,8 @@ struct PayloadDetailView: View {
                 wifiRows(ssid: ssid, password: password, security: security)
             case .vietQr(_, let info):
                 vietQrRows(info)
+            case .barcode(let raw, _):
+                longText(raw)
             case .text(let raw):
                 longText(raw)
             }

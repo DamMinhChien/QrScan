@@ -1,0 +1,31 @@
+<resources>
+    <string name="payload_type_barcode">Mã vạch</string>
+    <string name="barcode_format_label">Định dạng</string>
+    <string name="barcode_value_label">Giá trị</string>
+
+    <string name="format_qr_code">QR Code</string>
+    <string name="format_ean_13">EAN-13</string>
+    <string name="format_ean_8">EAN-8</string>
+    <string name="format_upc_a">UPC-A</string>
+    <string name="format_upc_e">UPC-E</string>
+    <string name="format_code_128">Code 128</string>
+    <string name="format_code_39">Code 39</string>
+    <string name="format_code_93">Code 93</string>
+    <string name="format_codabar">Codabar</string>
+    <string name="format_itf">ITF</string>
+    <string name="format_data_matrix">Data Matrix</string>
+    <string name="format_aztec">Aztec</string>
+    <string name="format_pdf417">PDF417</string>
+    <string name="format_unknown">Mã vạch</string>
+
+    <string name="create_type_barcode">Mã vạch</string>
+    <string name="create_field_barcode_value">Giá trị mã vạch</string>
+    <string name="create_barcode_description">Mã vạch vừa tạo</string>
+    <string name="create_invalid_barcode">Giá trị không hợp lệ cho định dạng mã vạch đã chọn.</string>
+
+    <string name="barcode_hint_code_128">Ký tự ASCII (tối đa 80 ký tự)</string>
+    <string name="barcode_hint_ean_13">12 hoặc 13 chữ số (số thứ 13 là số kiểm tra)</string>
+    <string name="barcode_hint_ean_8">7 hoặc 8 chữ số (số thứ 8 là số kiểm tra)</string>
+    <string name="barcode_hint_upc_a">11 hoặc 12 chữ số (số thứ 12 là số kiểm tra)</string>
+    <string name="barcode_hint_code_39">Chữ in hoa A–Z, số 0–9 và -. $/+%</string>
+</resources>

@@ -8,17 +8,10 @@ class AutoCheckPolicyTest {
     private val now = 1_800_000_000_000L
 
     @Test
-    fun `chưa từng kiểm tra thì kiểm tra ngay`() = assertTrue(shouldAutoCheck(0, now))
-
-    @Test
-    fun `trong vòng một ngày thì không kiểm tra lại`() {
-        assertFalse(shouldAutoCheck(now, now))
-        assertFalse(shouldAutoCheck(now - AUTO_CHECK_INTERVAL_MILLIS + 1, now))
-    }
-
-    @Test
-    fun `đủ một ngày hoặc đồng hồ bị chỉnh lùi thì kiểm tra`() {
-        assertTrue(shouldAutoCheck(now - AUTO_CHECK_INTERVAL_MILLIS, now))
+    fun `luôn cho phép tự kiểm tra mỗi lần mở app`() {
+        assertTrue(shouldAutoCheck(0, now))
+        assertTrue(shouldAutoCheck(now, now))
+        assertTrue(shouldAutoCheck(now - 1_000L, now))
         assertTrue(shouldAutoCheck(now + 1, now))
     }
 

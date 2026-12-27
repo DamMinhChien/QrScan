@@ -60,7 +60,7 @@ object ScanScreen : Screen {
                 onScanResult = { code ->
                     if (repository.addScan(code.raw, code.format, System.currentTimeMillis())) {
                         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                        navigator.push(ResultScreen(code.raw))
+                        navigator.push(ResultScreen(code.raw, code.format))
                     }
                 },
             )

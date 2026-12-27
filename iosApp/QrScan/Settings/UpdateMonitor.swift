@@ -16,14 +16,26 @@ final class UpdateMonitor: ObservableObject {
     /// Bản mới cần báo bằng hộp thoại (chỉ do lần tự kiểm tra khi mở app).
     @Published private(set) var announced: AppRelease?
 
+    /// Bật/tắt tự kiểm tra bản mới mỗi lần mở app (mặc định bật).
+    @Published var autoCheckEnabled: Bool {
+        didSet { defaults.set(autoCheckEnabled, forKey: autoCheckEnabledKey) }
+    }
+
     private let defaults = UserDefaults.standard
-    private let lastCheckKey = "update_last_check_millis"
+    private let autoCheckEnabledKey = "update_auto_check_enabled"
     private let dismissedKey = "update_dismissed_tag"
 
-    /// Tự kiểm tra khi mở app: tối đa một lần mỗi ngày; lỗi thì im lặng và thử lại ở lần mở sau.
+    init() {
+        if defaults.object(forKey: autoCheckEnabledKey) == nil {
+            self.autoCheckEnabled = true
+        } else {
+            self.autoCheckEnabled = defaults.bool(forKey: autoCheckEnabledKey)
+        }
+    }
+
+    /// Tự kiểm tra khi mở app nếu người dùng bật tùy chọn; lỗi thì im lặng và thử lại ở lần mở sau.
     func autoCheck() async {
-        let last = Int64(defaults.integer(forKey: lastCheckKey))
-        guard state == .idle, UpdateBridge.shouldAutoCheck(lastCheckMillis: last, nowMillis: nowMillis()) else { return }
+        guard autoCheckEnabled, state == .idle else { return }
         let result = await check()
         // Người dùng đã tự bấm kiểm tra trong lúc chờ thì nhường cho lần đó.
         guard state == .idle, case .available(let release) = result else { return }
@@ -49,12 +61,7 @@ final class UpdateMonitor: ObservableObject {
 
     private func check() async -> UpdateState {
         guard let body = await Self.download(), let release = UpdateBridge.parseLatest(json: body) else { return .failed }
-        defaults.set(Int(nowMillis()), forKey: lastCheckKey)
         return UpdateBridge.isNewer(remote: release.tag, current: AppInfo.version) ? .available(release) : .upToDate
-    }
-
-    private func nowMillis() -> Int64 {
-        Int64(Date().timeIntervalSince1970 * 1000)
     }
 
     private static func download() async -> String? {

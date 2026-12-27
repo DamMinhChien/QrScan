@@ -6,8 +6,8 @@ import QrScanCore
 
 extension Payload {
     /// Phân loại chuỗi quét được bằng `classify` dùng chung với Android (PayloadClassifier.kt -> PayloadClassifierKt).
-    static func classify(raw: String) -> Payload {
-        Payload(kotlin: PayloadClassifierKt.classify(raw: raw))
+    static func classify(raw: String, format: String? = nil) -> Payload {
+        Payload(kotlin: PayloadClassifierKt.classify(raw: raw, format: format))
     }
 
     /// `ScanPayload` là sealed interface: Swift thấy protocol `ScanPayload` và các lớp con `ScanPayloadUrl`, `ScanPayloadPhone`...
@@ -43,6 +43,8 @@ extension Payload {
                 memo: info.memo,
                 crcValid: info.crcValid
             ))
+        case let item as ScanPayloadBarcode:
+            self = .barcode(raw: item.raw, format: item.format)
         default:
             self = .text(raw: payload.raw)
         }

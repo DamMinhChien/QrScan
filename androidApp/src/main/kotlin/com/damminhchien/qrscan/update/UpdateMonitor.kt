@@ -9,18 +9,18 @@ internal class UpdateMonitor(private val checker: UpdateChecker, private val sto
     private val _available = MutableStateFlow<ReleaseInfo?>(null)
     val available: StateFlow<ReleaseInfo?> = _available.asStateFlow()
 
-    /** Tự kiểm tra khi mở app: tối đa một lần mỗi ngày, lỗi mạng thì im lặng và thử lại ở lần mở sau. */
+    /** Tự kiểm tra mỗi lần mở app nếu người dùng chưa tắt; lỗi mạng thì im lặng và thử lại ở lần mở sau. */
     suspend fun autoCheck() {
-        if (!shouldAutoCheck(store.lastCheckMillis, System.currentTimeMillis())) return
-        val result = check()
+        if (!store.autoCheckEnabled) return
+        val result = checker.check()
         if (result is UpdateResult.Available && shouldAnnounceUpdate(result.release.tag, store.dismissedTag)) {
             _available.value = result.release
         }
     }
 
-    /** Người dùng tự bấm kiểm tra: luôn hỏi mạng và luôn báo, kể cả bản đã bấm "Để sau". */
+    /** Người dùng tự bấm kiểm tra hoặc chạm thông báo: luôn hỏi mạng và luôn báo, kể cả bản đã bấm "Để sau". */
     suspend fun checkNow(): UpdateResult {
-        val result = check()
+        val result = checker.check()
         if (result is UpdateResult.Available) _available.value = result.release
         return result
     }
@@ -28,11 +28,5 @@ internal class UpdateMonitor(private val checker: UpdateChecker, private val sto
     fun dismiss() {
         _available.value?.let { store.dismissedTag = it.tag }
         _available.value = null
-    }
-
-    private suspend fun check(): UpdateResult {
-        val result = checker.check()
-        if (result != UpdateResult.Failed) store.lastCheckMillis = System.currentTimeMillis()
-        return result
     }
 }

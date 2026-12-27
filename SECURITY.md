@@ -12,7 +12,7 @@ If a specific code triggers the problem, attach one with made-up data.
 
 ## What the app does today
 
-- Scanning and creating codes work offline. The Android app has the `INTERNET` permission to ask GitHub for the latest release version (at most daily on start, and from a button). It sends no codes, history or user information.
+- Scanning and creating codes work offline. The Android app has the `INTERNET` permission to ask GitHub for the latest release version (on start when enabled in Settings, via optional background update notifications, and from a button). It sends no codes, history or user information.
 - Both apps use the network only to ask GitHub for the latest release.
 - Links are never opened automatically, and only `http` and `https` links can be opened from the app.
 - History and saved codes are stored in the app's private storage. QrScan does not add its own encryption. The Android app opts out of system backup.
