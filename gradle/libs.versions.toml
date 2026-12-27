@@ -26,7 +26,7 @@ koin = "4.2.2"
 kotlin = "2.5.0"
 kotlinx-coroutines = "1.11.0"
 kotlinx-serialization = "1.13.0"
-robolectric = "4.14.1"
+robolectric = "4.18.1"
 voyager = "2.2.21-1.10.3"
 
 [libraries]
