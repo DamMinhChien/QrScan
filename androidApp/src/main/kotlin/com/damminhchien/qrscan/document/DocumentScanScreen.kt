@@ -79,6 +79,7 @@ private val ThumbnailRadius = 10.dp
 /** Màn quét tài liệu ngoại tuyến: chụp/chọn nhiều trang, xoay, lọc tương phản, xuất PDF A4 và chia sẻ. */
 class DocumentScanScreen : Screen {
 
+    @Suppress("CyclomaticComplexMethod")
     @Composable
     override fun Content() {
         val navigator = LocalNavigator.currentOrThrow
@@ -100,25 +101,27 @@ class DocumentScanScreen : Screen {
                 pages = pages + DocumentPage(id = nextId++, uri = uri)
             }
         }
-        val pickPhotosLauncher = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia()) { uris ->
-            if (uris.isNotEmpty()) {
-                val added = uris.map { uri -> DocumentPage(id = nextId++, uri = uri) }
-                pages = pages + added
-            }
-        }
-        val savePdfLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(PDF_MIME_TYPE)) { targetUri ->
-            if (targetUri == null || pages.isEmpty()) return@rememberLauncherForActivityResult
-            scope.launch {
-                isExporting = true
-                val saved = withContext(Dispatchers.IO) {
-                    val file = buildPdfFile(context, pages, fileName, enhanceContrast) ?: return@withContext false
-                    copyPdfToUri(context, file, targetUri)
+        val pickPhotosLauncher =
+            rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia()) { uris ->
+                if (uris.isNotEmpty()) {
+                    val added = uris.map { uri -> DocumentPage(id = nextId++, uri = uri) }
+                    pages = pages + added
                 }
-                isExporting = false
-                val msg = if (saved) R.string.doc_save_success else R.string.doc_save_failed
-                Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
             }
-        }
+        val savePdfLauncher =
+            rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(PDF_MIME_TYPE)) { targetUri ->
+                if (targetUri == null || pages.isEmpty()) return@rememberLauncherForActivityResult
+                scope.launch {
+                    isExporting = true
+                    val saved = withContext(Dispatchers.IO) {
+                        val file = buildPdfFile(context, pages, fileName, enhanceContrast) ?: return@withContext false
+                        copyPdfToUri(context, file, targetUri)
+                    }
+                    isExporting = false
+                    val msg = if (saved) R.string.doc_save_success else R.string.doc_save_failed
+                    Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+                }
+            }
 
         Column(modifier = Modifier.fillMaxSize().navigationBarsPadding()) {
             AppTopBar(title = stringResource(R.string.doc_screen_title), onBack = { navigator.pop() })
@@ -160,7 +163,8 @@ class DocumentScanScreen : Screen {
                     if (pages.isEmpty() || isExporting) return@ExportControlsCard
                     scope.launch {
                         isExporting = true
-                        val file = withContext(Dispatchers.IO) { buildPdfFile(context, pages, fileName, enhanceContrast) }
+                        val file =
+                            withContext(Dispatchers.IO) { buildPdfFile(context, pages, fileName, enhanceContrast) }
                         isExporting = false
                         if (file == null || !sharePdfFile(context, file)) {
                             Toast.makeText(context, R.string.doc_export_failed, Toast.LENGTH_SHORT).show()

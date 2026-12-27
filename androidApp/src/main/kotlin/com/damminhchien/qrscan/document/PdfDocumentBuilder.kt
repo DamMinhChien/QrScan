@@ -1,3 +1,5 @@
+@file:Suppress("TooManyFunctions")
+
 package com.damminhchien.qrscan.document
 
 import android.content.Context
@@ -79,8 +81,8 @@ internal fun loadPageBitmap(
     return enhanced
 }
 
-private fun decodeScaledBitmap(context: Context, uri: Uri, maxDimension: Int): Bitmap? {
-    return try {
+private fun decodeScaledBitmap(context: Context, uri: Uri, maxDimension: Int): Bitmap? =
+    try {
         val source = ImageDecoder.createSource(context.contentResolver, uri)
         ImageDecoder.decodeBitmap(source) { decoder, info, _ ->
             decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
@@ -100,7 +102,6 @@ private fun decodeScaledBitmap(context: Context, uri: Uri, maxDimension: Int): B
         Log.w(TAG, "Missing permission to read $uri", e)
         null
     }
-}
 
 private fun rotateBitmapIfNeeded(bitmap: Bitmap, rotationDegrees: Int): Bitmap {
     val normalized = ((rotationDegrees % FULL_CIRCLE_DEGREES) + FULL_CIRCLE_DEGREES) % FULL_CIRCLE_DEGREES
@@ -193,8 +194,8 @@ internal fun sharePdfFile(context: Context, pdfFile: File): Boolean {
     return true
 }
 
-internal fun copyPdfToUri(context: Context, pdfFile: File, targetUri: Uri): Boolean {
-    return try {
+internal fun copyPdfToUri(context: Context, pdfFile: File, targetUri: Uri): Boolean =
+    try {
         context.contentResolver.openOutputStream(targetUri)?.use { output ->
             pdfFile.inputStream().use { input -> input.copyTo(output) }
         } != null
@@ -205,4 +206,3 @@ internal fun copyPdfToUri(context: Context, pdfFile: File, targetUri: Uri): Bool
         Log.e(TAG, "Missing permission to write $targetUri", e)
         false
     }
-}
