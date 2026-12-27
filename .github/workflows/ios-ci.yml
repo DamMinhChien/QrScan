@@ -2,9 +2,9 @@ name: iOS CI
 
 on:
   push:
-    branches: [main, dev]
+    branches: [main, dev, giong-keyboard]
   pull_request:
-    branches: [main, dev]
+    branches: [main, dev, giong-keyboard]
 
 concurrency:
   group: ios-ci-${{ github.ref }}
