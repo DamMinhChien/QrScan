@@ -25,6 +25,7 @@ jvmTarget = "21"
 koin = "4.2.2"
 kotlin = "2.5.0"
 kotlinx-coroutines = "1.11.0"
+kotlinx-serialization = "1.13.0"
 robolectric = "4.14.1"
 voyager = "2.2.21-1.10.3"
 
@@ -48,6 +49,7 @@ compose-uiToolingPreview = { module = "org.jetbrains.compose.ui:ui-tooling-previ
 # KotlinX
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
 kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "kotlinx-coroutines" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
 
 # Koin
 koin-core = { module = "io.insert-koin:koin-core", version.ref = "koin" }

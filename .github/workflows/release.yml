@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: write # gọi pages.yml sau khi phát hành
 
 jobs:
   release:
@@ -92,17 +93,43 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          flags=""
+          flags="--latest"
           case "${GITHUB_REF_NAME}" in *-*) flags="--prerelease" ;; esac
+          # Ghi chú lấy từ chuỗi "Có gì mới" của app (bỏ hậu tố -beta.N); không có thì để GitHub tự sinh.
+          base="${GITHUB_REF_NAME#v}"
+          key="whats_new_$(echo "${base%%-*}" | tr . _)_"
+          : > release-notes.md
+          for dir in values values-en; do
+            file="androidApp/src/main/res/$dir/whats_new.xml"
+            [ -f "$file" ] || continue
+            sed -n "s|.*name=\"${key}[0-9]*\"[^>]*>\(.*\)</string>.*|- \1|p" "$file" \
+              | sed -e "s/\\\\'/'/g" -e 's/\\"/"/g' -e 's/&lt;/</g' -e 's/&gt;/>/g' -e 's/&amp;/\&/g' >> release-notes.md
+            echo >> release-notes.md
+          done
+          if grep -q '^- ' release-notes.md; then
+            editNotes="--notes-file release-notes.md"
+            createNotes="$editNotes"
+          else
+            editNotes=""
+            createNotes="--generate-notes"
+          fi
           if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
             gh release upload "${GITHUB_REF_NAME}" \
               "${{ steps.apk.outputs.file }}" "${{ steps.apk.outputs.file }}.sha256" \
               --clobber
             gh release edit "${GITHUB_REF_NAME}" \
-              --title "QrScan ${GITHUB_REF_NAME}"
+              --title "QrScan ${GITHUB_REF_NAME}" \
+              $editNotes $flags
           else
             gh release create "${GITHUB_REF_NAME}" \
               "${{ steps.apk.outputs.file }}" "${{ steps.apk.outputs.file }}.sha256" \
               --title "QrScan ${GITHUB_REF_NAME}" \
-              --generate-notes $flags
+              $createNotes $flags
           fi
+
+      # GITHUB_TOKEN được phép gọi workflow_dispatch. Chạy trên nhánh mặc định vì môi trường github-pages chỉ nhận nhánh đó.
+      - name: Đăng trang giới thiệu theo tag này
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref "${{ github.event.repository.default_branch }}" -f ref="$GITHUB_REF_NAME"

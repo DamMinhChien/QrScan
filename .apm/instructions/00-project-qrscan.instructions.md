@@ -5,14 +5,14 @@ description: Thông tin riêng dự án QrScan - stack, cấu trúc, CodeGraph, 
 # Dự án QrScan
 
 ## Tổng quan
-- Tên: QrScan — ứng dụng Android và iOS quét, tạo mã QR/mã vạch, offline hoàn toàn.
+- Tên: QrScan — ứng dụng Android và iOS quét, tạo mã QR/mã vạch; quét và tạo mã hoàn toàn offline.
 - Stack: Kotlin + Jetpack Compose (Material3), Gradle Kotlin DSL, version catalog `gradle/libs.versions.toml`; bản iOS viết bằng SwiftUI, project sinh bằng XcodeGen.
 - Package `com.damminhchien.qrscan`. Module `androidApp` (app Android) và `core` (logic thuần Kotlin, KMP: Android + iOS, test ở `core/src/androidHostTest`). `iosApp/` dùng `core` qua framework tĩnh `QrScanCore`, chỉ dựng được trên macOS.
 - Quy ước chi tiết: `CLAUDE.md` ở gốc repo. Thiết kế: `docs/superpowers/specs/`. Tài liệu: `docs/`, `iosApp/README.md`.
 
 ## Offline
-- Manifest chỉ khai `CAMERA`; tuyệt đối không có `INTERNET`. Thư viện tự kéo vào thì gỡ bằng `tools:node="remove"`. Sau khi thêm thư viện, kiểm manifest gộp ở `androidApp/build/intermediates/merged_manifests/`.
-- iOS cũng không gọi mạng.
+- Manifest chỉ khai `CAMERA` và `INTERNET`. `INTERNET` chỉ để kiểm tra bản mới trên GitHub (mở app nhiều nhất mỗi ngày một lần, và nút "Kiểm tra cập nhật"); không gọi mạng cho việc khác, không gửi mã hay thông tin người dùng. Quyền khác do thư viện tự kéo vào thì gỡ bằng `tools:node="remove"`. Sau khi thêm thư viện, kiểm manifest gộp ở `androidApp/build/intermediates/merged_manifests/`.
+- iOS chưa có kiểm tra bản mới và không gọi mạng.
 
 ## CodeGraphContext
 - Chỉ dùng `codegraphcontext` (`find_code`, `analyze_code_relationships`…).
@@ -22,7 +22,7 @@ description: Thông tin riêng dự án QrScan - stack, cấu trúc, CodeGraph, 
 - Build: `./gradlew :androidApp:assembleDebug`
 - Phân tích tĩnh: `./gradlew detekt` (không dùng baseline).
 - Test: `./gradlew :core:testAndroidHostTest :androidApp:testDebugUnitTest`.
-- Trọn gói trên Windows: `.\scripts\verify.ps1` (thêm `-Quick` khi chỉ sửa `core`), phải in `VERIFY OK`; script kiểm cả `INTERNET` trong manifest gộp.
+- Trọn gói trên Windows: `.\scripts\verify.ps1` (thêm `-Quick` khi chỉ sửa `core`), phải in `VERIFY OK`; script kiểm cả quyền trong manifest gộp.
 - iOS: chỉ build được trên macOS (`iosApp/README.md`). Sửa `iosApp/` hoặc API công khai của `core` mà không có Mac thì ghi rõ là chưa biên dịch.
 - Có CI (`.github/workflows/ci.yml` cho Android, `ios-ci.yml` cho iOS, chạy trên push/PR vào `main`/`dev`). Vẫn chạy xanh ở máy trước khi đẩy; báo rõ phần chưa kiểm.
 

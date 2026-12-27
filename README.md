@@ -4,12 +4,12 @@
 
 # QrScan
 
-**Ứng dụng quét và tạo mã QR, mã vạch cho Android & iOS. Chạy ngoại tuyến, không quảng cáo.**
+**Ứng dụng quét và tạo mã QR, mã vạch cho Android & iOS. Quét và tạo mã không cần mạng, không quảng cáo.**
 
-[![Tải APK Android](https://img.shields.io/badge/%E2%AC%87%20T%E1%BA%A2I%20APK%20(ANDROID)-2457F5?style=for-the-badge&logo=android&logoColor=white)](https://github.com/DamMinhChien/QrScan/releases)
+[![Tải APK Android](https://img.shields.io/badge/%E2%AC%87%20T%E1%BA%A2I%20APK%20(ANDROID)-2457F5?style=for-the-badge&logo=android&logoColor=white)](https://github.com/DamMinhChien/QrScan/releases/latest)
 [![Bản build iOS](https://img.shields.io/badge/B%E1%BA%A2N%20BUILD%20iOS%20(SIMULATOR)-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/DamMinhChien/QrScan/actions/workflows/ios-ci.yml)
 
-**Bản phát hành đầu tiên đang được chuẩn bị**: khi có, tệp `.apk` sẽ nằm ở trang [Releases](https://github.com/DamMinhChien/QrScan/releases). Trong lúc chờ, bạn có thể [tự build](#tự-build-từ-mã-nguồn).
+Tệp `.apk` và mã SHA-256 nằm ở [bản phát hành mới nhất](https://github.com/DamMinhChien/QrScan/releases/latest). Bạn cũng có thể [tự build](#tự-build-từ-mã-nguồn).
 
 [![Android CI](https://github.com/DamMinhChien/QrScan/actions/workflows/ci.yml/badge.svg)](https://github.com/DamMinhChien/QrScan/actions/workflows/ci.yml)
 [![iOS CI](https://github.com/DamMinhChien/QrScan/actions/workflows/ios-ci.yml/badge.svg)](https://github.com/DamMinhChien/QrScan/actions/workflows/ios-ci.yml)
@@ -30,7 +30,7 @@
 
 QrScan là ứng dụng mã nguồn mở, viết bằng Kotlin Multiplatform, Jetpack Compose và SwiftUI. Mở lên là quét được ngay.
 Ứng dụng nhận ra loại nội dung trong mã (liên kết, Wi-Fi, VietQR, danh bạ...) rồi đưa ra đúng việc bạn cần làm.
-Không quảng cáo, không tài khoản, bản Android không có quyền Internet.
+Không quảng cáo, không tài khoản. Bản Android chỉ dùng mạng để hỏi GitHub xem có bản mới không.
 
 ## Tính năng
 
@@ -63,7 +63,7 @@ Không quảng cáo, không tài khoản, bản Android không có quyền Inter
 
 ## Tình trạng hiện tại
 
-- **Chưa có bản phát hành nào.** Phiên bản đang chuẩn bị là 1.0.0.
+- **Phiên bản đầu tiên là 1.0.0**, chỉ có APK cho Android.
 - **Android:** đã chạy thử trên máy ảo. Máy ảo không có camera dùng được nên việc quét bằng camera cần được thử thêm trên điện thoại thật.
 - **iOS:** chưa từng chạy trên iPhone thật. CI chỉ build cho simulator. Hãy coi bản iOS là thử nghiệm.
 
@@ -72,9 +72,7 @@ Gặp lỗi trên máy của bạn? [Mở một issue](https://github.com/DamMin
 ## Cài đặt
 
 ### Android
-Khi bản đầu tiên được phát hành:
-
-1. Tải tệp `qrscan-<phiên bản>.apk` ở trang [Releases](https://github.com/DamMinhChien/QrScan/releases).
+1. Tải tệp `qrscan-<phiên bản>.apk` ở [bản phát hành mới nhất](https://github.com/DamMinhChien/QrScan/releases/latest).
 2. Mở tệp vừa tải và cho phép cài ứng dụng từ nguồn này nếu Android hỏi.
 3. Mở QrScan và cấp quyền máy ảnh. Nếu không cấp, bạn vẫn xem được lịch sử và tạo mã.
 
@@ -89,7 +87,7 @@ Yêu cầu iOS 16.0 trở lên.
 
 ### Kiểm tra tệp tải về
 
-Mỗi bản phát hành sẽ kèm tệp `.sha256`. Kiểm tra tệp và chữ ký bằng `apksigner` (đi kèm Android SDK build-tools):
+Mỗi bản phát hành kèm tệp `.sha256`. Kiểm tra tệp và chữ ký bằng `apksigner` (đi kèm Android SDK build-tools):
 
 ```powershell
 Get-FileHash qrscan-1.0.0.apk -Algorithm SHA256
@@ -105,14 +103,15 @@ shasum -a 256 -c qrscan-1.0.0.apk.sha256    # macOS
 
 ### Cập nhật
 
-QrScan không có quyền mạng nên không tự kiểm tra bản mới. Muốn biết khi nào có bản mới, bấm **Watch > Custom > Releases** trên GitHub.
+Trên Android, QrScan hỏi GitHub về bản mới khi mở ứng dụng, nhiều nhất mỗi ngày một lần. Bạn cũng có thể bấm **Kiểm tra cập nhật** trong tab **Cài đặt**.
+Bản iOS chưa có tính năng này. Nếu muốn nhận tin qua GitHub, bấm **Watch > Custom > Releases**.
 
 ## Quyền riêng tư
 
 Bản đầy đủ: [docs/PRIVACY.md](docs/PRIVACY.md).
 
 - Việc nhận diện mã chạy ngay trên máy. Hình từ camera không được lưu.
-- Bản Android không có quyền Internet; bản iOS không có mã gọi mạng. Không có thống kê hay quảng cáo.
+- Quét và tạo mã không cần mạng. Bản Android chỉ gọi mạng để hỏi GitHub số phiên bản mới nhất, không gửi thông tin về bạn hay các mã của bạn. Bản iOS không có mã gọi mạng. QrScan không có thống kê hay quảng cáo.
 - Lịch sử và mã đã lưu chỉ nằm trên máy và **không được mã hóa riêng**. Nội dung mã Wi-Fi bạn quét có cả mật khẩu, hãy xóa mục đó nếu không muốn giữ.
 - Trên Android, máy ảnh là quyền duy nhất ứng dụng hỏi bạn. Bản iOS hỏi thêm quyền thêm ảnh khi bạn lưu mã vào thư viện.
 
@@ -130,7 +129,7 @@ APK nằm ở `androidApp/build/outputs/apk/debug/`.
 |---|---|
 | Unit test | `./gradlew :core:testAndroidHostTest :androidApp:testDebugUnitTest` |
 | Phân tích tĩnh | `./gradlew detekt` |
-| Kiểm tra đầy đủ trên Windows, gồm kiểm manifest không có `INTERNET` | `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\verify.ps1` |
+| Kiểm tra đầy đủ trên Windows, gồm kiểm quyền trong manifest | `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\verify.ps1` |
 | Build bản release | `./gradlew :androidApp:assembleRelease` (cần khóa để ký, xem dưới) |
 
 ### Cấu trúc dự án
@@ -140,7 +139,7 @@ APK nằm ở `androidApp/build/outputs/apk/debug/`.
 | `core/` | Logic thuần Kotlin Multiplatform: phân loại nội dung mã, Wi-Fi, VietQR, vCard. Có unit test. |
 | `androidApp/` | Ứng dụng Android: Jetpack Compose, CameraX, ML Kit, ZXing, Room. |
 | `iosApp/` | Ứng dụng iOS: SwiftUI, AVFoundation, Vision, dùng lại `core/`. Xem [hướng dẫn iOS](iosApp/README.md). |
-| `site/` | Trang giới thiệu (HTML thuần), đăng lên GitHub Pages từ `main`. |
+| `site/` | Trang giới thiệu (HTML thuần), đăng lên GitHub Pages khi phát hành phiên bản mới. |
 
 ### Ký bản release
 
@@ -151,7 +150,7 @@ hoặc đặt các giá trị đó làm biến môi trường. Thiếu `KEYSTORE
 
 Quy ước nhánh: làm trên `dev`, `main` chỉ nhận merge từ `dev`, tag chỉ đánh từ `main`.
 
-1. Trên `dev`, sửa `android-versionName` (và tăng `android-versionCode`) trong `gradle/libs.versions.toml`, rồi commit.
+1. Trên `dev`, sửa `android-versionName` (và tăng `android-versionCode`) trong `gradle/libs.versions.toml`, viết ghi chú "Có gì mới" (`whats_new_X_Y_Z_N`) trong `androidApp/src/main/res/values/whats_new.xml` và `values-en/whats_new.xml`, rồi commit.
 2. Merge `dev` vào `main`, đánh tag trùng phiên bản và đẩy lên:
 
    ```powershell
@@ -162,7 +161,7 @@ Quy ước nhánh: làm trên `dev`, `main` chỉ nhận merge từ `dev`, tag c
    git push origin v1.0.0
    ```
 3. Workflow [`release.yml`](.github/workflows/release.yml) kiểm tra commit của tag đã nằm trên `main` và tag khớp `versionName`, chạy detekt và test,
-   build và ký APK, rồi tạo GitHub Release kèm APK, mã SHA-256 và ghi chú tự sinh.
+   build và ký APK, rồi tạo GitHub Release kèm APK, mã SHA-256 và ghi chú lấy từ "Có gì mới" (không có thì GitHub tự sinh), rồi đăng trang giới thiệu theo tag đó.
    Tag có hậu tố (`v1.1.0-beta.1`) được đánh dấu là bản tiền phát hành.
 
 Cần đặt bốn secret ở **Settings, Secrets and variables, Actions** của repo:

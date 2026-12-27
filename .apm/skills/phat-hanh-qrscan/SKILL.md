@@ -16,7 +16,7 @@ Lấy bản hiện tại: `android-versionName` trong `gradle/libs.versions.toml
 ## 2. Xem lại thay đổi
 
 1. Liệt kê thay đổi từ tag trước: `git log <tag-trước>..HEAD --oneline` (chưa có tag nào thì `git log --oneline`).
-2. App không có màn "Có gì mới" nên không phải viết ghi chú trong mã. Ghi chú trên GitHub Release do `release.yml` tự sinh (`--generate-notes`, nhóm theo `.github/release.yml`).
+2. Viết ghi chú "Có gì mới" của bản mới thành chuỗi `whats_new_X_Y_Z_1`, `_2`... trong `androidApp/src/main/res/values/whats_new.xml` và `values-en/whats_new.xml`, mỗi chuỗi một dòng, rồi commit; thiếu thì script dừng. `release.yml` lấy các chuỗi này làm ghi chú GitHub Release và đăng trang giới thiệu theo tag.
 3. Tóm tắt cho Chiến những thay đổi **người dùng app thấy được**. Không có gì đáng phát hành thì hỏi lại, đừng bịa.
 
 ## 3. Lần phát hành đầu tiên

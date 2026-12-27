@@ -4,12 +4,12 @@
 
 # QrScan
 
-**Scan and create QR codes and barcodes on Android & iOS. Works offline, no ads.**
+**Scan and create QR codes and barcodes on Android & iOS. Scanning and creating work offline, no ads.**
 
-[![Download Android APK](https://img.shields.io/badge/%E2%AC%87%20DOWNLOAD%20APK%20(ANDROID)-2457F5?style=for-the-badge&logo=android&logoColor=white)](https://github.com/DamMinhChien/QrScan/releases)
+[![Download Android APK](https://img.shields.io/badge/%E2%AC%87%20DOWNLOAD%20APK%20(ANDROID)-2457F5?style=for-the-badge&logo=android&logoColor=white)](https://github.com/DamMinhChien/QrScan/releases/latest)
 [![iOS build](https://img.shields.io/badge/iOS%20BUILD%20(SIMULATOR)-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/DamMinhChien/QrScan/actions/workflows/ios-ci.yml)
 
-**The first release is being prepared.** Once it is out, the `.apk` will be on the [Releases](https://github.com/DamMinhChien/QrScan/releases) page. Until then you can [build it yourself](#build-from-source).
+The `.apk` and its SHA-256 are in the [latest release](https://github.com/DamMinhChien/QrScan/releases/latest). You can also [build it yourself](#build-from-source).
 
 [![Android CI](https://github.com/DamMinhChien/QrScan/actions/workflows/ci.yml/badge.svg)](https://github.com/DamMinhChien/QrScan/actions/workflows/ci.yml)
 [![iOS CI](https://github.com/DamMinhChien/QrScan/actions/workflows/ios-ci.yml/badge.svg)](https://github.com/DamMinhChien/QrScan/actions/workflows/ios-ci.yml)
@@ -30,7 +30,7 @@
 
 QrScan is an open-source app written in Kotlin Multiplatform, Jetpack Compose and SwiftUI. Open it and it is ready to scan.
 It recognizes what a code contains (a link, Wi-Fi, VietQR, a contact...) and offers the action you need.
-No ads, no account, and the Android app has no Internet permission.
+No ads and no account. The Android app uses the network only to ask GitHub whether there is a new version.
 
 ## Features
 
@@ -63,7 +63,7 @@ No ads, no account, and the Android app has no Internet permission.
 
 ## Current status
 
-- **Nothing has been released yet.** The version in preparation is 1.0.0.
+- **The first version is 1.0.0**, with an APK for Android only.
 - **Android:** tried on an emulator. The emulator had no usable camera, so camera scanning needs more testing on real phones.
 - **iOS:** never run on a real iPhone. CI builds it for the simulator only. Treat the iOS app as experimental.
 
@@ -72,9 +72,7 @@ Something wrong on your device? [Open an issue](https://github.com/DamMinhChien/
 ## Install
 
 ### Android
-Once the first version is released:
-
-1. Download `qrscan-<version>.apk` from the [Releases](https://github.com/DamMinhChien/QrScan/releases) page.
+1. Download `qrscan-<version>.apk` from the [latest release](https://github.com/DamMinhChien/QrScan/releases/latest).
 2. Open the file and allow installing apps from this source if Android asks.
 3. Open QrScan and allow the camera. Without it you can still see your history and create codes.
 
@@ -89,7 +87,7 @@ Requires iOS 16.0 or later.
 
 ### Verify the download
 
-Every release will include a `.sha256` file. You can check the file and its signature with `apksigner`
+Every release includes a `.sha256` file. You can check the file and its signature with `apksigner`
 (part of the Android SDK build-tools):
 
 ```powershell
@@ -106,14 +104,15 @@ shasum -a 256 -c qrscan-1.0.0.apk.sha256    # macOS
 
 ### Updates
 
-QrScan has no network permission, so it cannot check for new versions. To hear about them, choose **Watch > Custom > Releases** on GitHub.
+On Android, QrScan asks GitHub about new versions when it opens, at most once a day. You can also tap the check button in the **Settings** tab.
+The iOS app does not have this yet. To hear about releases through GitHub, choose **Watch > Custom > Releases**.
 
 ## Privacy
 
 Full text: [docs/PRIVACY.md](docs/PRIVACY.md).
 
 - Codes are recognized on the device. Camera images are not stored.
-- The Android app has no Internet permission; the iOS app contains no networking code. There are no analytics or ads.
+- Scanning and creating codes need no network. The Android app only asks GitHub for the latest version number, and sends nothing about you or your codes. The iOS app contains no networking code. QrScan has no analytics or ads.
 - History and saved codes stay on the device and are **not separately encrypted**. A scanned Wi-Fi code includes its password, so delete that entry if you do not want to keep it.
 - On Android the camera is the only permission the app asks you for. The iOS app also asks to add photos when you save a code to your library.
 
@@ -131,7 +130,7 @@ The APK is in `androidApp/build/outputs/apk/debug/`.
 |---|---|
 | Unit tests | `./gradlew :core:testAndroidHostTest :androidApp:testDebugUnitTest` |
 | Static analysis | `./gradlew detekt` |
-| Full check on Windows, including that the manifest has no `INTERNET` | `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\verify.ps1` |
+| Full check on Windows, including the permissions in the manifest | `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\verify.ps1` |
 | Release build | `./gradlew :androidApp:assembleRelease` (needs a key to be signed, see below) |
 
 ### Project structure
@@ -141,7 +140,7 @@ The APK is in `androidApp/build/outputs/apk/debug/`.
 | `core/` | Pure Kotlin Multiplatform logic: content classification, Wi-Fi, VietQR, vCard. Unit tested. |
 | `androidApp/` | The Android app: Jetpack Compose, CameraX, ML Kit, ZXing, Room. |
 | `iosApp/` | The iOS app: SwiftUI, AVFoundation, Vision, reusing `core/`. See the [iOS guide](iosApp/README.md). |
-| `site/` | Landing page (plain HTML), deployed to GitHub Pages from `main`. |
+| `site/` | Landing page (plain HTML), deployed to GitHub Pages when a version is released. |
 
 ### Signing a release
 
@@ -152,7 +151,7 @@ or set the same values as environment variables. Without `KEYSTORE_FILE` the rel
 
 Branch convention: work on `dev`, `main` only receives merges from `dev`, and tags are created only from `main`.
 
-1. On `dev`, edit `android-versionName` (and raise `android-versionCode`) in `gradle/libs.versions.toml`, and commit.
+1. On `dev`, edit `android-versionName` (and raise `android-versionCode`) in `gradle/libs.versions.toml`, write the "What's new" strings (`whats_new_X_Y_Z_N`) in `androidApp/src/main/res/values/whats_new.xml` and `values-en/whats_new.xml`, and commit.
 2. Merge `dev` into `main`, tag the same version and push it:
 
    ```powershell
@@ -163,7 +162,7 @@ Branch convention: work on `dev`, `main` only receives merges from `dev`, and ta
    git push origin v1.0.0
    ```
 3. The [`release.yml`](.github/workflows/release.yml) workflow checks that the tag's commit is on `main` and that the tag matches `versionName`, runs detekt and tests,
-   builds and signs the APK, and creates a GitHub Release with the APK, its SHA-256 and generated notes.
+   builds and signs the APK, and creates a GitHub Release with the APK, its SHA-256 and notes taken from the "What's new" strings (or generated by GitHub if there are none), then publishes the landing page from that tag.
    Tags with a suffix (`v1.1.0-beta.1`) are marked as pre-releases.
 
 Set four secrets under **Settings, Secrets and variables, Actions** of the repository:

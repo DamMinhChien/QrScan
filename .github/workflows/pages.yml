@@ -1,6 +1,7 @@
 name: Trang giới thiệu (GitHub Pages)
 
-# Kiểm tra mọi thay đổi trong site/, và chỉ đăng lên GitHub Pages khi thay đổi đã nằm trên main.
+# Kiểm tra mọi thay đổi trong site/. Chỉ đăng lên GitHub Pages khi phát hành: release.yml gọi workflow này
+# với ref là tag vừa phát hành (hoặc chạy tay và nhập tag). Push lên main không đăng trang.
 on:
   push:
     branches: [main, dev]
@@ -9,6 +10,11 @@ on:
     branches: [main, dev]
     paths: ["site/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
+    inputs:
+      ref:
+        description: Tag cần đăng trang (ví dụ v1.0.0); bỏ trống thì dùng nhánh đang chọn
+        required: false
+        type: string
 
 concurrency:
   group: pages-${{ github.ref }}
@@ -24,6 +30,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref || github.ref }}
 
       - name: Có đủ trang và không sót cú pháp mẫu
         run: |
@@ -54,7 +62,7 @@ jobs:
   dang-trang:
     name: Đăng lên GitHub Pages
     needs: kiem-tra
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -66,6 +74,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref || github.ref }}
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

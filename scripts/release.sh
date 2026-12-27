@@ -4,8 +4,10 @@
 #
 # Dùng:  bash scripts/release.sh <X.Y.Z> [--dry-run] [--co-author "Tên model"]
 #
-# Cây làm việc phải sạch. Script chỉ nâng android-versionName/versionCode trong gradle/libs.versions.toml;
-# ghi chú phát hành do GitHub tự sinh (nhãn ở .github/release.yml).
+# Cây làm việc phải sạch, và ghi chú "Có gì mới" của bản này phải được viết và commit sẵn ở:
+#   androidApp/src/main/res/values/whats_new.xml và values-en/whats_new.xml (chuỗi whats_new_X_Y_Z_1, _2...)
+# release.yml lấy các chuỗi đó làm ghi chú phát hành. Script chỉ nâng android-versionName/versionCode
+# trong gradle/libs.versions.toml, không viết ghi chú.
 # Cần bash và GNU sed/sort (Git Bash trên Windows hoặc Linux).
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -55,6 +57,11 @@ if [ "$HAS_MAIN" = 1 ]; then
 fi
 
 [ -z "$(git status --porcelain --untracked-files=no)" ] || die "Còn thay đổi chưa commit. Commit hoặc bỏ nó trước"
+
+KEY="whats_new_${VERSION//./_}_1"
+for dir in values values-en; do
+  grep -qs "name=\"$KEY\"" "androidApp/src/main/res/$dir/whats_new.xml" || die "Thiếu chuỗi $KEY trong $dir/whats_new.xml"
+done
 
 NEW_CODE=$((CUR_CODE + 1))
 [ "$FIRST" = 0 ] || NEW_CODE=$CUR_CODE

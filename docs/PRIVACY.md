@@ -2,7 +2,13 @@
 
 **Tiếng Việt** | [English](#privacy-policy-english)
 
-QrScan chạy hoàn toàn trên máy của bạn. Bản Android **không có quyền Internet** (thư viện nào kéo quyền này vào cũng bị gỡ trong manifest, và `scripts/verify.ps1` kiểm lại manifest sau khi gộp), nên không thể tự gửi dữ liệu đi đâu. Hệ điều hành iOS không có quyền tương đương; bản iOS không chứa mã gọi mạng nào.
+Việc quét và tạo mã chạy hoàn toàn trên máy của bạn, không cần mạng. QrScan không gửi mã, lịch sử hay thông tin về bạn đi đâu.
+
+## Khi nào ứng dụng dùng mạng
+
+- **Kiểm tra bản mới (chỉ Android):** ứng dụng hỏi GitHub (`api.github.com`) số phiên bản phát hành mới nhất, khi bạn mở ứng dụng (nhiều nhất mỗi ngày một lần) và khi bạn bấm "Kiểm tra cập nhật" trong tab Cài đặt. Yêu cầu này không kèm mã, lịch sử hay thông tin về bạn. Như với mọi kết nối mạng, GitHub thấy địa chỉ IP của bạn.
+- **ML Kit (chỉ Android):** thư viện đọc mã này của Google có sẵn phần gửi số liệu kỹ thuật cho Google; QrScan đã gỡ phần gửi đó khỏi bản Android.
+- **iOS:** chưa có kiểm tra bản mới và không chứa mã gọi mạng nào.
 
 ## Dữ liệu ứng dụng dùng
 
@@ -23,11 +29,12 @@ QrScan chạy hoàn toàn trên máy của bạn. Bản Android **không có quy
 
 - **Máy ảnh:** chỉ để quét mã. Nếu từ chối, bạn vẫn xem được lịch sử và tạo mã.
 - **Thêm ảnh vào thư viện (chỉ iOS):** chỉ khi bạn lưu ảnh mã QR. Quyền này không cho ứng dụng xem ảnh của bạn.
+- **Mạng (chỉ Android):** để kiểm tra bản mới như mô tả ở trên. Android tự cấp quyền này, không hỏi bạn.
 - Không xin quyền vị trí, danh bạ, micro hay bộ nhớ. Khi thêm liên hệ, màn hình danh bạ của hệ thống mở ra và bạn là người bấm lưu.
 
 ## Những điều ứng dụng không làm
 
-Không quảng cáo, không thống kê hành vi, không theo dõi, không tài khoản, không đồng bộ đám mây, không tự kiểm tra cập nhật, không tự mở liên kết. Liên kết trong mã chỉ mở khi bạn bấm nút "Mở liên kết", và chỉ liên kết `http`, `https` mới có nút này (ví dụ `javascript:`, `intent:` thì không).
+Không quảng cáo, không thống kê hành vi, không theo dõi, không tài khoản, không đồng bộ đám mây, không tự tải hay cài bản mới, không tự mở liên kết. Liên kết trong mã chỉ mở khi bạn bấm nút "Mở liên kết", và chỉ liên kết `http`, `https` mới có nút này (ví dụ `javascript:`, `intent:` thì không).
 
 ## Chia sẻ và sao chép
 
@@ -45,7 +52,13 @@ Câu hỏi về chính sách này: mở một [issue trên GitHub](https://githu
 
 # Privacy policy (English)
 
-QrScan runs entirely on your device. The Android app **has no Internet permission** (it is removed in the manifest even if a library asks for it, and `scripts/verify.ps1` checks the merged manifest), so it cannot send data anywhere by itself. iOS has no equivalent permission; the iOS app contains no networking code.
+Scanning and creating codes happen entirely on your device, without a network. QrScan does not send your codes, your history or information about you anywhere.
+
+## When the app uses the network
+
+- **Checking for a new version (Android only):** the app asks GitHub (`api.github.com`) for the latest release version when you open it (at most once a day) and when you tap the check button in the Settings tab. The request carries no codes, history or information about you. As with any connection, GitHub sees your IP address.
+- **ML Kit (Android only):** this code reader from Google ships with a component that sends technical usage data to Google; QrScan removes that component from the Android app.
+- **iOS:** no update check yet, and no networking code.
 
 ## Data the app uses
 
@@ -66,11 +79,12 @@ QrScan runs entirely on your device. The Android app **has no Internet permissio
 
 - **Camera:** only to scan codes. If you refuse, you can still see your history and create codes.
 - **Add to photo library (iOS only):** only when you save a QR image. It does not let the app see your photos.
+- **Network (Android only):** for the update check described above. Android grants it without asking you.
 - The app does not ask for location, contacts, microphone or storage. Adding a contact opens the system contact screen, and you are the one who saves.
 
 ## What the app does not do
 
-No ads, no usage analytics, no tracking, no account, no cloud sync, no update checks, and links are never opened automatically. A link opens only when you tap the open button, and only `http` and `https` links have one.
+No ads, no usage analytics, no tracking, no account, no cloud sync, no automatic download or installation of updates, and links are never opened automatically. A link opens only when you tap the open button, and only `http` and `https` links have one.
 
 ## Sharing and copying
 

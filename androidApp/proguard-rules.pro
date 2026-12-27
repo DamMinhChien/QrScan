@@ -12,3 +12,9 @@
     java.lang.Object readResolve();
 }
 -keep class com.damminhchien.qrscan.**.*Screen { *; }
+
+# AGP 9 không còn tự giữ constructor mặc định cho "-keep class": ML Kit dựng các ComponentRegistrar bằng reflection,
+# thiếu constructor thì BarcodeScanning.getClient() ném NullPointerException ngay khi mở màn Quét ở bản release.
+-keep class * implements com.google.firebase.components.ComponentRegistrar { <init>(); }
+# Room tạo lớp *_Impl bằng reflection.
+-keep class * extends androidx.room.RoomDatabase { <init>(); }

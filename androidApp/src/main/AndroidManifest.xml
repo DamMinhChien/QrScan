@@ -3,8 +3,8 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.CAMERA" />
-    <!-- Không bao giờ có INTERNET: thư viện nào tự kéo vào thì loại ở đây (cam kết offline). -->
-    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+    <!-- Chỉ dùng để hỏi GitHub Releases xem có bản mới (update/UpdateChecker.kt); quét và tạo mã không cần mạng. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <uses-feature
         android:name="android.hardware.camera"
         android:required="false" />
@@ -17,6 +17,10 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.QrScan">
+        <!-- ML Kit kéo theo bộ gửi số liệu của Google; gỡ nơi đăng ký đích gửi để không có gì được gửi đi (app chỉ dùng mạng cho GitHub). -->
+        <service
+            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+            tools:node="remove" />
         <activity
             android:name=".MainActivity"
             android:exported="true">

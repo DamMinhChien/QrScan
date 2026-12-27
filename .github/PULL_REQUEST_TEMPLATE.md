@@ -15,4 +15,4 @@
 - [ ] The PR targets `dev` (only `dev` is merged into `main`)
 - [ ] Commits use a Conventional Commits prefix (`feat:`, `fix:`, ...)
 - [ ] No secrets, keystores or `.env` files
-- [ ] No `INTERNET` permission, ads or analytics added (QrScan stays offline)
+- [ ] No ads or analytics, and no network use beyond the update check (scanning and creating stay offline)

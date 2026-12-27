@@ -15,9 +15,6 @@ foreach ($f in $kts) {
 if (Test-Path config/detekt/baseline.xml) { $fail += 'Không được tạo config/detekt/baseline.xml: sửa vi phạm, đừng giấu' }
 $srcFiles = Get-ChildItem androidApp/src, core/src -Recurse -Include *.kt, *.xml -File
 if ($srcFiles | Select-String -Pattern 'Tạm: Task' | Select-Object -First 1) { $fail += 'Còn mã tạm "Tạm: Task": thay bằng bản thật' }
-if ($srcFiles | Select-String -Pattern 'android\.permission\.INTERNET' | Where-Object { $_.Line -notmatch 'tools:node="remove"' }) {
-    $fail += 'Không được khai quyền INTERNET'
-}
 if (Get-ChildItem -Recurse -Include *.kt -File androidApp/src, core/src | Select-String -Pattern '@Suppress|@file:Suppress|ktlint-disable|detekt:' ) {
     Write-Host '--- Cảnh báo: có @Suppress; mỗi chỗ phải có comment lý do ngay trên đó. Liệt kê:' -ForegroundColor Yellow
     Get-ChildItem -Recurse -Include *.kt -File androidApp/src, core/src | Select-String -Pattern '@Suppress|@file:Suppress' | ForEach-Object { Write-Host ("  {0}:{1}" -f $_.Path, $_.LineNumber) }
@@ -29,13 +26,13 @@ if (-not $Quick) { $tasks += ':androidApp:assembleDebug' }
 & .\gradlew.bat @tasks --continue --console=plain
 if ($LASTEXITCODE -ne 0) { $fail += "Gradle thất bại (mã $LASTEXITCODE): $($tasks -join ' ')" }
 
-# 3. Manifest sau khi gộp phải không có INTERNET (thư viện có thể tự kéo vào)
+# 3. Manifest sau khi gộp: INTERNET được phép (chỉ để kiểm tra bản mới), nhưng không được có các quyền app cam kết không xin
 if (-not $Quick) {
     $m = Get-ChildItem androidApp/build/intermediates -Recurse -Filter AndroidManifest.xml -File |
         Where-Object { $_.FullName -match 'merged_manifest' -and $_.FullName -match 'debug' } | Select-Object -First 1
-    if (-not $m) { $fail += 'Không tìm thấy merged manifest để kiểm INTERNET' }
-    elseif (Select-String -Path $m.FullName -Pattern 'android\.permission\.INTERNET' -Quiet) {
-        $fail += "Merged manifest có INTERNET ($($m.FullName)): loại bằng tools:node=""remove"" trong androidApp/src/main/AndroidManifest.xml"
+    if (-not $m) { $fail += 'Không tìm thấy merged manifest để kiểm quyền' }
+    elseif (Select-String -Path $m.FullName -Pattern 'permission\.(ACCESS_FINE_LOCATION|ACCESS_COARSE_LOCATION|READ_CONTACTS|RECORD_AUDIO|AD_ID)"' -Quiet) {
+        $fail += "Merged manifest có quyền vị trí, danh bạ, micro hoặc mã quảng cáo ($($m.FullName)): loại bằng tools:node=""remove"" trong androidApp/src/main/AndroidManifest.xml"
     }
 }
 

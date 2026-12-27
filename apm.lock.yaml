@@ -124,7 +124,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:39ddceda47aa54bdbc8e3583468e8d09eddf5a39c39ed2e2c40ebd004da79bff
+  content_hash: sha256:93bd483e63203e79a1a9028ef7c32b8a35cb50c4b0f3144f6352eff4be586c41
 - kind: project-relative
   target: antigravity
   value: .agents/rules/10-mcp-tu-dong-dung.md
@@ -151,7 +151,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:9ed1c173af46543b3b9128e5d912771554a0ca1eb5832adc5ff0d171c0f6f054
+  content_hash: sha256:52f42966f5af8f1974d7faab35fa1f9ebd1b59c62da943be2c38c73bd9033372
 - kind: project-relative
   target: antigravity
   value: .agents/skills/brainstorming
@@ -493,7 +493,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:7187ac47c4878148af29e682666999344e3e294a11c2b8b10d905a3ea391be46
+  content_hash: sha256:551df2c61fcadd5d72b691843558bdfc41e9273629c90081c07f1b03dfcc68b9
 - kind: project-relative
   target: antigravity
   value: .agents/skills/dispatching-parallel-agents
@@ -1150,7 +1150,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:b2fe022f6f37d386c4cee59788f85610a9f9fd8a81c3f871662f572bc0a48978
+  content_hash: sha256:0bdff1d7a8a8bba798e526096a8d3b92fa5a34b9d0195ff3eadd6ff600ac6d4d
 - kind: project-relative
   target: antigravity
   value: .agents/skills/receiving-code-review
@@ -1753,7 +1753,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:f7db2efe78a86bbb741601bc62132a9c94aca3a74ec8829290dea403dd435baf
+  content_hash: sha256:625befc865ad4ca5a54762badfa4c4e7af5e144a54951990c3b353e790aaf3e6
 - kind: project-relative
   target: claude
   value: .claude/rules/10-mcp-tu-dong-dung.md
@@ -1780,7 +1780,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:c55df7be2bc6f5da2482592952b40bdd5c59905f0dd6c7a21c6389925077efb0
+  content_hash: sha256:bd4daa739136af1f92023d47f574128a25d08bbb70bbe3b32d2ad2d0620302f8
 - kind: project-relative
   target: claude
   value: .claude/skills/brainstorming
@@ -2122,7 +2122,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:7187ac47c4878148af29e682666999344e3e294a11c2b8b10d905a3ea391be46
+  content_hash: sha256:551df2c61fcadd5d72b691843558bdfc41e9273629c90081c07f1b03dfcc68b9
 - kind: project-relative
   target: claude
   value: .claude/skills/dispatching-parallel-agents
@@ -2779,7 +2779,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:b2fe022f6f37d386c4cee59788f85610a9f9fd8a81c3f871662f572bc0a48978
+  content_hash: sha256:0bdff1d7a8a8bba798e526096a8d3b92fa5a34b9d0195ff3eadd6ff600ac6d4d
 - kind: project-relative
   target: claude
   value: .claude/skills/receiving-code-review
@@ -3783,10 +3783,10 @@ local_deployed_files:
 - .codex/agents/researcher.toml
 - .codex/agents/verifier.toml
 local_deployed_file_hashes:
-  .agents/rules/00-project-qrscan.md: sha256:39ddceda47aa54bdbc8e3583468e8d09eddf5a39c39ed2e2c40ebd004da79bff
+  .agents/rules/00-project-qrscan.md: sha256:93bd483e63203e79a1a9028ef7c32b8a35cb50c4b0f3144f6352eff4be586c41
   .agents/rules/10-mcp-tu-dong-dung.md: sha256:85c8f694ca4b26103d25c5c3d51c3b8059c65d5919912ba4b993c1909b2487f9
   .agents/rules/20-code-kotlin-compose.md: sha256:42b197deb24c546dbafc2a33b9f8773e4cc8df52e91f5cfbf2757f75c94bd68d
-  .agents/rules/30-build-release-android.md: sha256:9ed1c173af46543b3b9128e5d912771554a0ca1eb5832adc5ff0d171c0f6f054
+  .agents/rules/30-build-release-android.md: sha256:52f42966f5af8f1974d7faab35fa1f9ebd1b59c62da943be2c38c73bd9033372
   .agents/skills/brainstorming/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
   .agents/skills/brainstorming/SKILL.md: sha256:2c9ca71f94886f9ca9f4aef055f7cafb3e1a9bdf3aeebf8f4cb547c69405d207
   .agents/skills/brainstorming/builder-check-prompt.md: sha256:36d51a4723d6f0a3ce5811a0ea3b3a8424f07533947e1355f5d8cb8cce40c55e
@@ -3820,7 +3820,7 @@ local_deployed_file_hashes:
   .agents/skills/diagnosing-superpowers/templates/case.md: sha256:597892462be83bc478536ec91f7c285f6dd25d119c560734a3a180fe8471301d
   .agents/skills/diagnosing-superpowers/templates/issue.md: sha256:afd21779e5de5bc5adfe2f5a50a04e44ab8d50d9ad0f829243de248d6f023eed
   .agents/skills/diagnosing-superpowers/templates/report.md: sha256:38295d0fd785e8608f330815c59ebd7047942002ec7085aecbed54681f56b0c1
-  .agents/skills/dieu-phoi-antigravity/SKILL.md: sha256:7187ac47c4878148af29e682666999344e3e294a11c2b8b10d905a3ea391be46
+  .agents/skills/dieu-phoi-antigravity/SKILL.md: sha256:551df2c61fcadd5d72b691843558bdfc41e9273629c90081c07f1b03dfcc68b9
   .agents/skills/dispatching-parallel-agents/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
   .agents/skills/dispatching-parallel-agents/SKILL.md: sha256:1968923066f3b707eb01d1992cdf4c42284c3855f70253b9cd5000ff45fca13c
   .agents/skills/executing-plans/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
@@ -3888,7 +3888,7 @@ local_deployed_file_hashes:
   .agents/skills/impeccable/scripts/live-browser-session.js: sha256:e042339a54d4521fc47555b602013ed5b51410ec9d7d8878d99a526f5f237f68
   .agents/skills/impeccable/scripts/live-browser.js: sha256:718b7e3c5c9cc3cc8fb75ed99b32a7ebce627e3b6a108e21656fa0fd298e34f0
   .agents/skills/impeccable/scripts/modern-screenshot.umd.js: sha256:bb36665889124a0b6e15f16045265737449c3bdcf2712cdb08af3cfa01563e2b
-  .agents/skills/phat-hanh-qrscan/SKILL.md: sha256:b2fe022f6f37d386c4cee59788f85610a9f9fd8a81c3f871662f572bc0a48978
+  .agents/skills/phat-hanh-qrscan/SKILL.md: sha256:0bdff1d7a8a8bba798e526096a8d3b92fa5a34b9d0195ff3eadd6ff600ac6d4d
   .agents/skills/receiving-code-review/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
   .agents/skills/receiving-code-review/SKILL.md: sha256:091df1629510af1b92fc4abd6f96732ebedb4cb2c0f3457e8f2740b0504a2438
   .agents/skills/requesting-code-review/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
@@ -3946,10 +3946,10 @@ local_deployed_file_hashes:
   .claude/agents/impeccable-manual-edit-applier.md: sha256:b2d71ff0df7ed49e06dfc4acfce3d3f7eb48afa68be04763ee8c08354df50a07
   .claude/agents/researcher.md: sha256:85db77434918c50837a7960dc8b4d75f5cc2442fff8eb8e33e9cbcd6a8da4b5a
   .claude/agents/verifier.md: sha256:ad0909446fb8ead27b26691d66d68b2886ad93ce1fe8402e0be5ea4da19ea6e6
-  .claude/rules/00-project-qrscan.md: sha256:f7db2efe78a86bbb741601bc62132a9c94aca3a74ec8829290dea403dd435baf
+  .claude/rules/00-project-qrscan.md: sha256:625befc865ad4ca5a54762badfa4c4e7af5e144a54951990c3b353e790aaf3e6
   .claude/rules/10-mcp-tu-dong-dung.md: sha256:1728cee6dc523e4a47b63a3a944a52c022ef01a5d63917d84751b0c84afdacdc
   .claude/rules/20-code-kotlin-compose.md: sha256:0a03af51d35d55c6ca7493c7f899037e5b6b31e1281be5274c37ed73ef2a787f
-  .claude/rules/30-build-release-android.md: sha256:c55df7be2bc6f5da2482592952b40bdd5c59905f0dd6c7a21c6389925077efb0
+  .claude/rules/30-build-release-android.md: sha256:bd4daa739136af1f92023d47f574128a25d08bbb70bbe3b32d2ad2d0620302f8
   .claude/skills/brainstorming/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
   .claude/skills/brainstorming/SKILL.md: sha256:2c9ca71f94886f9ca9f4aef055f7cafb3e1a9bdf3aeebf8f4cb547c69405d207
   .claude/skills/brainstorming/builder-check-prompt.md: sha256:36d51a4723d6f0a3ce5811a0ea3b3a8424f07533947e1355f5d8cb8cce40c55e
@@ -3983,7 +3983,7 @@ local_deployed_file_hashes:
   .claude/skills/diagnosing-superpowers/templates/case.md: sha256:597892462be83bc478536ec91f7c285f6dd25d119c560734a3a180fe8471301d
   .claude/skills/diagnosing-superpowers/templates/issue.md: sha256:afd21779e5de5bc5adfe2f5a50a04e44ab8d50d9ad0f829243de248d6f023eed
   .claude/skills/diagnosing-superpowers/templates/report.md: sha256:38295d0fd785e8608f330815c59ebd7047942002ec7085aecbed54681f56b0c1
-  .claude/skills/dieu-phoi-antigravity/SKILL.md: sha256:7187ac47c4878148af29e682666999344e3e294a11c2b8b10d905a3ea391be46
+  .claude/skills/dieu-phoi-antigravity/SKILL.md: sha256:551df2c61fcadd5d72b691843558bdfc41e9273629c90081c07f1b03dfcc68b9
   .claude/skills/dispatching-parallel-agents/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
   .claude/skills/dispatching-parallel-agents/SKILL.md: sha256:1968923066f3b707eb01d1992cdf4c42284c3855f70253b9cd5000ff45fca13c
   .claude/skills/executing-plans/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
@@ -4051,7 +4051,7 @@ local_deployed_file_hashes:
   .claude/skills/impeccable/scripts/live-browser-session.js: sha256:e042339a54d4521fc47555b602013ed5b51410ec9d7d8878d99a526f5f237f68
   .claude/skills/impeccable/scripts/live-browser.js: sha256:718b7e3c5c9cc3cc8fb75ed99b32a7ebce627e3b6a108e21656fa0fd298e34f0
   .claude/skills/impeccable/scripts/modern-screenshot.umd.js: sha256:bb36665889124a0b6e15f16045265737449c3bdcf2712cdb08af3cfa01563e2b
-  .claude/skills/phat-hanh-qrscan/SKILL.md: sha256:b2fe022f6f37d386c4cee59788f85610a9f9fd8a81c3f871662f572bc0a48978
+  .claude/skills/phat-hanh-qrscan/SKILL.md: sha256:0bdff1d7a8a8bba798e526096a8d3b92fa5a34b9d0195ff3eadd6ff600ac6d4d
   .claude/skills/receiving-code-review/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400
   .claude/skills/receiving-code-review/SKILL.md: sha256:091df1629510af1b92fc4abd6f96732ebedb4cb2c0f3457e8f2740b0504a2438
   .claude/skills/requesting-code-review/LICENSE: sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400

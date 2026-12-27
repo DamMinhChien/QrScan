@@ -12,15 +12,16 @@ If a specific code triggers the problem, attach one with made-up data.
 
 ## What the app does today
 
-- The Android app has no `INTERNET` permission. `scripts/verify.ps1` checks the merged manifest for it.
+- Scanning and creating codes work offline. The Android app has the `INTERNET` permission to ask GitHub for the latest release version (at most daily on start, and from a button). It sends no codes, history or user information.
+- The iOS app has no update check and no networking code.
 - Links are never opened automatically, and only `http` and `https` links can be opened from the app.
 - History and saved codes are stored in the app's private storage. QrScan does not add its own encryption. The Android app opts out of system backup.
 
 ## Supported versions
 
-No version has been released yet. Once releases start, only the latest one ([Releases](https://github.com/DamMinhChien/QrScan/releases)) will receive security fixes.
+Only the latest release ([Releases](https://github.com/DamMinhChien/QrScan/releases)) receives security fixes.
 
 ## Verifying downloads
 
-Every release will ship with a `.sha256` file and a signed APK. See
+Every release ships with a `.sha256` file and a signed APK. See
 [Verify the download](README.en.md#verify-the-download) in the README for the steps.

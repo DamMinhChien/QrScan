@@ -90,4 +90,21 @@
     <string name="result_valid">Mã hợp lệ</string>
     <string name="history_today">Hôm nay</string>
     <string name="history_yesterday">Hôm qua</string>
+    <string name="tab_settings">Cài đặt</string>
+    <string name="settings_version">QrScan phiên bản %1$s</string>
+    <string name="settings_update_hint">App tự kiểm tra bản mới khi mở, tối đa một lần mỗi ngày.</string>
+    <string name="settings_check_update">Kiểm tra cập nhật</string>
+    <string name="settings_checking">Đang kiểm tra…</string>
+    <string name="settings_up_to_date">Bạn đang dùng bản mới nhất.</string>
+    <string name="settings_check_failed">Không kiểm tra được. Hãy xem lại kết nối mạng rồi thử lại.</string>
+    <string name="settings_update_available">Có bản mới để tải về.</string>
+    <string name="settings_whats_new">Có gì mới</string>
+    <string name="settings_website">Trang web</string>
+    <string name="settings_source">Mã nguồn</string>
+    <string name="settings_privacy">Chính sách quyền riêng tư</string>
+    <string name="update_title">Có bản mới %1$s</string>
+    <string name="update_whats_new">Có gì mới</string>
+    <string name="update_default_notes">Bản này gồm các cải tiến và sửa lỗi.</string>
+    <string name="update_download">Tải về</string>
+    <string name="update_later">Để sau</string>
 </resources>

@@ -42,7 +42,7 @@ git diff > "$SCRATCH\before.patch"
 git ls-files -o --exclude-standard > "$SCRATCH\before.untracked.txt"
 ```
 
-Viết prompt gồm đủ 4 phần: **mục tiêu**, **file/thư mục được phép đọc/sửa** (liệt kê cụ thể), **điều cấm** (không sửa ngoài phạm vi, không commit, không đụng file đang có thay đổi chưa commit nếu không nằm trong phạm vi, không đụng `.env`/`keystore/`/`.mcp.json`), **tiêu chí xong** (lệnh build/test phải xanh). Việc sửa code thì dẫn quy ước từ `CLAUDE.md` (không quyền `INTERNET`, chuỗi đủ vi/en, không số/màu trần, dòng tối đa 140...). Nếu phạm vi giao trùng với file Chiến đang sửa dở, **báo Chiến trước**, đừng giao.
+Viết prompt gồm đủ 4 phần: **mục tiêu**, **file/thư mục được phép đọc/sửa** (liệt kê cụ thể), **điều cấm** (không sửa ngoài phạm vi, không commit, không đụng file đang có thay đổi chưa commit nếu không nằm trong phạm vi, không đụng `.env`/`keystore/`/`.mcp.json`), **tiêu chí xong** (lệnh build/test phải xanh). Việc sửa code thì dẫn quy ước từ `CLAUDE.md` (`INTERNET` chỉ để kiểm tra bản mới, chuỗi đủ vi/en, không số/màu trần, dòng tối đa 140...). Nếu phạm vi giao trùng với file Chiến đang sửa dở, **báo Chiến trước**, đừng giao.
 
 ## 3. Giao
 

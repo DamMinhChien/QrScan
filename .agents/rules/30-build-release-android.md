@@ -12,7 +12,7 @@ globs: "**/*.gradle.kts, gradle/libs.versions.toml, **/proguard-rules.pro, .gith
 4. Giữ `mapping.txt` của đúng bản đã phát hành để dịch ngược stacktrace; log crash từ máy người dùng sẽ bị làm rối tên.
 
 ## Offline
-1. Bản đóng gói không bao giờ có quyền `INTERNET`. Thêm hay nâng thư viện (nhất là ML Kit) thì kiểm lại manifest gộp; thư viện tự kéo vào thì gỡ bằng `tools:node="remove"`.
+1. Quét và tạo mã không cần mạng. Quyền `INTERNET` chỉ để kiểm tra bản mới trên GitHub. Thêm hay nâng thư viện (nhất là ML Kit) thì kiểm lại manifest gộp và xem thư viện có tự gửi dữ liệu không; quyền thừa thì gỡ bằng `tools:node="remove"`.
 2. ML Kit dùng bản đóng gói sẵn mô hình (`com.google.mlkit:barcode-scanning`), không đổi sang bản tải mô hình qua Google Play services.
 
 ## Kiểm trước khi báo xong
@@ -22,7 +22,7 @@ globs: "**/*.gradle.kts, gradle/libs.versions.toml, **/proguard-rules.pro, .gith
    ```
    aapt2 dump permissions androidApp/build/outputs/apk/release/androidApp-release.apk
    ```
-   Không được có `android.permission.INTERNET`.
+   Không được có quyền vị trí, danh bạ, micro hay mã quảng cáo (`AD_ID`).
 4. Báo cáo ghi kích thước APK trước và sau khi đổi gì ảnh hưởng đóng gói.
 
 ## Phát hành

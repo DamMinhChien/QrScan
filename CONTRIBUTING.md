@@ -8,7 +8,7 @@ By participating, you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 - Small bugs and typos: open a pull request directly.
 - New features or larger changes: open an [issue](https://github.com/DamMinhChien/QrScan/issues/new/choose) to discuss it first, so no work is wasted.
-- **QrScan stays offline.** Changes that add the `INTERNET` permission, ads, analytics or accounts will not be accepted. If a library adds the permission, remove it in the manifest with `tools:node="remove"`.
+- **Scanning and creating codes stay offline.** The `INTERNET` permission exists only to check GitHub for a new release. Changes that use the network for anything else, or add ads, analytics or accounts, will not be accepted.
 - Trying the app on a real phone and reporting what you find is very welcome, especially on iPhone.
 
 ## Workflow
@@ -29,7 +29,7 @@ git config core.hooksPath .githooks   # enables the commit-message and static-an
 ./gradlew detekt
 ```
 
-On Windows, `scripts/verify.ps1` runs all of these and also checks that the merged manifest has no `INTERNET` permission.
+On Windows, `scripts/verify.ps1` runs all of these and also checks the permissions in the merged manifest.
 
 For iOS you need a Mac with Xcode and XcodeGen; see [iosApp/README.md](iosApp/README.md) (in Vietnamese).
 
@@ -46,7 +46,7 @@ The `.githooks/commit-msg` hook rejects messages without a valid prefix.
 | `core/` | Pure Kotlin logic (content classification, Wi-Fi, VietQR, vCard). Unit tested. |
 | `androidApp/` | The Android app. Interface text is in `res/values` (Vietnamese) and `res/values-en`. |
 | `iosApp/` | The iOS app. Interface text is in `vi.lproj` and `en.lproj`. |
-| `site/` | Landing page (plain HTML), deployed to GitHub Pages from `main`. |
+| `site/` | Landing page (plain HTML), deployed to GitHub Pages when a version is released. |
 
 ## Never commit
 

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="whats_new_title">What’s new in %1$s</string>
+    <string name="whats_new_empty">There are no notes for this version.</string>
+    <string name="whats_new_close">Got it</string>
+
+    <!-- Mỗi phiên bản một khối whats_new_<phiên bản>_<số thứ tự>; nhớ khai báo trong WhatsNewCatalog.kt. -->
+    <string name="whats_new_1_0_0_1">Scan QR codes and barcodes with the camera or from a photo, no internet needed.</string>
+    <string name="whats_new_1_0_0_2">Create codes for text, links, Wi-Fi, contacts and VietQR, and save them for later.</string>
+    <string name="whats_new_1_0_0_3">Scan history stays on your device; delete single items or clear everything.</string>
+    <string name="whats_new_1_0_0_4">Update notices: the app asks GitHub at most once a day, or you can check yourself in Settings.</string>
+</resources>

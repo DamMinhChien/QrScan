@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="whats_new_title">Có gì mới ở bản %1$s</string>
+    <string name="whats_new_empty">Bản này chưa có ghi chú thay đổi.</string>
+    <string name="whats_new_close">Đã hiểu</string>
+
+    <!-- Mỗi phiên bản một khối whats_new_<phiên bản>_<số thứ tự>; nhớ khai báo trong WhatsNewCatalog.kt. -->
+    <string name="whats_new_1_0_0_1">Quét mã QR và mã vạch bằng camera hoặc từ ảnh có sẵn, không cần mạng.</string>
+    <string name="whats_new_1_0_0_2">Tạo mã cho văn bản, liên kết, Wi-Fi, danh bạ và VietQR, rồi lưu lại để dùng sau.</string>
+    <string name="whats_new_1_0_0_3">Lịch sử quét lưu ngay trên máy, xoá từng mục hoặc xoá tất cả.</string>
+    <string name="whats_new_1_0_0_4">Báo khi có bản mới: app hỏi GitHub tối đa một lần mỗi ngày, hoặc bạn tự kiểm tra trong Cài đặt.</string>
+</resources>
