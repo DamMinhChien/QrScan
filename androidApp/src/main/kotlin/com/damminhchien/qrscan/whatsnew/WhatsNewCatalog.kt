@@ -13,6 +13,12 @@ private val Catalog: Map<String, List<Int>> = mapOf(
         R.string.whats_new_1_0_0_3,
         R.string.whats_new_1_0_0_4,
     ),
+    "1.0.1" to listOf(
+        R.string.whats_new_1_0_1_1,
+        R.string.whats_new_1_0_1_2,
+        R.string.whats_new_1_0_1_3,
+        R.string.whats_new_1_0_1_4,
+    ),
 )
 
 /** Các dòng ghi chú (id chuỗi) của [version]; rỗng nếu bản đó không có ghi chú. */

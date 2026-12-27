@@ -1,0 +1,27 @@
+<resources>
+    <string name="scan_document_pdf">PDF Document</string>
+
+    <string name="doc_screen_title">Scan to PDF</string>
+    <string name="doc_take_photo">Take photo</string>
+    <string name="doc_pick_photos">Pick photos</string>
+    <string name="doc_empty_title">No pages yet</string>
+    <string name="doc_empty_message">Take document photos or pick multiple images from your gallery to combine into a PDF.</string>
+
+    <string name="doc_page_count">%1$d pages</string>
+    <string name="doc_page_label">Page %1$d</string>
+    <string name="doc_rotate_page">Rotate 90°</string>
+    <string name="doc_delete_page">Delete page</string>
+
+    <string name="doc_enhance_contrast">Enhance document contrast</string>
+    <string name="doc_enhance_contrast_desc">High-contrast B&amp;W filter for sharper text</string>
+    <string name="doc_filename_label">PDF filename</string>
+    <string name="doc_default_filename">scanned_document</string>
+
+    <string name="doc_export_share">Export &amp; Share PDF</string>
+    <string name="doc_save_as">Save PDF</string>
+    <string name="doc_exporting">Creating PDF…</string>
+    <string name="doc_export_failed">Failed to create PDF</string>
+    <string name="doc_save_success">PDF saved</string>
+    <string name="doc_save_failed">Failed to save PDF</string>
+    <string name="doc_photo_capture_failed">Failed to prepare temporary photo file</string>
+</resources>

@@ -113,3 +113,16 @@
 "update_default_notes" = "Bản này gồm các cải tiến và sửa lỗi.";
 "update_later" = "Để sau";
 "update_view_release" = "Xem trên GitHub";
+
+/* --- Quét tài liệu ra PDF --- */
+"doc_scan_button" = "Quét tài liệu ra PDF";
+"doc_scan_title" = "Quét tài liệu PDF";
+"doc_scan_fallback_title" = "Chọn ảnh để tạo PDF";
+"doc_scan_fallback_desc" = "Thiết bị này không hỗ trợ quét tài liệu trực tiếp. Hãy chọn ảnh từ thư viện để ghép thành tệp PDF.";
+"doc_scan_pick_photos" = "Chọn ảnh";
+"doc_scan_pages_count" = "Đã quét %d trang";
+"doc_scan_share_pdf" = "Chia sẻ PDF";
+"doc_scan_rescan" = "Quét lại";
+"doc_scan_generating_pdf" = "Đang tạo tệp PDF…";
+"doc_scan_error_title" = "Không thể tạo PDF";
+"doc_scan_pdf_failed" = "Không xuất được tệp PDF từ các trang đã chọn";

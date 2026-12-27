@@ -9,4 +9,8 @@
     <string name="whats_new_1_0_0_2">Tạo mã cho văn bản, liên kết, Wi-Fi, danh bạ và VietQR, rồi lưu lại để dùng sau.</string>
     <string name="whats_new_1_0_0_3">Lịch sử quét lưu ngay trên máy, xoá từng mục hoặc xoá tất cả.</string>
     <string name="whats_new_1_0_0_4">Báo khi có bản mới: app hỏi GitHub tối đa một lần mỗi ngày, hoặc bạn tự kiểm tra trong Cài đặt.</string>
+    <string name="whats_new_1_0_1_1">Hiển thị loại mã vạch ở Kết quả và Lịch sử; hỗ trợ tạo mã vạch 1D (Code 128, EAN-13, EAN-8, UPC-A, Code 39).</string>
+    <string name="whats_new_1_0_1_2">Quét tài liệu nhiều trang, lọc tăng tương phản và xuất ra file PDF ngay trên máy, không cần mạng.</string>
+    <string name="whats_new_1_0_1_3">Kiểm tra bản mới mỗi lần mở app; thêm công tắc bật/tắt và thông báo nền khi có bản mới trong Cài đặt.</string>
+    <string name="whats_new_1_0_1_4">Cập nhật biểu tượng ứng dụng chuẩn hơn và tối ưu giảm dung lượng file APK.</string>
 </resources>

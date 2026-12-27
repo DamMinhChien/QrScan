@@ -9,4 +9,8 @@
     <string name="whats_new_1_0_0_2">Create codes for text, links, Wi-Fi, contacts and VietQR, and save them for later.</string>
     <string name="whats_new_1_0_0_3">Scan history stays on your device; delete single items or clear everything.</string>
     <string name="whats_new_1_0_0_4">Update notices: the app asks GitHub at most once a day, or you can check yourself in Settings.</string>
+    <string name="whats_new_1_0_1_1">Show barcode format in Results and History; support creating 1D barcodes (Code 128, EAN-13, EAN-8, UPC-A, Code 39).</string>
+    <string name="whats_new_1_0_1_2">Scan multi-page documents, enhance contrast, and export to PDF offline on your device.</string>
+    <string name="whats_new_1_0_1_3">Check for updates on every app open; added Settings toggles and background update notifications.</string>
+    <string name="whats_new_1_0_1_4">Updated app icon style and reduced release APK size.</string>
 </resources>

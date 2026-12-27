@@ -14,6 +14,7 @@ struct ScanView: View {
     @State private var visible = false
     @State private var pickerItem: PhotosPickerItem?
     @State private var alertKey: String?
+    @State private var showDocumentScanner = false
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -51,6 +52,11 @@ struct ScanView: View {
             isPresented: Binding(get: { alertKey != nil }, set: { if !$0 { alertKey = nil } })
         ) {
             Button(L("action_ok"), role: .cancel) {}
+        }
+        .sheet(isPresented: $showDocumentScanner) {
+            if visible, path.isEmpty { camera.start() }
+        } content: {
+            DocumentScannerSheet()
         }
     }
 
@@ -101,6 +107,10 @@ struct ScanView: View {
                 circleIcon(symbol: "photo")
             }
             .accessibilityLabel(L("select_photo"))
+            circleButton(symbol: "doc.viewfinder", label: L("doc_scan_button")) {
+                camera.stop()
+                showDocumentScanner = true
+            }
         }
         .padding(.bottom, 32)
     }

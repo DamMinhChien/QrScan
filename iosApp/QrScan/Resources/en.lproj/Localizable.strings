@@ -113,3 +113,16 @@
 "update_default_notes" = "This version includes improvements and bug fixes.";
 "update_later" = "Later";
 "update_view_release" = "View on GitHub";
+
+/* --- Document scan to PDF --- */
+"doc_scan_button" = "Scan document to PDF";
+"doc_scan_title" = "Document PDF";
+"doc_scan_fallback_title" = "Select photos to create PDF";
+"doc_scan_fallback_desc" = "Direct document scanning is not supported on this device. Choose photos from your library to combine into a PDF.";
+"doc_scan_pick_photos" = "Choose photos";
+"doc_scan_pages_count" = "%d pages scanned";
+"doc_scan_share_pdf" = "Share PDF";
+"doc_scan_rescan" = "Scan again";
+"doc_scan_generating_pdf" = "Creating PDF…";
+"doc_scan_error_title" = "Could not create PDF";
+"doc_scan_pdf_failed" = "Could not export a PDF from the selected pages";
