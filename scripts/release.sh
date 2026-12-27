@@ -72,6 +72,8 @@ trap 'git checkout -q dev 2>/dev/null || true' EXIT
 
 say "Nâng phiên bản trong $TOML"
 sed -i -E "s/^(android-versionName = \")[^\"]*(\")/\1$VERSION\2/; s/^(android-versionCode = \")[^\"]*(\")/\1$NEW_CODE\2/" "$TOML"
+  # iOS dùng cùng số phiên bản, nếu không bản iOS sẽ luôn báo "có bản mới".
+  sed -i -E "s/^([[:space:]]*MARKETING_VERSION: \")[^\"]*(\")/\1$VERSION\2/" iosApp/project.yml
 
 say "Chạy detekt, test, build debug (giống release.yml)"
 ./gradlew detekt :core:testAndroidHostTest :androidApp:testDebugUnitTest :androidApp:assembleDebug
@@ -83,7 +85,7 @@ if [ "$FIRST" = 0 ]; then
     echo "chore: nâng phiên bản lên $VERSION"
     if [ -n "$CO_AUTHOR" ]; then echo; echo "Co-Authored-By: $CO_AUTHOR <noreply@anthropic.com>"; fi
   } > "$MSG"
-  git add -- "$TOML"
+  git add -- "$TOML" iosApp/project.yml
   git commit -q -F "$MSG"
   rm -f "$MSG"
 fi
