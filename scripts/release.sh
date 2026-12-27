@@ -1,0 +1,100 @@
+#!/usr/bin/env bash
+# Phát hành QrScan: kiểm tra điều kiện, nâng phiên bản, chạy detekt + test + build, commit,
+# đẩy dev, fast-forward main, đánh tag vX.Y.Z và đẩy tag (tag kích hoạt workflow release.yml).
+#
+# Dùng:  bash scripts/release.sh <X.Y.Z> [--dry-run] [--co-author "Tên model"]
+#
+# Cây làm việc phải sạch. Script chỉ nâng android-versionName/versionCode trong gradle/libs.versions.toml;
+# ghi chú phát hành do GitHub tự sinh (nhãn ở .github/release.yml).
+# Cần bash và GNU sed/sort (Git Bash trên Windows hoặc Linux).
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+die() { echo "LỖI: $*" >&2; exit 1; }
+say() { echo "==> $*"; }
+
+VERSION=""
+DRY_RUN=0
+CO_AUTHOR=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --dry-run) DRY_RUN=1 ;;
+    --co-author) shift; CO_AUTHOR="${1:-}" ;;
+    -*) die "Tham số lạ: $1" ;;
+    *) [ -z "$VERSION" ] || die "Chỉ nhận một phiên bản"; VERSION="$1" ;;
+  esac
+  shift
+done
+[[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || die "Cần phiên bản dạng X.Y.Z, ví dụ: bash scripts/release.sh 1.0.6"
+
+TAG="v$VERSION"
+TOML="gradle/libs.versions.toml"
+
+CUR_NAME=$(sed -nE 's/^android-versionName = "([^"]*)".*/\1/p' "$TOML")
+CUR_CODE=$(sed -nE 's/^android-versionCode = "([^"]*)".*/\1/p' "$TOML")
+[ -n "$CUR_NAME" ] && [ -n "$CUR_CODE" ] || die "Không đọc được phiên bản hiện tại trong $TOML"
+
+say "Kiểm tra điều kiện"
+[ "$(git branch --show-current)" = "dev" ] || die "Phải đang ở nhánh dev (hiện tại: $(git branch --show-current))"
+git fetch -q origin
+# Bản đầu tiên (chưa có tag v* nào) được phát hành đúng số đang có trong libs.versions.toml.
+FIRST=0
+if [ "$CUR_NAME" = "$VERSION" ] && [ -z "$(git ls-remote --tags origin 'refs/tags/v*')" ]; then
+  FIRST=1
+else
+  [ "$(printf '%s\n%s\n' "$CUR_NAME" "$VERSION" | sort -V | tail -n1)" = "$VERSION" ] && [ "$CUR_NAME" != "$VERSION" ] \
+    || die "Phiên bản $VERSION phải lớn hơn bản hiện tại $CUR_NAME"
+fi
+git rev-parse -q --verify "refs/tags/$TAG" >/dev/null && die "Tag $TAG đã có ở máy này"
+[ -z "$(git ls-remote --tags origin "refs/tags/$TAG")" ] || die "Tag $TAG đã có trên GitHub"
+[ "$(git rev-list --count dev..origin/dev)" = "0" ] || die "dev ở máy đang thiếu commit của origin/dev, chạy git pull --rebase trước"
+HAS_MAIN=0
+git rev-parse -q --verify refs/remotes/origin/main >/dev/null && HAS_MAIN=1
+if [ "$HAS_MAIN" = 1 ]; then
+  git merge-base --is-ancestor origin/main dev || die "main có commit mà dev chưa có, không fast-forward được. Merge main về dev trước"
+fi
+
+[ -z "$(git status --porcelain --untracked-files=no)" ] || die "Còn thay đổi chưa commit. Commit hoặc bỏ nó trước"
+
+NEW_CODE=$((CUR_CODE + 1))
+[ "$FIRST" = 0 ] || NEW_CODE=$CUR_CODE
+say "Sẵn sàng: $CUR_NAME (code $CUR_CODE) -> $VERSION (code $NEW_CODE), tag $TAG"
+if [ "$DRY_RUN" = 1 ]; then say "Chạy thử (--dry-run): dừng ở đây, chưa sửa hay đẩy gì."; exit 0; fi
+
+trap 'git checkout -q dev 2>/dev/null || true' EXIT
+
+say "Nâng phiên bản trong $TOML"
+sed -i -E "s/^(android-versionName = \")[^\"]*(\")/\1$VERSION\2/; s/^(android-versionCode = \")[^\"]*(\")/\1$NEW_CODE\2/" "$TOML"
+
+say "Chạy detekt, test, build debug (giống release.yml)"
+./gradlew detekt :core:testAndroidHostTest :androidApp:testDebugUnitTest :androidApp:assembleDebug
+
+if [ "$FIRST" = 0 ]; then
+  say "Commit"
+  MSG=$(mktemp)
+  {
+    echo "chore: nâng phiên bản lên $VERSION"
+    if [ -n "$CO_AUTHOR" ]; then echo; echo "Co-Authored-By: $CO_AUTHOR <noreply@anthropic.com>"; fi
+  } > "$MSG"
+  git add -- "$TOML"
+  git commit -q -F "$MSG"
+  rm -f "$MSG"
+fi
+
+say "Đẩy dev, fast-forward main, đánh tag $TAG"
+git push origin dev
+if [ "$HAS_MAIN" = 1 ]; then
+  git checkout -q main
+  git merge --ff-only origin/main
+  git merge --ff-only dev
+else
+  say "Chưa có nhánh main: tạo từ dev"
+  git checkout -q -B main dev
+fi
+git push origin main
+git tag -a "$TAG" -m "$TAG"
+git push origin "$TAG"
+git checkout -q dev
+
+say "Xong. dev và main cùng ở $(git rev-parse --short HEAD), tag $TAG đã đẩy."
+say "Workflow Release đang chạy: https://github.com/DamMinhChien/qrscan/actions/workflows/release.yml"

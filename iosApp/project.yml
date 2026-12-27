@@ -27,6 +27,8 @@ settings:
     DEVELOPMENT_TEAM: ""
     CODE_SIGN_STYLE: Automatic
     TARGETED_DEVICE_FAMILY: "1"
+    # core/ chỉ khai iosSimulatorArm64 (không có iosX64): build Release cho simulator không được đòi x86_64.
+    "EXCLUDED_ARCHS[sdk=iphonesimulator*]": x86_64
 
 targets:
   QrScan:
@@ -43,6 +45,9 @@ targets:
         CFBundleDisplayName: QrScan
         CFBundleDevelopmentRegion: vi
         CFBundleLocalizations: [vi, en]
+        # Không khai thì XcodeGen ghi cứng "1.0" và "1", bỏ qua MARKETING_VERSION ở trên.
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         NSCameraUsageDescription: Ứng dụng cần quyền sử dụng máy ảnh để quét mã QR và mã vạch.
         NSPhotoLibraryAddUsageDescription: Ứng dụng cần quyền thêm ảnh vào thư viện để lưu mã QR bạn tạo.
         UILaunchScreen: {}
@@ -68,6 +73,7 @@ targets:
             echo "Bỏ qua Gradle vì IDE đã build framework"
             exit 0
           fi
+          set -e
           # Script chạy dưới /bin/sh và không đọc PATH của terminal: chỉ cho Gradle biết JDK 21 (nếu có).
           export JAVA_HOME=$(/usr/libexec/java_home -v 21 2>/dev/null || echo "$JAVA_HOME")
           cd "$SRCROOT/.."
@@ -85,6 +91,8 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.damminhchien.qrscan.tests
         GENERATE_INFOPLIST_FILE: YES
+        BUNDLE_LOADER: "$(TEST_HOST)"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/QrScan.app/QrScan"
 
 schemes:
   QrScan:

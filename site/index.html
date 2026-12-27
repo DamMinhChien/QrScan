@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QrScan — Quét và tạo mã QR, mã vạch, chạy ngoại tuyến</title>
+<meta name="description" content="Ứng dụng mã nguồn mở quét và tạo mã QR, mã vạch cho Android & iOS: liên kết, Wi-Fi, VietQR, danh bạ. Chạy ngoại tuyến, không quảng cáo, không tài khoản.">
+<link rel="icon" href="img/logo.svg">
+<meta name="theme-color" content="#2457F5">
+<meta property="og:type" content="website">
+<meta property="og:title" content="QrScan — Quét và tạo mã QR, mã vạch">
+<meta property="og:description" content="Liên kết, Wi-Fi, VietQR, danh bạ. Chạy ngoại tuyến, không quảng cáo, không tài khoản.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+(function(){var d=document.documentElement;
+if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+d.classList.add('js');
+setTimeout(function(){if(!d.hasAttribute('data-ready'))d.classList.remove('js')},3000);})();
+</script>
+<style>
+:root{--accent:#2457F5;--soft:#E8EEFF;--ground:#F5F7FB;--ink:#0E1726;--muted:#5B6577;--line:#E3E8F1;--night:#0B1322}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{margin:0;font-family:'Be Vietnam Pro',system-ui,sans-serif;color:var(--ink);background:#fff}
+a{color:inherit;text-decoration:none}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+img{max-width:100%}
+h1,h2{letter-spacing:-.025em;font-weight:800;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,5.4vw,42px);line-height:1.14}
+h3{margin:0;font-size:21px;font-weight:700}
+p{margin:0;color:var(--muted);line-height:1.6}
+.wrap{max-width:1120px;margin:0 auto;padding-left:clamp(20px,5vw,32px);padding-right:clamp(20px,5vw,32px)}
+.eyebrow{color:var(--accent);font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+header{padding-top:20px;padding-bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;min-height:44px}
+nav{display:flex;gap:28px;font-size:15px;font-weight:500;color:var(--muted)}
+nav a{padding:12px 2px}
+.right{display:flex;align-items:center;gap:10px}
+.round{width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700;font-size:16px;padding:15px 26px;border-radius:999px;border:1.5px solid transparent}
+.btn.small{font-size:14px;padding:9px 18px}
+.primary{background:var(--accent);color:#fff}
+.ghost{border-color:var(--line);font-weight:600}
+.btn-row{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px}
+.hero{padding-top:24px;padding-bottom:clamp(56px,8vw,90px);display:flex;flex-wrap:wrap;align-items:center;gap:clamp(28px,5vw,48px)}
+.hero>div:first-child{flex:1 1 440px;min-width:0}
+.hero>div:last-child{flex:1 1 320px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.tag{display:inline-block;background:var(--soft);color:#14349E;font-weight:600;font-size:14px;padding:8px 16px;border-radius:999px}
+h1{margin-top:22px;font-size:clamp(38px,8.6vw,60px);line-height:1.1}
+.hero p.lead{margin-top:20px;font-size:clamp(17px,2.4vw,19px);max-width:480px}
+.note{margin-top:18px;font-size:15px;max-width:480px}
+.note a,.under{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.phone{position:relative;width:min(280px,76vw);aspect-ratio:280/590;border:9px solid var(--ink);border-radius:44px;overflow:hidden;background:linear-gradient(170deg,#1d2a45,var(--night) 55%,#050a16);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;box-shadow:0 30px 60px -20px rgba(14,23,38,.45);text-align:center}
+.badge{margin-top:26px;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border-radius:999px;padding:8px 13px;font-size:12px;font-weight:600}
+.finder{position:relative;width:66%;aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+.frame{position:absolute;inset:0;width:100%;height:100%}
+.finder img{width:56%;height:auto}
+.sweep{position:absolute;left:10%;right:10%;top:50%;height:3px;border-radius:3px;background:#9DB8FF;box-shadow:0 0 14px 5px rgba(157,184,255,.35)}
+.phone b{display:block;font-size:17px}
+.phone small{display:block;margin-top:6px;color:#C3CDE0;font-size:12px;padding:0 16px}
+.ctl{display:flex;gap:36px;font-size:12px;color:#C3CDE0}
+.ctl span{width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 6px}
+.tabs{width:100%;background:#101A2E;padding:13px 8px 16px;display:flex;justify-content:space-around;font-size:12px;font-weight:600;color:#A7B3C9}
+.tabs span:first-child{color:#8FB0FF}
+.cap{font-size:13px}
+.band{background:var(--ground);padding:clamp(56px,9vw,90px) 0}
+.cards{margin-top:44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px}
+.card{background:#fff;border-radius:28px;padding:20px 20px 28px}
+.pic{height:150px;border-radius:20px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:0 12px}
+.tile{width:58px;height:58px;border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:center}
+.pill{background:#fff;color:#44506A;border-radius:999px;padding:10px 16px;font-weight:700;font-size:15px}
+.card h3{margin:22px 8px 0}
+.card p{margin:8px 8px 0}
+.panel{border-radius:clamp(28px,5vw,40px);padding:clamp(26px,5vw,56px);display:flex;flex-wrap:wrap;align-items:center;gap:clamp(28px,5vw,40px)}
+.panel>div{flex:1 1 340px;min-width:0}
+.gap{padding-top:clamp(56px,9vw,90px)}
+.dark{background:var(--night)}
+.dark h2{color:#fff}.dark .eyebrow{color:#8FB0FF}.dark p{color:#C3CDE0;margin-top:18px;font-size:17px}
+.dark ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dark li{background:#141E33;border:1px solid #253049;color:#E6EBF5;border-radius:18px;padding:16px 18px;display:flex;gap:14px;align-items:center;font-weight:600;line-height:1.45}
+.dark li svg{flex:none}
+.light{background:var(--ground)}
+.light p{margin-top:18px;font-size:17px}
+.formats{display:flex;flex-wrap:wrap;gap:10px}
+.formats .pill{border:1.5px solid var(--line)}
+.codes{display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;margin-bottom:24px}
+.steps{margin-top:44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:20px}
+.step{border:1.5px solid var(--line);border-radius:28px;padding:30px}
+.num{width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.step p{margin-top:8px}
+.faq{max-width:800px}
+.faq h2{margin-bottom:28px}
+details{border-top:1.5px solid var(--line);padding:18px 0}
+details:last-of-type{border-bottom:1.5px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:18px;font-weight:600;min-height:44px}
+summary::-webkit-details-marker{display:none}
+.plus{color:var(--accent);font-size:28px;line-height:1;transition:transform .2s}
+details[open] .plus{transform:rotate(45deg)}
+details p{margin-top:10px}
+.contact{margin-top:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+.contact a{display:flex;align-items:center;gap:18px;border:1.5px solid var(--line);border-radius:28px;padding:22px 24px}
+.contact small{display:block;font-size:14px;color:var(--muted)}
+.contact strong{font-size:18px}
+.contact svg{flex:none;color:var(--accent)}
+.cta{background:var(--accent)}
+.cta h2{color:#fff}.cta p{color:#DCE6FF;margin-top:14px;font-size:18px}
+.cta .primary{background:#fff;color:#14349E}.cta .ghost{color:#fff;border-color:#8FB0FF}
+.cta>img{flex:none;border-radius:32px;box-shadow:0 0 0 4px rgba(255,255,255,.9)}
+footer{padding-top:56px;padding-bottom:48px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:14px;color:var(--muted);line-height:1.6}
+footer>div{display:flex;align-items:center;gap:12px;min-width:0}
+footer strong{color:var(--ink)}
+footer div a{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){
+  nav{display:none}
+  .btn-row .btn{flex:1 1 100%;justify-content:center}
+  .cta{flex-direction:column;flex-wrap:nowrap;text-align:center}
+  .cta>div{flex:none;width:100%}
+  .cta>img{order:-1;width:80px;height:80px;border-radius:20px}
+}
+@media (hover:hover){a:hover{opacity:.88}}
+@media (prefers-reduced-motion:no-preference){
+  .js [data-rv]{opacity:0;transform:translateY(18px);transition:opacity .6s ease var(--d,0s),transform .6s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+  .js [data-rv].in{opacity:1;transform:none}
+  .sweep{animation:sweep 2.2s ease-in-out infinite alternate}
+  .btn{transition:transform .15s ease}
+  .btn:active{transform:scale(.96)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@keyframes sweep{from{top:12%}to{top:87%}}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <a class="brand" href="#top"><img src="img/logo.svg" alt="" width="34" height="34">QrScan</a>
+  <nav aria-label="Mục trong trang">
+    <a href="#tinh-nang">Tính năng</a>
+    <a href="#rieng-tu">Riêng tư</a>
+    <a href="#faq">Hỏi đáp</a>
+    <a href="#lien-he">Liên hệ</a>
+  </nav>
+  <div class="right">
+    <a class="round" href="https://github.com/DamMinhChien/QrScan" aria-label="Mã nguồn trên GitHub"><svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    <a class="btn small primary" href="https://github.com/DamMinhChien/QrScan/releases">Tải APK</a>
+  </div>
+</header>
+
+<main>
+<section id="top" class="wrap hero">
+  <div>
+    <div class="tag">Mã nguồn mở · Android 9+ &amp; iOS 16+</div>
+    <h1>Quét mã, biết ngay phải làm gì.</h1>
+    <p class="lead">QrScan đọc mã QR và mã vạch rồi đưa ra đúng nút bạn cần: mở liên kết, vào Wi-Fi, xem VietQR, thêm liên hệ. Chạy ngoại tuyến, không quảng cáo, không tài khoản.</p>
+    <div class="btn-row">
+      <a class="btn primary" href="https://github.com/DamMinhChien/QrScan/releases"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Tải APK (Android)</a>
+      <a class="btn ghost" href="https://github.com/DamMinhChien/QrScan"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Xem trên GitHub</a>
+    </div>
+    <p class="note"><strong>Bản phát hành đầu tiên sắp có.</strong> Nút tải dẫn đến trang Releases, tệp APK sẽ xuất hiện ở đó. Bản iOS còn thử nghiệm và chưa có tệp cài cho iPhone.</p>
+  </div>
+  <div>
+    <div class="phone" role="img" aria-label="Hình minh họa màn hình quét của QrScan: khung ngắm ở giữa, nút đèn flash và nút chọn ảnh ở dưới">
+      <div class="badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM8.500 12l2.500 2.500 4.500-5"/></svg>Ngoại tuyến · không quảng cáo</div>
+      <div class="finder"><svg class="frame" viewBox="0 0 200 200" fill="none" stroke="#8FB0FF" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M4 48V32A28 28 0 0 1 32 4H48M152 4H168A28 28 0 0 1 196 32V48M196 152V168A28 28 0 0 1 168 196H152M48 196H32A28 28 0 0 1 4 168V152"/></svg><img src="img/logo.svg" alt=""><div class="sweep"></div></div>
+      <div><b>Đưa mã vào khung</b><small>Tự nhận mã QR và mã vạch, không cần mạng</small></div>
+      <div class="ctl"><div><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L5 14h6l-1 8 9-13h-6z"/></svg></span>Đèn flash</div><div><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.500 9h.01"/></svg></span>Từ ảnh</div></div>
+      <div class="tabs"><span>Quét</span><span>Lịch sử</span><span>Tạo mã</span></div>
+    </div>
+    <p class="cap">Hình minh họa, không phải ảnh chụp màn hình.</p>
+  </div>
+</section>
+
+<section id="tinh-nang" class="band">
+  <div class="wrap">
+    <div class="eyebrow">Tính năng</div>
+    <h2>Quét xong là làm được việc.</h2>
+    <div class="cards">
+      <article class="card">
+        <div class="pic" style="background:#e8eeff"><span class="tile" style="color:#0B6B5E"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1"/></svg></span><span class="tile" style="color:#2457F5"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.500a13 13 0 0 1 18 0M6.500 13a8 8 0 0 1 11 0M9.800 16.500a3.300 3.300 0 0 1 4.400 0M12 20h.01"/></svg></span><span class="tile" style="color:#5B3FD1"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c1-4 4-5.500 8-5.500s7 1.500 8 5.500"/></svg></span></div>
+        <h3>Hiểu nội dung mã</h3>
+        <p>Mở liên kết, kết nối Wi-Fi, thêm liên hệ, gọi điện, soạn tin, mở bản đồ. Đúng nút cho đúng loại mã.</p>
+      </article>
+      <article class="card">
+        <div class="pic" style="background:#e2f5ec"><span class="tile" style="color:#0B7A4B"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6zM5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></svg></span><span class="pill" style="background:#0B7A4B;color:#fff">VietQR</span></div>
+        <h3>Đọc và tạo VietQR</h3>
+        <p>Hiện ngân hàng, số tài khoản, số tiền, nội dung. Mã sai mã kiểm tra thì có cảnh báo.</p>
+      </article>
+      <article class="card">
+        <div class="pic" style="background:#fdeedd"><span class="pill" style="background:#9A4A00;color:#fff">https://</span><span class="pill" style=""><s>intent:</s></span></div>
+        <h3>Không tự mở liên kết</h3>
+        <p>Bạn bấm thì liên kết mới mở, và chỉ liên kết http, https mới có nút mở.</p>
+      </article>
+      <article class="card">
+        <div class="pic" style="background:#eee9ff"><img src="img/logo.svg" alt="" width="72" height="72"><span class="tile" style="color:#5B3FD1"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></span></div>
+        <h3>Tạo mã của bạn</h3>
+        <p>Văn bản, liên kết, Wi-Fi, danh bạ, VietQR. Lưu vào “Của tôi” hoặc chia sẻ ảnh.</p>
+      </article>
+      <article class="card">
+        <div class="pic" style="background:#e6ebf4"><span class="pill" style="background:#44506A;color:#fff">Hôm nay</span><span class="pill" style="">Hôm qua</span><span class="tile" style="color:#44506A"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span></div>
+        <h3>Lịch sử trên máy</h3>
+        <p>Xem lại mã đã quét, xóa từng mục hoặc xóa tất cả.</p>
+      </article>
+      <article class="card">
+        <div class="pic" style="background:#ddf3ef"><span class="tile" style="color:#0B6B5E"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.500 9h.01"/></svg></span><span class="tile" style="color:#0B6B5E"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L5 14h6l-1 8 9-13h-6z"/></svg></span></div>
+        <h3>Quét từ ảnh, có đèn</h3>
+        <p>Chọn ảnh chụp màn hình có mã để quét, hoặc bật đèn flash khi thiếu sáng.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="rieng-tu" class="wrap gap">
+  <div class="panel dark">
+    <div>
+      <div class="eyebrow">Riêng tư</div>
+      <h2>Mã bạn quét ở lại trên máy bạn.</h2>
+      <p>Việc nhận diện chạy ngay trên máy. Bản Android không có quyền Internet nên không thể tự gửi dữ liệu đi.</p>
+      <p><a class="under" style="color:#8FB0FF" href="privacy.html">Đọc chính sách quyền riêng tư</a></p>
+    </div>
+    <div>
+      <ul>
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8FB0FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM8.500 12l2.500 2.500 4.500-5"/></svg>Không lưu hình từ camera</li>
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8FB0FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.500 9h.01"/></svg>Chỉ đọc đúng ảnh bạn chọn</li>
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8FB0FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c5-5.500 7-8.500 7-11.500a7 7 0 0 0-14 0c0 3 2 6 7 11.500zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z"/></svg>Không xin quyền vị trí, danh bạ, micro</li>
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8FB0FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Xóa lịch sử bất cứ lúc nào</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" style="padding-top:clamp(20px,4vw,40px)">
+  <div class="panel light">
+    <div>
+      <div class="eyebrow">Loại mã</div>
+      <h2>Mã QR lẫn mã vạch.</h2>
+      <p>Quét bằng camera hoặc từ ảnh trong thư viện.</p>
+    </div>
+    <div>
+      <div class="codes"><img src="img/logo.svg" alt="" width="84" height="84"><svg width="148" height="70" viewBox="0 0 148 70" fill="#0B7A4B" aria-hidden="true"><rect x="0" width="8" height="70"/><rect x="12" width="12" height="70"/><rect x="28" width="4" height="70"/><rect x="40" width="4" height="70"/><rect x="56" width="8" height="70"/><rect x="68" width="4" height="70"/><rect x="84" width="4" height="70"/><rect x="96" width="8" height="70"/><rect x="108" width="12" height="70"/><rect x="124" width="4" height="70"/><rect x="136" width="4" height="70"/></svg></div>
+      <div class="formats"><span class="pill" style="">QR</span><span class="pill" style="">Data Matrix</span><span class="pill" style="">Aztec</span><span class="pill" style="">PDF417</span><span class="pill" style="">EAN-13</span><span class="pill" style="">EAN-8</span><span class="pill" style="">UPC-A</span><span class="pill" style="">UPC-E</span><span class="pill" style="">Code 39</span><span class="pill" style="">Code 93</span><span class="pill" style="">Code 128</span><span class="pill" style="">Codabar</span><span class="pill" style="">ITF</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap gap">
+  <h2 style="text-align:center">Ba bước để bắt đầu.</h2>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><h3>Tải APK</h3><p>Lấy tệp APK ở trang Releases khi bản đầu tiên được phát hành.</p></div>
+    <div class="step"><div class="num">2</div><h3>Cho phép máy ảnh</h3><p>Mở app và cấp quyền máy ảnh. Đây là quyền duy nhất app hỏi trên Android.</p></div>
+    <div class="step"><div class="num">3</div><h3>Đưa mã vào khung</h3><p>App tự nhận mã và hiện việc bạn làm được.</p></div>
+  </div>
+</section>
+
+<section id="faq" class="wrap gap faq">
+  <h2>Câu hỏi thường gặp</h2>
+  <details>
+    <summary>Đã tải được chưa?<span class="plus" aria-hidden="true">+</span></summary>
+    <p>Chưa. Bản phát hành đầu tiên đang được chuẩn bị. Khi có, tệp APK sẽ nằm ở trang Releases trên GitHub. Nếu biết dùng Android Studio, bạn có thể tự build từ mã nguồn.</p>
+  </details>
+  <details>
+    <summary>Máy nào dùng được?<span class="plus" aria-hidden="true">+</span></summary>
+    <p>Android 9 trở lên và iOS 16 trở lên. Bản iOS còn thử nghiệm: chưa từng chạy trên iPhone thật và chưa có tệp cài cho iPhone.</p>
+  </details>
+  <details>
+    <summary>Có cần mạng không?<span class="plus" aria-hidden="true">+</span></summary>
+    <p>Không. Bản Android không có quyền Internet, bản iOS không có mã gọi mạng. Vì vậy ứng dụng cũng không tự báo bản mới.</p>
+  </details>
+  <details>
+    <summary>Lịch sử quét được lưu ở đâu?<span class="plus" aria-hidden="true">+</span></summary>
+    <p>Chỉ trong vùng riêng của ứng dụng trên máy bạn, không mã hóa riêng. Mã Wi-Fi có cả mật khẩu, nên hãy xóa mục bạn không muốn giữ.</p>
+  </details>
+  <details>
+    <summary>Quét được những loại mã nào?<span class="plus" aria-hidden="true">+</span></summary>
+    <p>Mã hai chiều QR, Data Matrix, Aztec, PDF417 và các mã vạch EAN, UPC, Code 39, Code 93, Code 128, Codabar, ITF. Ứng dụng tạo mã QR, chưa tạo mã vạch.</p>
+  </details>
+</section>
+
+<section id="lien-he" class="wrap gap">
+  <div class="eyebrow">Liên hệ</div>
+  <h2>Gặp lỗi hoặc muốn góp ý?</h2>
+  <p style="margin-top:14px;font-size:17px;max-width:620px">Báo lỗi kèm tên máy và phiên bản hệ điều hành sẽ được xử lý nhanh hơn. Đừng gửi mã chứa mật khẩu hay số tài khoản thật.</p>
+  <div class="contact">
+    <a href="https://github.com/DamMinhChien/QrScan/issues/new/choose"><svg width="40" height="40" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span><small>GitHub Issues</small><strong>Báo lỗi, đề xuất</strong></span></a>
+    <a href="https://github.com/DamMinhChien/QrScan/security"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM8.500 12l2.500 2.500 4.500-5"/></svg><span><small>Báo riêng, không công khai</small><strong>Lỗ hổng bảo mật</strong></span></a>
+  </div>
+</section>
+
+<section class="wrap gap">
+  <div class="panel cta">
+    <div>
+      <h2>Miễn phí và mã nguồn mở.</h2>
+      <p>Theo dõi trang Releases để tải bản đầu tiên, hoặc tự build từ mã nguồn.</p>
+      <div class="btn-row">
+        <a class="btn primary" href="https://github.com/DamMinhChien/QrScan/releases">Tải APK (Android)</a>
+        <a class="btn ghost" href="https://github.com/DamMinhChien/QrScan"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Mã nguồn</a>
+      </div>
+    </div>
+    <img src="img/logo.svg" alt="Logo QrScan" width="140" height="140">
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <div><img src="img/logo.svg" alt="" width="30" height="30"><span><strong>QrScan</strong><br>Tác giả <a href="https://github.com/DamMinhChien">Đàm Minh Chiến</a> · Giấy phép MIT · <a href="privacy.html">Quyền riêng tư</a></span></div>
+  <a class="round" href="https://github.com/DamMinhChien/QrScan" aria-label="Mã nguồn trên GitHub"><svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</footer>
+
+<script>
+(function(){
+var d=document.documentElement;
+var els=[].slice.call(document.querySelectorAll('.hero>div:first-child>*,.card,.panel,.step,details,.contact a,section h2'));
+els.forEach(function(e){
+  var i=[].indexOf.call(e.parentNode.children,e);
+  e.style.setProperty('--d',Math.min(i,5)*0.08+'s');
+  e.setAttribute('data-rv','');
+});
+d.setAttribute('data-ready','');
+if(!d.classList.contains('js'))return;
+var io=new IntersectionObserver(function(es){es.forEach(function(x){
+  if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}
+});},{threshold:.1,rootMargin:'0px 0px -6% 0px'});
+els.forEach(function(e){io.observe(e);});
+})();
+</script>
+</body>
+</html>

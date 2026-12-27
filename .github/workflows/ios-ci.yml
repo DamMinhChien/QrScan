@@ -1,0 +1,120 @@
+name: iOS CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+
+concurrency:
+  group: ios-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-ios:
+    name: Build, Test & Package IPA (iOS)
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Cài XcodeGen
+        run: brew install xcodegen
+
+      # Tách riêng để lỗi của core/ hiện rõ, không lẫn trong log của Xcode.
+      - name: Build framework Kotlin (QrScanCore)
+        run: ./gradlew :core:linkDebugFrameworkIosSimulatorArm64
+
+      - name: Sinh QrScan.xcodeproj
+        working-directory: iosApp
+        run: xcodegen generate
+
+      # iPhone có iOS mới nhất mà SDK của Xcode đang chọn hỗ trợ (máy CI có thể cài cả runtime mới hơn Xcode).
+      - name: Chọn simulator iPhone
+        run: |
+          xcodebuild -version
+          sdk=$(xcrun --sdk iphonesimulator --show-sdk-version)
+          id=$(xcrun simctl list -j devices available | python3 -c '
+          import json, re, sys
+          def version(text):
+              parts = [int(n) for n in re.findall(r"\d+", text)][:2]
+              return tuple(parts + [0] * (2 - len(parts)))
+          sdk = version(sys.argv[1])
+          found = []
+          for runtime, devices in json.load(sys.stdin)["devices"].items():
+              name = runtime.rsplit(".", 1)[-1]
+              if not name.startswith("iOS-") or not (16, 0) <= version(name) <= sdk:
+                  continue
+              found += [(version(name), d["udid"]) for d in devices if d["name"].startswith("iPhone")]
+          if not found:
+              sys.exit("Không tìm thấy simulator iPhone phù hợp với SDK " + sys.argv[1])
+          print(max(found)[1])
+          ' "$sdk")
+          echo "Simulator: $id (SDK $sdk)"
+          echo "SIM_ID=$id" >> "$GITHUB_ENV"
+
+      # Xcode tự gọi Gradle (embedAndSignAppleFrameworkForXcode) để dựng QrScanCore trước khi biên dịch Swift.
+      - name: Build app và test
+        run: |
+          xcodebuild build-for-testing \
+            -project iosApp/QrScan.xcodeproj \
+            -scheme QrScan \
+            -destination "id=$SIM_ID" \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Chạy test trên simulator
+        run: |
+          xcodebuild test-without-building \
+            -project iosApp/QrScan.xcodeproj \
+            -scheme QrScan \
+            -destination "id=$SIM_ID"
+
+      - name: Archive
+        run: |
+          xcodebuild archive \
+            -project iosApp/QrScan.xcodeproj \
+            -scheme QrScan \
+            -archivePath iosApp/build/QrScan.xcarchive \
+            -destination 'generic/platform=iOS Simulator' \
+            ARCHS=arm64 \
+            ONLY_ACTIVE_ARCH=YES \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+
+      # Bản cho simulator, chưa ký: không cài được lên iPhone thật.
+      - name: Đóng gói QrScan.ipa
+        run: |
+          cd iosApp/build
+          mkdir -p Payload
+          cp -R QrScan.xcarchive/Products/Applications/*.app Payload/
+          zip -r QrScan.ipa Payload
+
+      - name: Lưu QrScan.ipa
+        uses: actions/upload-artifact@v7
+        with:
+          name: qrscan-ios-ipa
+          path: iosApp/build/QrScan.ipa
+          retention-days: 7
+
+      # Khi Swift không khớp tên Kotlin: xem header thật mà Kotlin/Native sinh ra.
+      - name: Lưu header QrScanCore khi lỗi
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: qrscan-core-header
+          path: core/build/bin/iosSimulatorArm64/debugFramework/QrScanCore.framework/Headers
+          if-no-files-found: ignore
+          retention-days: 7

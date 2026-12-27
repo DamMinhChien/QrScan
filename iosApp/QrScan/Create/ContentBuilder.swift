@@ -19,7 +19,7 @@ enum ContentBuilder {
         VietQrKt.buildVietQr(
             bankBin: bankBin,
             account: account,
-            amount: amount.map { KotlinLong(value: $0) },
+            amount: amount.map { KotlinLong(longLong: $0) },
             memo: memo
         )
     }

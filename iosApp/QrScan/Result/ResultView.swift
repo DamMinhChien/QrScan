@@ -5,6 +5,7 @@ struct ScanTarget: Hashable {
     let raw: String
 }
 
+@MainActor
 struct ResultView: View {
     private let payload: Payload
 

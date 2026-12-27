@@ -76,8 +76,8 @@ final class CreateAndBridgeTests: XCTestCase {
         draft.kind = .vietQr
         XCTAssertEqual(draft.build(), .failure(.bankBin))
         draft.bankBin = "970415"
-        XCTAssertEqual(draft.build(), .failure(.required))
-        draft.account = "123"
+        XCTAssertEqual(draft.build(), .failure(.account))
+        draft.account = "12345678"
         draft.amount = "abc"
         XCTAssertEqual(draft.build(), .failure(.amount))
     }

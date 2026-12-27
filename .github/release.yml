@@ -7,7 +7,7 @@ changelog:
       labels: [enhancement, feature]
     - title: Bug fixes
       labels: [bug]
-    - title: UI
-      labels: [ui]
+    - title: UI and website
+      labels: [ui, site]
     - title: Other changes
       labels: ["*"]

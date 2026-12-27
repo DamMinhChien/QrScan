@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Install guide and current status
+    url: https://github.com/DamMinhChien/QrScan/blob/dev/README.en.md#install
+    about: Check here before opening an issue; the answer may already be there.
+  - name: Report a security problem privately
+    url: https://github.com/DamMinhChien/QrScan/security
+    about: Please do not report vulnerabilities in a public issue.

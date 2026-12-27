@@ -1,30 +1,85 @@
 # Chính sách quyền riêng tư của QrScan
 
-QrScan chạy hoàn toàn trên máy của bạn. Ứng dụng **không có quyền Internet** (khai trong manifest và được kiểm khi build), nên không thể gửi dữ liệu đi đâu cả.
+**Tiếng Việt** | [English](#privacy-policy-english)
+
+QrScan chạy hoàn toàn trên máy của bạn. Bản Android **không có quyền Internet** (thư viện nào kéo quyền này vào cũng bị gỡ trong manifest, và `scripts/verify.ps1` kiểm lại manifest sau khi gộp), nên không thể tự gửi dữ liệu đi đâu. Hệ điều hành iOS không có quyền tương đương; bản iOS không chứa mã gọi mạng nào.
 
 ## Dữ liệu ứng dụng dùng
 
 | Dữ liệu | Dùng để làm gì | Nơi lưu |
 |---|---|---|
-| Hình ảnh từ camera | Nhận diện mã QR/mã vạch ngay trên máy (ML Kit bản tích hợp sẵn, không tải gì về). Hình không được lưu. | Không lưu |
-| Ảnh bạn chọn từ thư viện | Quét mã trong ảnh đó. Ứng dụng chỉ đọc đúng ảnh bạn chọn (trình chọn ảnh của hệ thống), không xin quyền truy cập thư viện. | Không lưu |
-| Nội dung các mã đã quét | Hiển thị ở tab Lịch sử. | Cơ sở dữ liệu trên máy; xoá từng mục hoặc xoá tất cả ngay trong ứng dụng |
-| Mã bạn tạo và chọn "Lưu vào Của tôi" | Mở lại mã khi cần. | Cơ sở dữ liệu trên máy; xoá được trong mục "Của tôi" |
-| Ảnh mã QR bạn chọn "Lưu ảnh" | Lưu vào thư viện ảnh (thư mục Pictures/QrScan). | Thư viện ảnh của máy |
+| Hình ảnh từ camera | Nhận diện mã QR/mã vạch ngay trên máy (Android: ML Kit bản tích hợp sẵn, không tải gì về; iOS: thư viện của hệ thống). Hình không được lưu. | Không lưu |
+| Ảnh bạn chọn từ thư viện | Quét mã trong ảnh đó. Ứng dụng chỉ đọc đúng ảnh bạn chọn (trình chọn ảnh của hệ thống), không xin quyền xem thư viện. | Không lưu |
+| Nội dung các mã đã quét | Hiển thị ở tab Lịch sử. | Vùng riêng của ứng dụng trên máy; xoá từng mục hoặc xoá tất cả ngay trong ứng dụng |
+| Mã bạn tạo và chọn "Lưu vào Của tôi" | Mở lại mã khi cần. | Vùng riêng của ứng dụng trên máy; xoá được trong mục "Của tôi" |
+| Ảnh mã QR bạn chọn "Lưu ảnh" | Lưu vào thư viện ảnh (Android 10 trở lên: thư mục Pictures/QrScan; iOS: ứng dụng Ảnh). | Thư viện ảnh của máy |
+| Ảnh mã QR bạn chọn "Chia sẻ" (Android) | Tạo tệp ảnh tạm để đưa cho ứng dụng bạn chọn. | Bộ nhớ đệm của ứng dụng; lần chia sẻ sau ghi đè |
+
+**Lưu ý:** lịch sử giữ nguyên nội dung của mã, kể cả mật khẩu trong mã Wi-Fi hay số tài khoản trong mã VietQR, và ứng dụng không mã hoá riêng dữ liệu này. Hãy xoá mục bạn không muốn giữ.
+
+**Sao lưu:** bản Android tắt sao lưu của hệ thống (`allowBackup="false"`). Bản iOS chưa loại dữ liệu này khỏi sao lưu, nên nó có thể nằm trong bản sao lưu iCloud hoặc máy tính nếu bạn bật sao lưu iPhone.
 
 ## Quyền hệ thống
 
-- **Máy ảnh (CAMERA):** chỉ để quét mã. Nếu từ chối, bạn vẫn dùng được việc chọn ảnh, xem lịch sử và tạo mã.
-- Không có quyền Internet, vị trí, danh bạ, micro hay bộ nhớ.
+- **Máy ảnh:** chỉ để quét mã. Nếu từ chối, bạn vẫn xem được lịch sử và tạo mã.
+- **Thêm ảnh vào thư viện (chỉ iOS):** chỉ khi bạn lưu ảnh mã QR. Quyền này không cho ứng dụng xem ảnh của bạn.
+- Không xin quyền vị trí, danh bạ, micro hay bộ nhớ. Khi thêm liên hệ, màn hình danh bạ của hệ thống mở ra và bạn là người bấm lưu.
 
 ## Những điều ứng dụng không làm
 
-Không quảng cáo, không phân tích (analytics), không theo dõi, không tài khoản, không đồng bộ đám mây, không tự kiểm tra cập nhật, không tự mở liên kết. Liên kết trong mã chỉ mở khi bạn bấm nút "Mở liên kết", và liên kết có scheme không an toàn (ví dụ `javascript:`, `intent:`) không có nút mở.
+Không quảng cáo, không thống kê hành vi, không theo dõi, không tài khoản, không đồng bộ đám mây, không tự kiểm tra cập nhật, không tự mở liên kết. Liên kết trong mã chỉ mở khi bạn bấm nút "Mở liên kết", và chỉ liên kết `http`, `https` mới có nút này (ví dụ `javascript:`, `intent:` thì không).
 
 ## Chia sẻ và sao chép
 
-Khi bạn chọn Chia sẻ hoặc Sao chép, nội dung đi đến ứng dụng/khay nhớ tạm do bạn chọn; đó là quyết định của bạn, QrScan không gửi gì khác.
+Khi bạn chọn Chia sẻ, Sao chép, Mở liên kết hoặc một hành động tương tự, nội dung đi đến ứng dụng hay khay nhớ tạm của hệ thống theo lựa chọn của bạn. Ứng dụng nhận nội dung xử lý theo chính sách của họ.
 
 ## Xoá dữ liệu
 
-Gỡ ứng dụng hoặc chọn "Xoá dữ liệu" trong Cài đặt hệ thống sẽ xoá toàn bộ lịch sử và mã đã lưu. Ảnh đã lưu vào thư viện nằm ngoài ứng dụng nên cần xoá riêng.
+Gỡ ứng dụng, hoặc trên Android chọn "Xoá dữ liệu" trong Cài đặt hệ thống, sẽ xoá toàn bộ lịch sử và mã đã lưu. Ảnh đã lưu vào thư viện nằm ngoài ứng dụng nên cần xoá riêng.
+
+## Liên hệ
+
+Câu hỏi về chính sách này: mở một [issue trên GitHub](https://github.com/DamMinhChien/QrScan/issues). Lỗ hổng bảo mật: xem [SECURITY.md](../SECURITY.md).
+
+---
+
+# Privacy policy (English)
+
+QrScan runs entirely on your device. The Android app **has no Internet permission** (it is removed in the manifest even if a library asks for it, and `scripts/verify.ps1` checks the merged manifest), so it cannot send data anywhere by itself. iOS has no equivalent permission; the iOS app contains no networking code.
+
+## Data the app uses
+
+| Data | What it is for | Where it is kept |
+|---|---|---|
+| Camera images | Recognizing codes on the device (Android: the bundled ML Kit, nothing is downloaded; iOS: system frameworks). | Not stored |
+| A picture you pick | Scanning the code in that picture. The app only reads the picture you choose through the system picker. | Not stored |
+| Content of scanned codes | Shown in the History tab. | The app's private storage; delete one entry or all of them in the app |
+| Codes you save to "Mine" | Reopening them later. | The app's private storage; can be deleted under "Mine" |
+| QR images you save | Added to your photo library (Android 10 or later: Pictures/QrScan; iOS: Photos). | Your photo library |
+| QR images you share (Android) | A temporary image file for the app you choose. | The app's cache; overwritten by the next share |
+
+**Note:** history keeps the full content of a code, including the password in a Wi-Fi code or the account number in a VietQR code, and the app does not encrypt it separately. Delete entries you do not want to keep.
+
+**Backups:** the Android app turns off system backup (`allowBackup="false"`). The iOS app does not yet exclude this data, so it may be part of your iCloud or computer backup if you back up your iPhone.
+
+## System permissions
+
+- **Camera:** only to scan codes. If you refuse, you can still see your history and create codes.
+- **Add to photo library (iOS only):** only when you save a QR image. It does not let the app see your photos.
+- The app does not ask for location, contacts, microphone or storage. Adding a contact opens the system contact screen, and you are the one who saves.
+
+## What the app does not do
+
+No ads, no usage analytics, no tracking, no account, no cloud sync, no update checks, and links are never opened automatically. A link opens only when you tap the open button, and only `http` and `https` links have one.
+
+## Sharing and copying
+
+When you share, copy, open a link or use a similar action, the content goes to the app or system clipboard you chose. The receiving app handles it under its own policy.
+
+## Deleting your data
+
+Uninstalling the app, or on Android choosing "Clear data" in system settings, removes all history and saved codes. Images saved to your photo library are outside the app and must be deleted separately.
+
+## Contact
+
+Questions about this policy: open a [GitHub issue](https://github.com/DamMinhChien/QrScan/issues). Security problems: see [SECURITY.md](../SECURITY.md).

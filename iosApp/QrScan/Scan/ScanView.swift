@@ -71,14 +71,14 @@ struct ScanView: View {
                 symbol: "camera.fill",
                 title: L("camera_permission_title"),
                 description: L("camera_permission_desc"),
-                button: (L("grant_permission"), { camera.requestAccess() })
+                button: (title: L("grant_permission"), action: { camera.requestAccess() })
             )
         case .denied:
             messageView(
                 symbol: "camera.fill",
                 title: L("camera_permission_title"),
                 description: L("camera_permission_desc"),
-                button: (L("open_settings"), openSettings)
+                button: (title: L("open_settings"), action: { openSettings() })
             )
         }
     }

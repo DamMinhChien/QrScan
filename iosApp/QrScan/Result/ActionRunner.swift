@@ -51,7 +51,8 @@ final class ActionRunner: ObservableObject {
             return
         }
         UIApplication.shared.open(url) { [weak self] opened in
-            if !opened { Task { @MainActor in self?.toast = L("toast_no_app") } }
+            guard !opened else { return }
+            Task { @MainActor [weak self] in self?.toast = L("toast_no_app") }
         }
     }
 

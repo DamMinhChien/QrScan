@@ -1,0 +1,74 @@
+name: Trang giới thiệu (GitHub Pages)
+
+# Kiểm tra mọi thay đổi trong site/, và chỉ đăng lên GitHub Pages khi thay đổi đã nằm trên main.
+on:
+  push:
+    branches: [main, dev]
+    paths: ["site/**", ".github/workflows/pages.yml"]
+  pull_request:
+    branches: [main, dev]
+    paths: ["site/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  kiem-tra:
+    name: Kiểm tra site/
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Có đủ trang và không sót cú pháp mẫu
+        run: |
+          test -f site/index.html
+          test -f site/privacy.html
+          if grep -nE '\{\{|x-dc|sc-for|/_blob/' site/*.html; then
+            echo "::error::Trang trong site/ còn sót cú pháp của bản thiết kế (canvas)."
+            exit 1
+          fi
+
+      - name: Ảnh và trang được tham chiếu đều tồn tại
+        run: |
+          missing=0
+          for ref in $(grep -ohE '(src|href)="(\./)?(img/[^"?#]+|[a-z0-9-]+\.html)' site/*.html | sed -E 's/^(src|href)="(\.\/)?//' | sort -u); do
+            if [ ! -f "site/$ref" ]; then
+              echo "::error::Thiếu tệp site/$ref"
+              missing=1
+            fi
+          done
+          exit $missing
+
+      - name: Có viewport cho điện thoại và máy tính bảng
+        run: |
+          for page in site/*.html; do
+            grep -q 'name="viewport"' "$page" || { echo "::error::$page thiếu viewport"; exit 1; }
+          done
+
+  dang-trang:
+    name: Đăng lên GitHub Pages
+    needs: kiem-tra
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v5

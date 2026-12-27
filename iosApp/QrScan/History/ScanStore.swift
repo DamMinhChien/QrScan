@@ -1,3 +1,4 @@
+import Combine
 import Foundation
 
 /// Lịch sử quét và mục "Của tôi", lưu JSON trong Application Support (giữ được iOS 16, không cần SwiftData).

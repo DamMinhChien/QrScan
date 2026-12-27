@@ -36,7 +36,7 @@ Chỗ duy nhất `import QrScanCore` là `Result/PayloadBridge.swift` và `Creat
    ```
    (đổi tên simulator cho khớp máy). Mỗi lần build, Xcode chạy `./gradlew :core:embedAndSignAppleFrameworkForXcode` (build phase đầu tiên, cần tắt User Script Sandboxing: đã đặt trong `project.yml`).
 
-CI (`.github/workflows/ci.yml`, job `ios`) chạy đúng các bước trên với `macos-15`.
+CI (`.github/workflows/ios-ci.yml`, `macos-latest`) chạy các bước trên rồi đóng gói artifact `qrscan-ios-ipa`. Tệp `.ipa` này là bản build cho **simulator**, chưa ký, không cài được lên iPhone thật.
 
 ## Chức năng
 

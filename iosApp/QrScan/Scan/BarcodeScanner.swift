@@ -84,7 +84,7 @@ final class CameraController: NSObject, ObservableObject {
                 return
             }
             let isOn = device.torchMode == .on
-            DispatchQueue.main.async { self?.torchOn = isOn }
+            DispatchQueue.main.async { [weak self] in self?.torchOn = isOn }
         }
     }
 

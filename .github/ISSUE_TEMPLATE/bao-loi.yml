@@ -5,25 +5,48 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for reporting a bug. **Do not paste sensitive content** (e.g. QR codes with passwords or payment data) here.
+        Thanks for reporting a bug. Scanning bugs often depend on the device and on the code itself, so the more specific you are, the easier it is to reproduce.
+        **Do not paste sensitive content** (e.g. QR codes with passwords or payment data) here. Use a code with made-up data instead.
   - type: input
     id: app-version
     attributes:
       label: QrScan version
+      description: The release version, or the commit if you built it yourself.
       placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options: [Android, iOS]
     validations:
       required: true
   - type: input
     id: device
     attributes:
-      label: Device and Android version
+      label: Device and OS version
       placeholder: "Xiaomi Redmi Note 12, Android 14"
     validations:
       required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where the bug happened
+      options: [Scanning with the camera, Scanning a picture, Result screen, History, Creating a code, Somewhere else]
+  - type: input
+    id: code-type
+    attributes:
+      label: Kind of code
+      placeholder: "QR with Wi-Fi, VietQR, EAN-13 barcode..."
   - type: textarea
     id: steps
     attributes:
       label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Tap ...
+        3. See ...
     validations:
       required: true
   - type: textarea
@@ -36,3 +59,4 @@ body:
     id: extra
     attributes:
       label: Screenshots and other notes
+      description: Hide passwords, account numbers and other personal data first.

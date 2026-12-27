@@ -54,7 +54,7 @@ node_modules/
 .DS_Store
 
 # ==========================================
-# Công cụ agent cục bộ
+# Agent tooling: .apm/ là nguồn, .claude/.agents/.codex là bản sinh (commit như Keyboard)
 # ==========================================
 apm_modules/
 .claude/settings.local.json
