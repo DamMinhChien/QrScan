@@ -12,7 +12,7 @@ trigger: always_on
 
 ## Offline
 - Manifest chỉ khai `CAMERA` và `INTERNET`. `INTERNET` chỉ để kiểm tra bản mới trên GitHub (mở app nhiều nhất mỗi ngày một lần, và nút "Kiểm tra cập nhật"); không gọi mạng cho việc khác, không gửi mã hay thông tin người dùng. Quyền khác do thư viện tự kéo vào thì gỡ bằng `tools:node="remove"`. Sau khi thêm thư viện, kiểm manifest gộp ở `androidApp/build/intermediates/merged_manifests/`.
-- iOS chưa có kiểm tra bản mới và không gọi mạng.
+- iOS cũng có kiểm tra bản mới (chỉ hỏi GitHub), không tự cài được.
 
 ## CodeGraphContext
 - Chỉ dùng `codegraphcontext` (`find_code`, `analyze_code_relationships`…).

@@ -8,7 +8,7 @@ Việc quét và tạo mã chạy hoàn toàn trên máy của bạn, không c�
 
 - **Kiểm tra bản mới (chỉ Android):** ứng dụng hỏi GitHub (`api.github.com`) số phiên bản phát hành mới nhất, khi bạn mở ứng dụng (nhiều nhất mỗi ngày một lần) và khi bạn bấm "Kiểm tra cập nhật" trong tab Cài đặt. Yêu cầu này không kèm mã, lịch sử hay thông tin về bạn. Như với mọi kết nối mạng, GitHub thấy địa chỉ IP của bạn.
 - **ML Kit (chỉ Android):** thư viện đọc mã này của Google có sẵn phần gửi số liệu kỹ thuật cho Google; QrScan đã gỡ phần gửi đó khỏi bản Android.
-- **iOS:** chưa có kiểm tra bản mới và không chứa mã gọi mạng nào.
+- **iOS:** cũng chỉ gọi mạng để hỏi GitHub xem có bản mới, không gửi mã hay thông tin về bạn.
 
 ## Dữ liệu ứng dụng dùng
 
@@ -58,7 +58,7 @@ Scanning and creating codes happen entirely on your device, without a network. Q
 
 - **Checking for a new version (Android only):** the app asks GitHub (`api.github.com`) for the latest release version when you open it (at most once a day) and when you tap the check button in the Settings tab. The request carries no codes, history or information about you. As with any connection, GitHub sees your IP address.
 - **ML Kit (Android only):** this code reader from Google ships with a component that sends technical usage data to Google; QrScan removes that component from the Android app.
-- **iOS:** no update check yet, and no networking code.
+- **iOS:** also only asks GitHub for the latest release, and sends no codes or information about you.
 
 ## Data the app uses
 

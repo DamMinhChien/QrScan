@@ -124,7 +124,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:93bd483e63203e79a1a9028ef7c32b8a35cb50c4b0f3144f6352eff4be586c41
+  content_hash: sha256:0a8eb8f6eb432263d7497fce6509582b485e5481c79cacc0610334c45fb667ad
 - kind: project-relative
   target: antigravity
   value: .agents/rules/10-mcp-tu-dong-dung.md
@@ -1753,7 +1753,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:625befc865ad4ca5a54762badfa4c4e7af5e144a54951990c3b353e790aaf3e6
+  content_hash: sha256:06afbab67d93b9cee8f0cbacf591d22cfe5c4ae0a796dbbc9b3553d706ec6fe7
 - kind: project-relative
   target: claude
   value: .claude/rules/10-mcp-tu-dong-dung.md
@@ -3783,7 +3783,7 @@ local_deployed_files:
 - .codex/agents/researcher.toml
 - .codex/agents/verifier.toml
 local_deployed_file_hashes:
-  .agents/rules/00-project-qrscan.md: sha256:93bd483e63203e79a1a9028ef7c32b8a35cb50c4b0f3144f6352eff4be586c41
+  .agents/rules/00-project-qrscan.md: sha256:0a8eb8f6eb432263d7497fce6509582b485e5481c79cacc0610334c45fb667ad
   .agents/rules/10-mcp-tu-dong-dung.md: sha256:85c8f694ca4b26103d25c5c3d51c3b8059c65d5919912ba4b993c1909b2487f9
   .agents/rules/20-code-kotlin-compose.md: sha256:42b197deb24c546dbafc2a33b9f8773e4cc8df52e91f5cfbf2757f75c94bd68d
   .agents/rules/30-build-release-android.md: sha256:52f42966f5af8f1974d7faab35fa1f9ebd1b59c62da943be2c38c73bd9033372
@@ -3946,7 +3946,7 @@ local_deployed_file_hashes:
   .claude/agents/impeccable-manual-edit-applier.md: sha256:b2d71ff0df7ed49e06dfc4acfce3d3f7eb48afa68be04763ee8c08354df50a07
   .claude/agents/researcher.md: sha256:85db77434918c50837a7960dc8b4d75f5cc2442fff8eb8e33e9cbcd6a8da4b5a
   .claude/agents/verifier.md: sha256:ad0909446fb8ead27b26691d66d68b2886ad93ce1fe8402e0be5ea4da19ea6e6
-  .claude/rules/00-project-qrscan.md: sha256:625befc865ad4ca5a54762badfa4c4e7af5e144a54951990c3b353e790aaf3e6
+  .claude/rules/00-project-qrscan.md: sha256:06afbab67d93b9cee8f0cbacf591d22cfe5c4ae0a796dbbc9b3553d706ec6fe7
   .claude/rules/10-mcp-tu-dong-dung.md: sha256:1728cee6dc523e4a47b63a3a944a52c022ef01a5d63917d84751b0c84afdacdc
   .claude/rules/20-code-kotlin-compose.md: sha256:0a03af51d35d55c6ca7493c7f899037e5b6b31e1281be5274c37ed73ef2a787f
   .claude/rules/30-build-release-android.md: sha256:bd4daa739136af1f92023d47f574128a25d08bbb70bbe3b32d2ad2d0620302f8

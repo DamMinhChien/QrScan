@@ -52,7 +52,7 @@ targets:
         NSPhotoLibraryAddUsageDescription: Ứng dụng cần quyền thêm ảnh vào thư viện để lưu mã QR bạn tạo.
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
-        # Không khai NSAppTransportSecurity và không dùng mạng: app hoàn toàn offline.
+        # Không khai NSAppTransportSecurity : app chỉ dùng mạng (HTTPS) để hỏi GitHub có bản mới không.
     settings:
       groups: [KotlinFramework]
       base:

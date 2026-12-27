@@ -1,6 +1,6 @@
 # QrScan cho iOS (iosApp)
 
-Bản iOS của QrScan: quét và tạo mã QR/mã vạch, offline hoàn toàn (không xin quyền mạng). Viết bằng SwiftUI, tối thiểu iOS 16, dùng lại logic của module Kotlin `core/` qua framework tĩnh `QrScanCore`.
+Bản iOS của QrScan: quét và tạo mã QR/mã vạch, xử lý hoàn toàn trên máy (chỉ dùng mạng để hỏi GitHub có bản mới, tối đa một lần mỗi ngày hoặc khi bấm kiểm tra). Viết bằng SwiftUI, tối thiểu iOS 16, dùng lại logic của module Kotlin `core/` qua framework tĩnh `QrScanCore`.
 
 > **Chưa được biên dịch hay kiểm chạy trên máy thật.** Toàn bộ code Swift và `project.yml` được viết trên Windows (không có Xcode, Swift hay Kotlin/Native cho iOS). Lần build đầu tiên trên Mac là lần kiểm tra đầu tiên: có thể còn lỗi cú pháp, sai tên API hoặc sai tên kiểu Kotlin xuất sang Swift. Danh sách chỗ không chắc chắn: `docs/superpowers/reports/ios-report.md`.
 
@@ -9,17 +9,18 @@ Bản iOS của QrScan: quét và tạo mã QR/mã vạch, offline hoàn toàn (
 ```
 project.yml            XcodeGen: app QrScan, test QrScanTests (Info.plist sinh từ khối `info:`)
 QrScan.entitlements    HotspotConfiguration (kết nối Wi-Fi)
-QrScan/App/            QrScanApp (3 tab), L10n (hàm L), Toast
+QrScan/App/            QrScanApp (4 tab), L10n (hàm L), Toast
 QrScan/Scan/           ScanView, CameraPreview, BarcodeScanner (AVCaptureSession), ImageBarcodeReader (Vision)
 QrScan/Result/         Payload (kiểu Swift), PayloadBridge (đổi từ kiểu Kotlin), PayloadActions (bảng hành động),
                        ActionRunner (thực thi), ResultView, PayloadDetailView, ContactSheet
 QrScan/History/        ScanStore (JSON, chống trùng 3 giây), HistoryView, Models, JSONFile
 QrScan/Create/         CreateView (Tạo mã / Của tôi), CreateForm, CreateDraft, ContentBuilder, QrImage, SavedCodesView
+QrScan/Settings/       SettingsView, UpdateMonitor (hỏi GitHub Releases), UpdateBridge (cầu nối Kotlin), AppInfo
 QrScan/Resources/      Localizable.strings và InfoPlist.strings (vi mặc định, en), Assets.xcassets
 QrScanTests/           XCTest: ScanStore, bảng hành động, URL hành động, form tạo mã, cầu nối Kotlin
 ```
 
-Chỗ duy nhất `import QrScanCore` là `Result/PayloadBridge.swift` và `Create/ContentBuilder.swift`; phần còn lại của app dùng kiểu Swift thuần.
+Chỗ duy nhất `import QrScanCore` là `Result/PayloadBridge.swift`, `Settings/UpdateBridge.swift` và `Create/ContentBuilder.swift`; phần còn lại của app dùng kiểu Swift thuần.
 
 ## Build trên máy Mac
 

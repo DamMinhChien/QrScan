@@ -112,7 +112,7 @@ The iOS app does not have this yet. To hear about releases through GitHub, choos
 Full text: [docs/PRIVACY.md](docs/PRIVACY.md).
 
 - Codes are recognized on the device. Camera images are not stored.
-- Scanning and creating codes need no network. The Android app only asks GitHub for the latest version number, and sends nothing about you or your codes. The iOS app contains no networking code. QrScan has no analytics or ads.
+- Scanning and creating codes need no network. The app only asks GitHub for the latest version number, and sends nothing about you or your codes. QrScan has no analytics or ads.
 - History and saved codes stay on the device and are **not separately encrypted**. A scanned Wi-Fi code includes its password, so delete that entry if you do not want to keep it.
 - On Android the camera is the only permission the app asks you for. The iOS app also asks to add photos when you save a code to your library.
 

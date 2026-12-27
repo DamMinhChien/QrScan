@@ -93,3 +93,19 @@
 "create_pick_bank" = "Chọn ngân hàng";
 "validation_memo_ascii" = "Nội dung chuyển khoản chỉ gồm chữ, số và ký tự thường (không emoji)";
 "validation_account" = "Số tài khoản gồm 4 đến 19 chữ số";
+
+/* --- Cài đặt và cập nhật --- */
+"tab_settings" = "Cài đặt";
+"settings_version" = "QrScan phiên bản %@";
+"settings_update_hint" = "App tự kiểm tra bản mới khi mở, tối đa một lần mỗi ngày.";
+"settings_check_update" = "Kiểm tra cập nhật";
+"settings_checking" = "Đang kiểm tra…";
+"settings_up_to_date" = "Bạn đang dùng bản mới nhất.";
+"settings_check_failed" = "Không kiểm tra được. Hãy xem lại kết nối mạng rồi thử lại.";
+"settings_website" = "Trang web";
+"settings_source" = "Mã nguồn";
+"settings_privacy" = "Chính sách quyền riêng tư";
+"update_title" = "Có bản mới %@";
+"update_default_notes" = "Bản này gồm các cải tiến và sửa lỗi.";
+"update_later" = "Để sau";
+"update_view_release" = "Xem trên GitHub";

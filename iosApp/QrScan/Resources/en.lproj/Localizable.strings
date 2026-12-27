@@ -93,3 +93,19 @@
 "create_pick_bank" = "Choose a bank";
 "validation_memo_ascii" = "The memo may only contain letters, digits and basic symbols (no emoji)";
 "validation_account" = "The account number must be 4 to 19 digits";
+
+/* --- Settings and updates --- */
+"tab_settings" = "Settings";
+"settings_version" = "QrScan version %@";
+"settings_update_hint" = "The app checks for updates when it opens, at most once a day.";
+"settings_check_update" = "Check for updates";
+"settings_checking" = "Checking…";
+"settings_up_to_date" = "You have the latest version.";
+"settings_check_failed" = "Could not check. Please check your connection and try again.";
+"settings_website" = "Website";
+"settings_source" = "Source code";
+"settings_privacy" = "Privacy policy";
+"update_title" = "New version %@";
+"update_default_notes" = "This version includes improvements and bug fixes.";
+"update_later" = "Later";
+"update_view_release" = "View on GitHub";

@@ -30,7 +30,7 @@ Tệp `.apk` và mã SHA-256 nằm ở [bản phát hành mới nhất](https://
 
 QrScan là ứng dụng mã nguồn mở, viết bằng Kotlin Multiplatform, Jetpack Compose và SwiftUI. Mở lên là quét được ngay.
 Ứng dụng nhận ra loại nội dung trong mã (liên kết, Wi-Fi, VietQR, danh bạ...) rồi đưa ra đúng việc bạn cần làm.
-Không quảng cáo, không tài khoản. Bản Android chỉ dùng mạng để hỏi GitHub xem có bản mới không.
+Không quảng cáo, không tài khoản. Ứng dụng chỉ dùng mạng để hỏi GitHub xem có bản mới không.
 
 ## Tính năng
 
@@ -104,7 +104,7 @@ shasum -a 256 -c qrscan-1.0.0.apk.sha256    # macOS
 ### Cập nhật
 
 Trên Android, QrScan hỏi GitHub về bản mới khi mở ứng dụng, nhiều nhất mỗi ngày một lần. Bạn cũng có thể bấm **Kiểm tra cập nhật** trong tab **Cài đặt**.
-Bản iOS chưa có tính năng này. Nếu muốn nhận tin qua GitHub, bấm **Watch > Custom > Releases**.
+Bản iOS cũng báo khi có bản mới nhưng không tự cài được từ GitHub. Nếu muốn nhận tin qua GitHub, bấm **Watch > Custom > Releases**.
 
 ## Quyền riêng tư
 
