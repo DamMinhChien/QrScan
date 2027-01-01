@@ -47,7 +47,7 @@ jobs:
           echo "version=$base" >> "$GITHUB_OUTPUT"
 
       - name: Cache artifact Robolectric (tránh lỗi tải Maven Central)
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.m2/repository
           key: robolectric-${{ hashFiles('gradle/libs.versions.toml') }}
