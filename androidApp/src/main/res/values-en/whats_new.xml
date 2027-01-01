@@ -14,4 +14,6 @@
     <string name="whats_new_1_0_1_3">Check for updates on every app open; added Settings toggles and background update notifications.</string>
     <string name="whats_new_1_0_1_4">Updated app icon style and reduced release APK size.</string>
     <string name="whats_new_1_0_2_1">The app icon now carries the maple-leaf brand mark, matching the Keyboard app.</string>
+    <string name="whats_new_1_0_3_1">The app icon is redrawn so it sits centered.</string>
+    <string name="whats_new_1_0_3_2">Open web addresses without https://, and search text or barcodes on Google.</string>
 </resources>
