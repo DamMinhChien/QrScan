@@ -11,6 +11,7 @@
     <string name="flash_toggle">Bật/tắt đèn flash</string>
     <string name="result_title">Kết quả quét</string>
     <string name="action_open">Mở liên kết</string>
+    <string name="action_search_web">Tìm trên Google</string>
     <string name="action_copy">Sao chép</string>
     <string name="action_copy_password">Sao chép mật khẩu</string>
     <string name="action_connect_wifi">Kết nối Wi-Fi</string>

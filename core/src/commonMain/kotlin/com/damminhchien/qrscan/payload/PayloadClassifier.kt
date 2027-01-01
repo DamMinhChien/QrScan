@@ -7,6 +7,16 @@ private const val VIETQR_PREFIX = "000201"
 
 private val SAFE_SCHEMES = setOf("http", "https")
 
+/**
+ * Địa chỉ web viết thiếu `https://` (`www.abc.vn`, `shopee.vn/abc`). Đuôi tên miền giới hạn trong danh sách phổ biến
+ * để tên tệp kiểu `bao-cao.pdf` không bị coi là link.
+ */
+private val BARE_WEB_ADDRESS = Regex(
+    """(www\.([a-z0-9-]+\.)+[a-z]{2,}|([a-z0-9-]+\.)+(com|net|org|vn|io|me|co|info|biz|app|dev|edu|gov|ai|shop|xyz|online|site|store))""" +
+        """(:\d{1,5})?([/?#]\S*)?""",
+    RegexOption.IGNORE_CASE,
+)
+
 private const val MAX_LATITUDE = 90.0
 private const val MAX_LONGITUDE = 180.0
 
@@ -35,9 +45,12 @@ fun classify(raw: String, format: String? = null): ScanPayload {
         text.startsWith(WIFI_PREFIX, ignoreCase = true) -> parseWifi(text)?.copy(raw = raw)
         text.startsWith(VIETQR_PREFIX) -> parseVietQr(text)?.let { ScanPayload.VietQr(raw, it) }
         text.startsWith(VCARD_BEGIN, ignoreCase = true) -> parseVCard(raw, text)
-        else -> classifyUri(raw, text)
+        else -> classifyUri(raw, text) ?: classifyBareAddress(raw, text)
     } ?: ScanPayload.Text(raw)
 }
+
+private fun classifyBareAddress(raw: String, text: String): ScanPayload.Url? =
+    if (BARE_WEB_ADDRESS.matches(text)) ScanPayload.Url(raw, "https://$text", isSafeToOpen = true) else null
 
 private fun classifyUri(raw: String, text: String): ScanPayload? {
     val scheme = uriScheme(text) ?: return null

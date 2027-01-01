@@ -4,6 +4,7 @@ import com.damminhchien.qrscan.payload.ScanPayload
 
 enum class PayloadAction {
     Open,
+    SearchWeb,
     Copy,
     CopyPassword,
     ConnectWifi,
@@ -35,6 +36,10 @@ fun actionsFor(payload: ScanPayload): List<PayloadAction> = when (payload) {
     }
 
     is ScanPayload.VietQr -> listOf(PayloadAction.CopyAccount, PayloadAction.Copy, PayloadAction.Share)
-    is ScanPayload.Barcode -> listOf(PayloadAction.Copy, PayloadAction.Share)
-    is ScanPayload.Text -> listOf(PayloadAction.Copy, PayloadAction.Share)
+    is ScanPayload.Barcode -> listOf(PayloadAction.SearchWeb, PayloadAction.Copy, PayloadAction.Share)
+    is ScanPayload.Text -> if (payload.raw.isNotBlank()) {
+        listOf(PayloadAction.SearchWeb, PayloadAction.Copy, PayloadAction.Share)
+    } else {
+        listOf(PayloadAction.Copy, PayloadAction.Share)
+    }
 }

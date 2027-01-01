@@ -143,6 +143,16 @@ class PayloadClassifierTest {
     }
 
     @Test
+    fun `ten mien thieu scheme la link https`() {
+        for (text in listOf("google.com", "www.abc.de", "Shopee.vn/san-pham?id=1", "abc.com.vn:8080")) {
+            assertEquals(ScanPayload.Url(text, "https://$text", isSafeToOpen = true), classify(text))
+        }
+        for (text in listOf("bao-cao.pdf", "3.14", "a@b.com", "google.com la trang web", "x.company")) {
+            assertIs<ScanPayload.Text>(classify(text))
+        }
+    }
+
+    @Test
     fun `chuoi bat ky la text`() {
         assertEquals(ScanPayload.Text("hello world"), classify("hello world"))
         assertEquals(ScanPayload.Text("Ghi chu: mua sua"), classify("Ghi chu: mua sua"))

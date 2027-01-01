@@ -33,10 +33,10 @@ internal fun hasDetails(payload: ScanPayload): Boolean = payload !is ScanPayload
 
 /** Nội dung chi tiết của một mã đã nhận diện, mỗi loại một khối. */
 @Composable
-internal fun PayloadDetails(payload: ScanPayload, modifier: Modifier = Modifier) {
+internal fun PayloadDetails(payload: ScanPayload, onOpenLink: () -> Unit, modifier: Modifier = Modifier) {
     Box(modifier = modifier.fillMaxWidth()) {
         when (payload) {
-            is ScanPayload.Url -> UrlDetails(payload)
+            is ScanPayload.Url -> UrlDetails(payload, onOpenLink)
             is ScanPayload.Phone -> Value(payload.number)
             is ScanPayload.Email -> EmailDetails(payload)
             is ScanPayload.Sms -> SmsDetails(payload)
@@ -51,9 +51,9 @@ internal fun PayloadDetails(payload: ScanPayload, modifier: Modifier = Modifier)
 }
 
 @Composable
-private fun UrlDetails(url: ScanPayload.Url) {
+private fun UrlDetails(url: ScanPayload.Url, onOpenLink: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(DetailSpacing)) {
-        Value(url.url)
+        if (url.isSafeToOpen) LinkValue(url.url, onOpenLink) else Value(url.url)
         if (!url.isSafeToOpen) Warning(stringResource(R.string.unsafe_link_warning))
     }
 }

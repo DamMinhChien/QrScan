@@ -22,6 +22,7 @@ internal fun performAction(context: Context, action: PayloadAction, payload: Sca
     when {
         action == PayloadAction.Copy -> copyText(context, payload.raw, R.string.toast_copied)
         action == PayloadAction.Share -> launch(context, shareIntent(payload.raw))
+        action == PayloadAction.SearchWeb -> launch(context, searchIntent(payload.raw))
         payload is ScanPayload.Url && action == PayloadAction.Open -> {
             // actionsFor đã không đưa nút Mở cho link không an toàn; chặn thêm một lần ở đây.
             if (payload.isSafeToOpen) launch(context, viewIntent(payload.url))

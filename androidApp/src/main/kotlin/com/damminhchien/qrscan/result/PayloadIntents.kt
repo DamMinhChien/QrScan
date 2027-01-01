@@ -6,8 +6,14 @@ import android.provider.ContactsContract
 import com.damminhchien.qrscan.payload.ScanPayload
 
 private const val SMS_BODY_EXTRA = "sms_body"
+private const val GOOGLE_SEARCH = "https://www.google.com/search?q="
+private const val SEARCH_QUERY_LIMIT = 500
 
-internal fun viewIntent(url: String): Intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+internal fun viewIntent(url: String): Intent = Intent(Intent.ACTION_VIEW, Uri.parse(url).normalizeScheme())
+
+/** Tìm [text] trên Google bằng trình duyệt của máy (app không tự gọi mạng). */
+internal fun searchIntent(text: String): Intent =
+    viewIntent(GOOGLE_SEARCH + Uri.encode(text.trim().take(SEARCH_QUERY_LIMIT)))
 
 internal fun dialIntent(number: String): Intent = Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", number, null))
 

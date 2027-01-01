@@ -13,6 +13,7 @@ import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Phone
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.ViewWeek
 import androidx.compose.material.icons.filled.Wifi
@@ -74,6 +75,7 @@ internal fun payloadTitleRes(payload: ScanPayload): Int = when (payload) {
 
 internal fun actionLabelRes(action: PayloadAction): Int = when (action) {
     PayloadAction.Open -> R.string.action_open
+    PayloadAction.SearchWeb -> R.string.action_search_web
     PayloadAction.Copy -> R.string.action_copy
     PayloadAction.CopyPassword -> R.string.action_copy_password
     PayloadAction.ConnectWifi -> R.string.action_connect_wifi
@@ -88,6 +90,7 @@ internal fun actionLabelRes(action: PayloadAction): Int = when (action) {
 
 internal fun actionIcon(action: PayloadAction): ImageVector = when (action) {
     PayloadAction.Open -> Icons.AutoMirrored.Filled.OpenInNew
+    PayloadAction.SearchWeb -> Icons.Default.Search
     PayloadAction.Copy -> Icons.Default.ContentCopy
     PayloadAction.CopyPassword -> Icons.Default.Lock
     PayloadAction.ConnectWifi -> Icons.Default.Wifi

@@ -102,7 +102,7 @@ class PayloadActionsTest {
     @Test
     fun textPayloadActions() {
         val payload = ScanPayload.Text("Plain text content")
-        val expected = listOf(PayloadAction.Copy, PayloadAction.Share)
+        val expected = listOf(PayloadAction.SearchWeb, PayloadAction.Copy, PayloadAction.Share)
         assertEquals(expected, actionsFor(payload))
     }
 }

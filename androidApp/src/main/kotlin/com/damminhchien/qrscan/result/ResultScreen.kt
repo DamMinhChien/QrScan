@@ -57,7 +57,7 @@ data class ResultScreen(val raw: String, val format: String = DEFAULT_FORMAT) : 
                     .padding(start = Dimens.ScreenPadding, end = Dimens.ScreenPadding, bottom = ScrollBottom),
                 verticalArrangement = Arrangement.spacedBy(Dimens.GapMedium),
             ) {
-                PayloadCard(payload, format)
+                PayloadCard(payload, format, onOpenLink = { performAction(context, PayloadAction.Open, payload) })
                 ActionButtons(actions = actions, onAction = { performAction(context, it, payload) })
             }
         }
@@ -65,7 +65,12 @@ data class ResultScreen(val raw: String, val format: String = DEFAULT_FORMAT) : 
 }
 
 @Composable
-private fun PayloadCard(payload: ScanPayload, format: String, modifier: Modifier = Modifier) {
+private fun PayloadCard(
+    payload: ScanPayload,
+    format: String,
+    onOpenLink: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val tint = payloadTint(payload)
     AppCard(modifier = modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(Dimens.CardPadding), verticalArrangement = Arrangement.spacedBy(Dimens.GapLarge)) {
@@ -85,7 +90,7 @@ private fun PayloadCard(payload: ScanPayload, format: String, modifier: Modifier
             PayloadChips(payload, format)
             if (hasDetails(payload)) {
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                PayloadDetails(payload)
+                PayloadDetails(payload, onOpenLink)
             }
         }
     }

@@ -11,6 +11,7 @@
     <string name="flash_toggle">Toggle Flash</string>
     <string name="result_title">Scan Result</string>
     <string name="action_open">Open link</string>
+    <string name="action_search_web">Search Google</string>
     <string name="action_copy">Copy</string>
     <string name="action_copy_password">Copy password</string>
     <string name="action_connect_wifi">Connect Wi-Fi</string>

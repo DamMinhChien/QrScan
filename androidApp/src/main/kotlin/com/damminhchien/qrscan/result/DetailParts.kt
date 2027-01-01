@@ -1,5 +1,6 @@
 package com.damminhchien.qrscan.result
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -15,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 
 private val WarningPadding = 16.dp
@@ -22,6 +24,15 @@ private val WarningSpacing = 8.dp
 
 @Composable
 internal fun Value(text: String) = Text(text, style = ValueStyle())
+
+/** Địa chỉ web bấm được: gạch chân, màu nhấn; chạm vào là mở trình duyệt. */
+@Composable
+internal fun LinkValue(url: String, onClick: () -> Unit) = Text(
+    text = url,
+    style = ValueStyle().copy(textDecoration = TextDecoration.Underline),
+    color = MaterialTheme.colorScheme.primary,
+    modifier = Modifier.clickable(onClick = onClick),
+)
 
 @Composable
 private fun ValueStyle() = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold)
